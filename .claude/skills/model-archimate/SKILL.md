@@ -29,9 +29,9 @@ from pyArchimate import Model
 
 m = Model("my-model")
 m.read("model.archimate")  # or start empty
-comp = m.get_or_create_element("ApplicationComponent", "Billing")
-svc = m.get_or_create_element("ApplicationService", "Invoicing")
-m.get_or_create_relationship("Realization", comp, svc)
+comp = m.get_or_create_element("ApplicationComponent", "Billing", create_elem=True)
+svc = m.get_or_create_element("ApplicationService", "Invoicing", create_elem=True)
+m.get_or_create_relationship("Realization", None, comp, svc, create_rel=True)
 m.write("model.archimate")
 ```
 
