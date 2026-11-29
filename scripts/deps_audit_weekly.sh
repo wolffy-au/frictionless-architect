@@ -117,9 +117,13 @@ commit_path() {
   git add "$1"
   git commit -m "$2"
 }
+# .pre-commit-config.yaml first: the pre-commit framework refuses to run
+# hooks for any commit while its own config has unstaged changes, so the
+# other commits below would otherwise fail with "pre-commit configuration
+# is unstaged".
+commit_path .pre-commit-config.yaml "chore: bump pre-commit hook versions"
 commit_path poetry.lock "chore(deps): refresh poetry.lock"
 commit_path platform/poetry.lock "chore(deps): refresh platform/poetry.lock"
-commit_path .pre-commit-config.yaml "chore: bump pre-commit hook versions"
 git add third_party 2>/dev/null || true
 git diff --cached --quiet -- third_party || git commit -m "chore(deps): bump third_party submodules"
 
