@@ -80,7 +80,22 @@ fi
 git config --global --get-all safe.directory 2>/dev/null | grep -qxF "$WT" || git config --global --add safe.directory "$WT"
 
 cd "$WT"
-bash scripts/update-all.sh
+echo "Updating root poetry.lock..."
+poetry update
+poetry install
+
+echo "Updating platform/poetry.lock..."
+(cd platform && poetry update && poetry install)
+
+echo "Updating pre-commit hook versions..."
+poetry run pre-commit autoupdate
+
+echo "Updating third_party/ submodules..."
+# Submodule clone/checkout steps chmod .git/modules/.../config.lock, which
+# fails EPERM unprivileged on this workspace's drvfs mount (see AGENTS.md's
+# "Known environment quirks"); sudo sidesteps the UID-mapping check that
+# causes it.
+sudo git submodule update --remote --merge --recursive
 
 if [ -z "$(git status --porcelain)" ]; then
   echo "Nothing to refresh this week."
