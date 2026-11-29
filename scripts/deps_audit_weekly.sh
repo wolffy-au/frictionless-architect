@@ -115,9 +115,12 @@ git status --porcelain
 # Committing first means that check instead finds a clean, current lock.
 # If the gate then fails, these commits stay on the branch for you to fix.
 commit_path() {
+  # `git commit -- <path>` commits only that path's changes regardless of
+  # what else is staged, so a stray `git add` from an earlier interrupted
+  # run can't bleed into this commit (plain `git add "$1"; git commit`
+  # would commit the whole index).
   git diff --quiet -- "$1" 2>/dev/null && [ -z "$(git status --porcelain -- "$1")" ] && return 0
-  git add "$1"
-  git commit -m "$2"
+  git commit -m "$2" -- "$1"
 }
 # .pre-commit-config.yaml first: the pre-commit framework refuses to run
 # hooks for any commit while its own config has unstaged changes, so the
@@ -126,8 +129,7 @@ commit_path() {
 commit_path .pre-commit-config.yaml "chore: bump pre-commit hook versions"
 commit_path poetry.lock "chore(deps): refresh poetry.lock"
 commit_path platform/poetry.lock "chore(deps): refresh platform/poetry.lock"
-git add third_party 2>/dev/null || true
-git diff --cached --quiet -- third_party || git commit -m "chore(deps): bump third_party submodules"
+git diff --quiet -- third_party 2>/dev/null && [ -z "$(git status --porcelain -- third_party)" ] || git commit -m "chore(deps): bump third_party submodules" -- third_party
 
 bash scripts/pre_merge_checks.sh
 
