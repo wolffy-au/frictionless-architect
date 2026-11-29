@@ -6,9 +6,11 @@
 # compatible version available."
 #
 # By default: opens (or reuses) worktree ../<repo>-deps-audit on chore/deps-refresh-<date>, refreshes both
-# Poetry locks, pre-commit hook pins and the submodules, then the full gate (scripts/pre_merge_checks.sh). If
-# the gate passes, commits each changed area as its own Conventional Commit (chore(deps): ..., chore: ...) on
-# the branch. It never pushes, opens a PR or merges — review the branch and push it yourself.
+# Poetry locks, pre-commit hook pins and the submodules, commits each changed area as its own Conventional
+# Commit (chore(deps): ..., chore: ...), then runs the full gate (scripts/pre_merge_checks.sh) — committing
+# first so that script's own lock-drift check sees a clean, current lock rather than this refresh's diff. If
+# the gate fails, the commits stay on the branch for you to fix. It never pushes, opens a PR or merges —
+# review the branch and push it yourself.
 # --report-only: checks for drift without changing anything (a dry-run on both locks, a pre-commit autoupdate
 # dry run, and each submodule's checked-out SHA against its remote default branch); writes
 # .cache/deps-audit/<date>.md and exits non-zero if anything is stale.
@@ -105,8 +107,11 @@ fi
 echo "--- refreshed ---"
 git status --porcelain
 
-bash scripts/pre_merge_checks.sh
-
+# Commit before gating: pre_merge_checks.sh's own lock-drift check runs
+# `poetry update` and fails if poetry.lock differs from the last commit —
+# which it always would here, since the refresh above is still uncommitted.
+# Committing first means that check instead finds a clean, current lock.
+# If the gate then fails, these commits stay on the branch for you to fix.
 commit_path() {
   git diff --quiet -- "$1" 2>/dev/null && [ -z "$(git status --porcelain -- "$1")" ] && return 0
   git add "$1"
@@ -118,4 +123,6 @@ commit_path .pre-commit-config.yaml "chore: bump pre-commit hook versions"
 git add third_party 2>/dev/null || true
 git diff --cached --quiet -- third_party || git commit -m "chore(deps): bump third_party submodules"
 
-echo "Refreshed and committed on $BRANCH in $WT. Review and push yourself when ready."
+bash scripts/pre_merge_checks.sh
+
+echo "Refreshed, gated and committed on $BRANCH in $WT. Review and push yourself when ready."
