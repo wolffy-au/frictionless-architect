@@ -80,6 +80,8 @@ else
 fi
 # The shared .git lives on drvfs, owned by another UID (AGENTS.md "Known environment quirks").
 git config --global --get-all safe.directory 2>/dev/null | grep -qxF "$WT" || git config --global --add safe.directory "$WT"
+# pre_merge_checks.sh reads SNYK_TOKEN from the gitignored .env; link the main checkout's.
+[ -e "$ROOT/.env" ] && [ ! -e "$WT/.env" ] && ln -s "$ROOT/.env" "$WT/.env"
 
 cd "$WT"
 echo "Updating root poetry.lock..."
