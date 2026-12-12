@@ -3273,14 +3273,14 @@ type-checks = ["mypy", "types-pyyaml"]
 
 [[package]]
 name = "pyarchimate"
-version = "2.1.0"
+version = "2.2.0"
 description = "A library to create & manage Archimate files"
 optional = false
 python-versions = "<3.15,>=3.11"
 groups = ["dev"]
 files = [
-    {file = "pyarchimate-2.1.0-py3-none-any.whl", hash = "sha256:284c5902b2e5cdb3db5f1a04068b2dfb9b89d3e5344ceedea7a58f3de2d854b2"},
-    {file = "pyarchimate-2.1.0.tar.gz", hash = "sha256:6a46af83f83f9b936e7bc6ca90f12e6348ac335529c293b9306b4bce53a2f9f7"},
+    {file = "pyarchimate-2.2.0-py3-none-any.whl", hash = "sha256:763707797eb03bdf569c1c8ca453164e284717da3190d66d738ab53de8125b05"},
+    {file = "pyarchimate-2.2.0.tar.gz", hash = "sha256:4de845d54e72b307d08b65bff8029059c0be1c5863e8199e13a04e8cbc081c58"},
 ]
 
 [package.dependencies]
@@ -5080,4 +5080,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<3.14"
-content-hash = "d04c587eb92044b373813cbcb4be58616594d5704c630c7e436a2f8dae4008d7"
+content-hash = "c4a5179306b48112c010a6113c9c3b23c5fa962805cf68b292d491f0d14835ee"
