@@ -7,7 +7,7 @@ version = "0.0.0"
 requires-python = ">=3.11,<3.14"
 readme = "README.md"
 dependencies = [
-    "fastapi (>=0.141.0,<0.142.0)",
+    "fastapi (>=0.163.2,<0.169.0)",
     "uvicorn (>=0.43.0,<0.44.0)",
     # <2.3.0: 2.3.0 onward (through at least 2.6.1) hangs in the view
     # auto-router's crossing-reduction (pyArchimate/view/layout/routing/
