@@ -9,17 +9,24 @@
 # Pass --update to refresh platform/poetry.lock first (pre-merge only).
 #
 # Diff-scoping: when run as the git pre-push hook, pre-commit sets
-# PRE_COMMIT_FROM_REF/PRE_COMMIT_TO_REF to the range being pushed. If that
-# range touches no platform/ file, the whole script is a no-op instead of
-# paying the full install+pyright+per-package fan-out every push. If it
+# PRE_COMMIT_FROM_REF/PRE_COMMIT_TO_REF to the range being pushed. A manual
+# run (e.g. `bash scripts/platform_checks.sh` or `pre_commit_checks.sh` from
+# AGENTS.md's documented dev loop) gets none of those, so it falls back to
+# diffing the working tree against the develop merge-base instead -- without
+# this, every manual run pays the full fan-out even for a one-package change,
+# and on this devcontainer's core/memory-based worker cap (see below) that
+# means modelling-specification's ~580-test suite running on a single pytest
+# worker, several minutes by itself. CI gets no default (CI is usually a
+# shallow clone with no local develop ref, and a PR should see every package
+# it could affect) -- only pre-push and manual local runs are ever scoped.
+# If that range/diff touches no platform/ file, the whole script is a no-op
+# instead of paying the full install+pyright+per-package fan-out. If it
 # touches only specific packages/<name>/ paths, the fan-out below (pyright,
 # mypy, pytest, behave) is scoped to just those packages -- the packages are
 # deliberately isolated (own lock/venv per ADR-0002), so a change in one has
 # no bearing on another's tests. A change to a shared file (platform/
 # pyproject.toml, poetry.lock) falls back to checking every package, since
-# that can affect all of them. --update (pre-merge only) always runs full,
-# and so does any invocation without those env vars (manual run, CI) -- only
-# the git pre-push hook's own invocation is ever scoped.
+# that can affect all of them. --update (pre-merge only) always runs full.
 
 set -euo pipefail
 
@@ -30,11 +37,25 @@ unset VIRTUAL_ENV
 
 root="$(git rev-parse --show-toplevel)"
 
+DIFF_FROM_REF="${PRE_COMMIT_FROM_REF:-}"
+DIFF_TO_REF="${PRE_COMMIT_TO_REF:-}"
+diff_label="between $DIFF_FROM_REF and $DIFF_TO_REF"
+if [[ "${1:-}" != "--update" && -z "$DIFF_FROM_REF" && -z "$DIFF_TO_REF" && -z "${CI:-}" ]]; then
+  merge_base="$(git -C "$root" merge-base HEAD origin/develop 2>/dev/null || git -C "$root" merge-base HEAD develop 2>/dev/null || true)"
+  if [[ -n "$merge_base" ]]; then
+    DIFF_FROM_REF="$merge_base"
+    # No second ref: `git diff <ref>` compares it to the working tree, so
+    # uncommitted and staged changes are included too.
+    DIFF_TO_REF=""
+    diff_label="against the local develop merge-base (uncommitted changes included)"
+  fi
+fi
+
 SCOPE_PACKAGES=""
-if [[ "${1:-}" != "--update" && -n "${PRE_COMMIT_FROM_REF:-}" && -n "${PRE_COMMIT_TO_REF:-}" ]]; then
-  changed="$(git -C "$root" diff --name-only "$PRE_COMMIT_FROM_REF" "$PRE_COMMIT_TO_REF" -- platform/ || true)"
+if [[ -n "$DIFF_FROM_REF" ]]; then
+  changed="$(git -C "$root" diff --name-only "$DIFF_FROM_REF" ${DIFF_TO_REF:+"$DIFF_TO_REF"} -- platform/ || true)"
   if [[ -z "$changed" ]]; then
-    echo "No platform/ changes between $PRE_COMMIT_FROM_REF and $PRE_COMMIT_TO_REF — skipping platform/ package checks."
+    echo "No platform/ changes $diff_label — skipping platform/ package checks."
     exit 0
   fi
   shared_changed=0
@@ -49,9 +70,9 @@ if [[ "${1:-}" != "--update" && -n "${PRE_COMMIT_FROM_REF:-}" && -n "${PRE_COMMI
   done <<< "$changed"
   if [[ "$shared_changed" -eq 0 && -n "$touched_pkgs" ]]; then
     SCOPE_PACKAGES="$(printf '%s' "$touched_pkgs" | sort -u)"
-    echo "Scoping platform/ checks to the packages this push touches: $(tr '\n' ' ' <<< "$SCOPE_PACKAGES")"
+    echo "Scoping platform/ checks to the packages changed $diff_label: $(tr '\n' ' ' <<< "$SCOPE_PACKAGES")"
   else
-    echo "This push touches a shared platform/ file (pyproject.toml/poetry.lock) — running checks for every package."
+    echo "Changes $diff_label touch a shared platform/ file (pyproject.toml/poetry.lock) — running checks for every package."
   fi
 fi
 
