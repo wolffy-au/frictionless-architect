@@ -9,8 +9,13 @@
 name = "frictionless-architect-platform"
 description = "Poetry monorepo root for the Frictionless Architecture Platform packages."
 requires-python = ">=3.11,<3.14"
-# Each package is listed here and sourced from its path below.
-dependencies = ["controls-compliance-catalog", "digital-twin-knowledge-graph", "llm-provider-config", "modelling-specification", "pii-gateway", "portal"]
+# Each package is listed here and sourced from its path below. modelling-specification's
+# `authoring` extra must be requested here (PEP 508 syntax) -- `[tool.poetry.dependencies]`'s
+# own `extras = [...]` override is poetry-specific metadata on an already-named dependency,
+# not itself a resolver request, so PEP 621's `[project.dependencies]` is where it actually
+# has to be asked for (confirmed: `poetry lock` never added nh3/markdown to the lock without
+# this, even with the override present).
+dependencies = ["controls-compliance-catalog", "digital-twin-knowledge-graph", "llm-provider-config", "modelling-specification[authoring]", "pii-gateway", "portal"]
 
 [tool.poetry]
 package-mode = false

@@ -239,16 +239,16 @@ scripts (spec.md US3 Independent Test).
 
 - [X] T027 [P] Run `ruff check`, `pyright`, `mypy` and `pymarkdown` on every file this feature
   touched and fix any finding.
-- [ ] T028 [P] Run quickstart.md's full automated-validation command block
+- [X] T028 [P] Run quickstart.md's full automated-validation command block
   (`test_cli.py`, `test_modelling_specification_package.py`, `test_config.py`,
   `test_packaging.py`, `test_derived.py`) and confirm the package's coverage stays at or
   above 90% (Constitution Principle II).
-- [ ] T029 Run `bash scripts/pre_commit_checks.sh` and `bash scripts/platform_checks.sh` from
+- [X] T029 Run `bash scripts/pre_commit_checks.sh` and `bash scripts/platform_checks.sh` from
   the repository root — this includes `platform/packages/modelling-specification/tests/api/*`
   and `tests/features/*`, which exercise the authoring-extra-installed path (`app.py`/
   `router.py`/`ui.py`) and must still pass unchanged after T001's dependency split (FR-003);
   fix any gate failure.
-- [ ] T030 Close GitHub issue #145 as superseded by ADR-0045 (and its amendment from T005/T006),
+- [X] T030 Close GitHub issue #145 as superseded by ADR-0045 (and its amendment from T005/T006),
   with a comment pointing at the ADR and at this feature's spec.md Assumptions entry
   explaining why no further code change is needed for #145's listed scope.
 
