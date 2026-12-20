@@ -1,7 +1,7 @@
 ---
 title: 'Architecture Model: Build Pipeline & IT4IT Merge'
-generated: '2026-11-23'
-generator: claude-sonnet-5-5
+generated: '2026-12-20'
+generator: claude-sonnet-5
 sources:
 - architecture/model/README.md
 - architecture/model/build.py
@@ -60,7 +60,7 @@ Path Traversal findings, though Snyk does not treat `env_dir` itself as a
 sanitiser and still reports them
 (`platform/packages/modelling-specification/src/modelling_specification/model_io.py:54-64`).
 
-## The vendored-model sweep, and why `sample-azure` and `sample-gcp` are excluded from it
+## The vendored-model sweep, and why `sample-azure`, `sample-gcp` and `sample-oscal` are excluded from it
 
 The merge step does not hardcode `third_party/it4it` by name: `VENDORED_MODELS`
 globs every `third_party/*/elements.yaml` and merges each match in, so a
@@ -83,14 +83,29 @@ includes it under another name.
 The set grew on 2026-11-23: commit `b7fea26` added the new `third_party/sample-gcp`
 submodule, so `_STANDALONE_THIRD_PARTY_MODELS = {"sample-azure", "sample-gcp"}`
 and the source comment now speaks of "standalone demo apps" (plural). A third
-submodule added in the same change, `third_party/sample-oscal`, needs no entry:
-it has no `elements.yaml` (it is an OSCAL content repo with Rego policies), so
-the `third_party/*/elements.yaml` glob never matches it. If one is ever added,
-the glob would merge it silently — [ADR-0052](decision-log-0040-onward.md)
-flags that case as needing an explicit decision
+submodule added in the same change, `third_party/sample-oscal`, at that point
+needed no entry: it had no `elements.yaml` (it was an OSCAL content repo with
+Rego policies), so the `third_party/*/elements.yaml` glob never matched it.
+
+That changed on 2026-11-25: `sample-oscal` gained its own standalone
+`elements.yaml`/`relationships.yaml`/`views.yaml` — a provider-neutral
+common core re-abstracted from `sample-azure`'s and `sample-gcp`'s
+structural overlap, plus NIST SC-28(1) modeled against it with the Open
+Group's risk-and-security-overlay stereotypes on native ArchiMate types
+(no new element types) — so it was added to the set, which is now
+`_STANDALONE_THIRD_PARTY_MODELS = {"sample-azure", "sample-gcp",
+"sample-oscal"}`. The model moved into its own
+`third_party/sample-oscal/architecture/` subdirectory on 2026-11-27, one
+level below `sample-oscal`'s own OSCAL/Trestle workspace, so
+`FRICTIONLESS_MODEL_DIR` for it points at `.../sample-oscal/architecture`,
+not the submodule root. Building it also surfaced a sweep-adjacent hazard:
+the render CLI's orphan-sweep treats the whole `diagrams/` tree as
+generator-owned and had deleted `sample-oscal`'s own pre-existing upstream
+OSCAL diagrams the first time it ran there, fixed by relocating that
+upstream content to `oscal-diagrams/` in the submodule's own origin
 (`platform/packages/modelling-specification/src/modelling_specification/model_io.py`
 `_STANDALONE_THIRD_PARTY_MODELS`; `docs/adr/0052-sample-azure-as-standalone-reference-model.md`
-§Extension).
+§Second extension, §Consequences).
 
 ## IT4IT alignment — vendored as its own repo, imported at build time
 

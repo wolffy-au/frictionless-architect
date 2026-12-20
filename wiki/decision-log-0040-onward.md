@@ -1,6 +1,6 @@
 ---
 title: 'Architecture Decision Log: Contexts, Agents & Access (ADR-0040 onward)'
-generated: '2026-11-25'
+generated: '2026-12-20'
 generator: claude-sonnet-5
 sources:
 - docs/adr/0040-bounded-contexts-as-generated-groupings.md
@@ -47,7 +47,7 @@ Status: **A** accepted, **P** proposed (`docs/adr/README.md` §Index). ADR-0042,
 | 0049 | ADR attestation is a pluggable, admin-configurable Attestation Method registry; GPG/OpenPGP detached signatures (fingerprint resolved against an admin keyring) are the first implemented method | A |
 | 0050 | FR-014 ADR-conflict detection runs on three triggers: automatic on submission (blocking), on demand, and a weekly scheduled audit sweep over the accepted log (advisory) | A |
 | 0051 | A view's derived-relationship overlay (`derived: true`) is render-time-only and never written back to `relationships.yaml` or the generated model; a dashed `<<derived>>`-stereotyped arrow shows a two-hop chain's implied relationship without modelling it | A |
-| 0052 | `sample-azure` and `sample-gcp` are vendored as standalone demonstration/reference models for the multi-tenant `FRICTIONLESS_MODEL_DIR` use case, excluded by name from the vendored-model merge sweep that merges IT4IT in; `sample-oscal` (OSCAL + Rego content, no model) is vendored alongside (extended 2026-11-23) | A |
+| 0052 | `sample-azure` and `sample-gcp` are vendored as standalone demonstration/reference models for the multi-tenant `FRICTIONLESS_MODEL_DIR` use case, excluded by name from the vendored-model merge sweep that merges IT4IT in; `sample-oscal` (OSCAL + Rego content) is vendored alongside, and once it gained its own common-core + NIST SC-28(1) risk-overlay ArchiMate model it joined the same exclusion set (extended 2026-11-23, 2026-11-25, 2026-11-27) | A |
 | 0053 | Browser-level UI tests (GH #119) extend the existing `behave`+Playwright harness already shipped for the playground and LLM provider config page, not a new `pytest-playwright` toolchain; the visualiser gets a minimal placeholder page pending GH #74 | A |
 | 0054 | OIDC token-based authentication; RBAC authorization expressed as OPA/Rego policies (ADR-0019), input `(user, workspace_id, model_id, action)`; Workspace is the tenancy boundary, one owning workspace per model, role assignments are `(user, workspace)` pairs | A |
 | 0055 | A context-split view (`split_by: context`) may set `package_diagrams: true` to redirect a context's `.puml`/`.svg` slice into that package's own `specs/diagrams/` when the directory already exists, instead of the central `architecture/model/diagrams/` | A |
@@ -331,6 +331,48 @@ decision then
 `platform/packages/modelling-specification/src/modelling_specification/model_io.py`
 `_STANDALONE_THIRD_PARTY_MODELS`). See
 [Architecture Model](architecture-model.md).
+
+That exact `elements.yaml` arrived in the **second extension (2026-11-25)**:
+`sample-oscal` now carries its own standalone ArchiMate model — an
+`elements.yaml`/`relationships.yaml`/`views.yaml` trio — excluded by name in
+`_STANDALONE_THIRD_PARTY_MODELS` matching `sample-azure`/`sample-gcp`, not
+merged into this repo's own model. Two parts: (1) the genuine structural
+overlap between `sample-azure`'s and `sample-gcp`'s own `elements.yaml`
+(a hosted-frontend Node, a managed-database Node holding one seeded
+collection/table, the Visitor's browser, an identical Business-layer
+visitor journey) re-abstracted provider-neutral as this model's "common
+core"; and (2) NIST SP 800-53 control **SC-28(1) Cryptographic
+Protection** modeled against that common core with the Open Group's
+"ArchiMate for Risk and Security Overlay" stereotypes on native ArchiMate
+types (`Risk`→`Driver`, `Vulnerability`→`Assessment`, `Threat Event`→a
+layer-appropriate `*Event`, `Control`→`CourseOfAction`, `Requirement`
+native — no new element types; pyArchimate's metamodel has none of these
+natively). SC-28(1) was chosen because it is the control
+`sample-oscal`'s own vendored `catalogs/nist-800-53-sc28/catalog.json`
+slice already scopes, and its statement covers both confidentiality and
+integrity — modeled as two Risks, not one. `third_party/sample-oscal/architecture/ARCHIMATE.md`
+documents the pattern so a second control or a second standard (APRA
+CPS 234 was named as the next candidate) slots in without restructuring.
+Building the model surfaced a real hazard: `modelling_specification.cli
+render`'s orphan-sweep treats the whole `diagrams/` tree under
+`FRICTIONLESS_MODEL_DIR` as generator-owned, and a first render deleted
+`sample-oscal`'s own pre-existing upstream OSCAL/steel-thread PlantUML
+content that happened to live there too; restored via `git checkout`,
+then fixed at the content layer by moving that upstream content to
+`oscal-diagrams/` in the submodule's own origin, leaving `diagrams/`
+entirely generator-owned. The **third extension (2026-11-27)** moved the
+whole model — `elements.yaml`/`relationships.yaml`/`views.yaml`/
+`diagrams/`/`ARCHIMATE.md`/the built `frictionless-architect.xml` — into
+its own `third_party/sample-oscal/architecture/` subdirectory, one level
+below `sample-oscal`'s own OSCAL/Trestle workspace at the submodule root,
+so the two aren't confused for each other while browsing;
+`FRICTIONLESS_MODEL_DIR` points at `.../sample-oscal/architecture`, not
+at the submodule root. No narrative doc yet explains why the vendored
+submodules behave differently (`ARCHITECTURE.md` §4), still tracked as a
+follow-up
+(`docs/adr/0052-sample-azure-as-standalone-reference-model.md` §Second
+extension, §Consequences). See [Architecture Model](architecture-model.md)
+and [Architecture Model: Build Pipeline & IT4IT Merge](architecture-model-build-it4it.md).
 
 ADR-0053 (Accepted 2026-11-14, GH #119) answers GH #119's call for
 browser-level tests of the platform's server-rendered HTML UIs by
