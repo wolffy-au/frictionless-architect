@@ -23,7 +23,7 @@ research.md for why the config-resolution logic lives entirely in `cli.py` rathe
 
 **Language/Version**: Python 3.12 (package floor `>=3.11,<3.14`, unchanged).
 
-**Primary Dependencies**: No new runtime dependency for the lean extra. Config parsing uses
+**Primary Dependencies**: No new runtime dependency for the model-tooling capability. Config parsing uses
 the standard-library `tomllib` (3.11+). The `authoring` extra groups the existing `fastapi`,
 `uvicorn`, `litellm`, `markdown`, `nh3`, `llm-provider-config`, `digital-twin-knowledge-graph`,
 `pii-gateway` — none of them move, they are only re-labelled as optional (research.md).
@@ -68,8 +68,8 @@ script), `platform/pyproject.toml` (one `extras=` addition), the skill's `check_
 | V. Security Practices | Config values pass through the same `env_dir`/`_model_name` validation env vars already use (no new unvalidated input path); `tomllib` is stdlib and read-only. Pass. |
 | VI. State Management | The pipeline run's Build→Validate→Render states (data-model.md) are a straightforward linear sequence with one failure exit at each step, nothing concurrent or re-entrant. Pass. |
 | VII–IX | Not implicated — no architecture-model-accuracy, durability/interop-format, or cross-platform concern; this is packaging/CLI, and the model's own data is untouched (Model Impact below). N/A. |
-| X. Decision Traceability | Filed as an amendment to ADR-0045 (not a new ADR) — same boundary decision (packages are consumed as dependencies, never assumed co-located), extended to cover the `authoring` extra split, the config-file source, and `check_derived.py`'s move (the one script ADR-0045 explicitly left behind). |
-| XI. Concise Spec Artefacts | research.md/data-model.md/contracts/quickstart.md each state their point once; diagrams (spec.md's use-case diagrams, data-model.md's class/state diagrams, contracts/cli.md's sequence diagrams, this plan's component diagram below) are each drawn once in the artefact owning that subject. |
+| X. Decision Traceability | Filed as an amendment to ADR-0045 (not a new ADR) — same boundary decision (packages are consumed as dependencies, never assumed co-located), extended to cover the `authoring` extra split, the config-file source, and `check_derived.py`'s move (the one script ADR-0045 explicitly left behind). ADR-0045's index entry is already marked **A** (reflected); the amendment's own reflection in `ARCHITECTURE.md` and the index line lands in the same PR (tasks.md T006), or the entry is marked **A\*** until it does. |
+| XI. Concise Spec Artefacts | research.md/data-model.md/contracts/quickstart.md each state their point once; diagrams (spec.md's use-case diagrams, data-model.md's class/state diagrams, contracts/cli.md's sequence diagrams, this plan's component and activity diagrams below) are each drawn once in the artefact owning that subject; no deployment diagram, since this feature changes no deployment topology (spec.md's UML Diagram Coverage table). |
 
 No violations. Complexity Tracking table omitted (nothing to justify).
 
@@ -95,7 +95,7 @@ platform/packages/modelling-specification/specs/001-lean-model-cli/
 ├── contracts/
 │   └── cli.md            # Phase 1 output — CLI command surface + sequence diagrams
 ├── quickstart.md         # Phase 1 output
-└── tasks.md              # Phase 2 output (/speckit-tasks — not yet created)
+└── tasks.md              # Phase 2 output (/speckit-tasks)
 ```
 
 ### Source Code (repository root)
@@ -131,6 +131,39 @@ PlatformPyproject ..> Pyproject : installs with authoring extra
 package plus its own tests, the one `platform/pyproject.toml` line, and the one skill-script
 wrapper rewrite — no new package, matching the existing ADR-0045 pattern of thin wrappers
 shelling into this package's CLI.
+
+### Pipeline control flow
+
+The `pipeline` subcommand's build→validate→render sequence (data-model.md's state diagram
+gives its lifecycle; this is the same flow as a process, per Principle XI):
+
+```plantuml
+@startuml
+start
+:write_and_validate() (build + metamodel validation);
+if (errors?) then (yes)
+  :report errors;
+  stop
+else (no)
+  if (--check given?) then (yes)
+    :render_diagrams(check=true);
+    if (stale or orphaned diagrams?) then (yes)
+      :report stale/orphan files;
+      stop
+    else (no)
+      :report "diagrams up to date";
+      stop
+    endif
+  else (no)
+    :render_diagrams(check=false);
+    :report regenerated/removed files;
+    stop
+  endif
+endif
+@enduml
+```
+
+
 
 ## Complexity Tracking
 

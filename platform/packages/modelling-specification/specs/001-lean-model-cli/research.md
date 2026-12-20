@@ -7,7 +7,7 @@ build/validate/render/viewpoints/C4/derived-relationship checking actually impor
 required (`[project.dependencies]`). `fastapi`, `uvicorn`, `litellm`, `markdown`, `nh3`,
 `llm-provider-config`, `digital-twin-knowledge-graph` and `pii-gateway` move to a new
 `authoring` extra. A clean `pip install modelling-specification` (or the equivalent Poetry
-git dependency with no `extras=`) installs only the model-tooling surface; `pip install
+git dependency with no `extras=`) installs only the model-tooling capability; `pip install
 "modelling-specification[authoring]"` additionally installs the conversational-authoring
 stack. `platform/pyproject.toml`'s own path dependency on the package gains `extras =
 ["authoring"]`, since this repo's own install still runs the authoring service and its tests.
@@ -139,7 +139,7 @@ check-derived`, matching `validate.py`'s existing wrapper pattern.
 
 **Rationale**: FR-014/FR-016 require this check to exist in the installable package, not only
 reachable from this repository's own `.claude/skills/` tree, so a downstream consumer that
-installs the lean dependency gets it too — this is exactly the gap ADR-0045 Consequences
+installs the model-tooling capability gets it too — this is exactly the gap ADR-0045 Consequences
 flagged (`check_derived.py` "deliberately not moved" because, at the time, it had no
 automated pipeline caller) and is why this is filed as an amendment to ADR-0045 rather than a
 new ADR: it is the same boundary decision, extended to cover a script ADR-0045 explicitly
@@ -162,7 +162,8 @@ the existing `pytest` suite; it does not spin up a second virtual environment.
 `authoring` extra (`platform/pyproject.toml`), so there is no venv inside the normal test run
 that actually lacks `fastapi` et al. to assert against; the question FR-006 asks — "is the
 boundary declared correctly" — is fully answerable by inspecting the declaration itself.
-Actually installing the lean extra alone and confirming it imports and runs is exactly what
+Actually installing the model-tooling capability alone (no `authoring` extra) and confirming
+it imports and runs is exactly what
 User Story 1's quickstart (`quickstart.md`) demonstrates by hand/in CI for a downstream
 project; duplicating that as a second in-repo venv per pytest run would be slow and is not
 needed to catch the regression this requirement guards against (a dependency moved to the
@@ -174,7 +175,7 @@ venv and asserts `fastapi` is absent — valuable as an integration-level check,
 
 ## Non-goals carried over from spec.md Assumptions
 
-- The lean dependency's exact distribution/publishing mechanism beyond "a Poetry git
+- The model-tooling capability's exact distribution/publishing mechanism beyond "a Poetry git
   dependency with `subdirectory=`" (already how ADR-0045 describes installing this package
   elsewhere) — no new publishing pipeline (e.g. to PyPI) is in scope.
 - A version-compatibility guarantee specific to this dependency — deferred to the repository's

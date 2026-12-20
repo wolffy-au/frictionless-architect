@@ -4,7 +4,7 @@ Command surface is in [contracts/cli.md](contracts/cli.md); config fields are in
 [data-model.md](data-model.md). This guide is the downstream-consumer walkthrough FR-005
 requires, plus the in-repo automated checks.
 
-## Downstream consumer: install and run the lean dependency (User Story 1)
+## Downstream consumer: install and run the model-tooling capability (User Story 1)
 
 In a new project's `pyproject.toml`:
 
