@@ -9,11 +9,11 @@ readme = "README.md"
 dependencies = [
     "fastapi (>=0.163.2,<0.169.0)",
     "uvicorn (>=0.43.0,<0.44.0)",
-    # <2.3.0: 2.3.0 onward (through at least 2.6.1) hangs in the view
-    # auto-router's crossing-reduction (pyArchimate/view/layout/routing/
-    # crossings.py's _bbox), hit on every candidate merge -- raise once
-    # upstream fixes it.
-    "pyarchimate (>=2.0.0,<2.3.0)",
+    # 2.3.0 through 2.6.2 hung in the view auto-router's crossing-reduction
+    # (pyArchimate/view/layout/routing/crossings.py), hit on every candidate
+    # merge. Fixed in 2.6.3 ("bound double-crossing untangle scan to stop a
+    # hang", pyArchimate/pyArchimate#238) -- floor raised to require it.
+    "pyarchimate (>=2.6.3,<3.0.0)",
     "rapidfuzz (>=3.14.3,<4.0.0)",
     "pyyaml (>=6.0,<7.0)",
     "llm-provider-config",
