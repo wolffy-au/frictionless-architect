@@ -148,6 +148,18 @@ if [[ -n "$mem_available_mb" ]]; then
   fi
 fi
 [[ $pytest_workers -lt 1 ]] && pytest_workers=1
+# Hard cap regardless of core/memory headroom: each worker's file I/O crosses
+# the workspace's 9p/drvfs bridge (AGENTS.md "Known environment quirks"), and
+# a scoped run (few packages, so a high core/pkg_count quotient) was pushing
+# the host-side disk queue hard enough to worsen the modelling-specification
+# xdist test-isolation races seen under scripts/platform_checks.sh's real
+# fan-out. The budget is a TOTAL of 4 pytest workers running at once across
+# every concurrently-fanned-out package job, not 4 per package job -- divide
+# it by pkg_count instead of just capping each job's own worker count at 4,
+# or pkg_count jobs each capped at 4 still oversubscribes up to 4*pkg_count.
+total_worker_cap=$(( 4 / pkg_count ))
+[[ $total_worker_cap -lt 1 ]] && total_worker_cap=1
+[[ $pytest_workers -gt $total_worker_cap ]] && pytest_workers=$total_worker_cap
 
 run_package_checks() {
   local pkg="$1" name="$2"
@@ -172,7 +184,7 @@ run_package_checks() {
   fi
 }
 
-echo "Running per-package checks (mypy, pytest, behave) in parallel ($pytest_workers pytest worker(s) per package)..."
+echo "Running per-package checks (mypy, pytest, behave) in parallel ($pytest_workers pytest worker(s) per package, $(( pytest_workers * pkg_count )) total)..."
 pids=()
 names=()
 for pkg in packages/*/; do
