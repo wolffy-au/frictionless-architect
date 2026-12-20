@@ -6,9 +6,11 @@ description = "Modelling Specification: conversational ArchiMate model authoring
 version = "0.0.0"
 requires-python = ">=3.11,<3.14"
 readme = "README.md"
+# Model-tooling capability only (build/validate/render/viewpoints/check-derived pipeline):
+# stdlib plus pyArchimate/pyyaml/defusedxml/rapidfuzz/filelock. The conversational
+# authoring HTTP service (app.py/router.py/ui.py) needs the `authoring` extra below
+# (ADR-0045 amendment).
 dependencies = [
-    "fastapi (>=0.163.2,<0.169.0)",
-    "uvicorn (>=0.43.0,<0.44.0)",
     # 2.3.0 through 2.6.2 hung in the view auto-router's crossing-reduction
     # (pyArchimate/view/layout/routing/crossings.py), hit on every candidate
     # merge. Fixed in 2.6.3 ("bound double-crossing untangle scan to stop a
@@ -16,26 +18,37 @@ dependencies = [
     "pyarchimate (>=2.6.3,<3.0.0)",
     "rapidfuzz (>=3.14.3,<4.0.0)",
     "pyyaml (>=6.0,<7.0)",
-    "llm-provider-config",
-    "digital-twin-knowledge-graph",
-    "pii-gateway",
-    "litellm (>=1.0.0,<2.0.0)",
     "defusedxml (>=0.7.1,<0.8.0)",
-    # Server-side rendering of LLM chat replies to sanitised HTML (GH #185).
-    "markdown (>=3.7,<4.0)",
-    "nh3 (>=0.2.18,<0.3.0)",
     # Transitive floor for GHSA-v4x8-3wr5-3wq8 et al. (filelock) — already satisfied by the
     # lock, pinned here so Dependabot's per-manifest graph agrees with it.
     "filelock (>=4.2.1)",
 ]
 
+[project.optional-dependencies]
+# Conversational ArchiMate model authoring HTTP service only; never imported by the
+# model-tooling pipeline (model_io.py/rendering.py/viewpoints.py/puml.py/c4.py/derived.py).
+authoring = [
+    "fastapi (>=0.163.2,<0.169.0)",
+    "uvicorn (>=0.43.0,<0.44.0)",
+    "llm-provider-config",
+    "digital-twin-knowledge-graph",
+    "pii-gateway",
+    "litellm (>=1.0.0,<2.0.0)",
+    # Server-side rendering of LLM chat replies to sanitised HTML (GH #185).
+    "markdown (>=3.7,<4.0)",
+    "nh3 (>=0.2.18,<0.3.0)",
+]
+
+[project.scripts]
+modelling-specification = "modelling_specification.cli:main"
+
 [tool.poetry]
 packages = [{ include = "modelling_specification", from = "src" }]
 
 [tool.poetry.dependencies]
-llm-provider-config = { path = "../llm-provider-config", develop = true }
-digital-twin-knowledge-graph = { path = "../digital-twin-knowledge-graph", develop = true }
-pii-gateway = { path = "../pii-gateway", develop = true }
+llm-provider-config = { path = "../llm-provider-config", develop = true, optional = true }
+digital-twin-knowledge-graph = { path = "../digital-twin-knowledge-graph", develop = true, optional = true }
+pii-gateway = { path = "../pii-gateway", develop = true, optional = true }
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

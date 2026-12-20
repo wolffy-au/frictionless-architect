@@ -19,7 +19,7 @@ package-mode = false
 controls-compliance-catalog = { path = "packages/controls-compliance-catalog", develop = true }
 digital-twin-knowledge-graph = { path = "packages/digital-twin-knowledge-graph", develop = true }
 llm-provider-config = { path = "packages/llm-provider-config", develop = true }
-modelling-specification = { path = "packages/modelling-specification", develop = true }
+modelling-specification = { path = "packages/modelling-specification", extras = ["authoring"], develop = true }
 pii-gateway = { path = "packages/pii-gateway", develop = true }
 portal = { path = "packages/portal", develop = true }
 

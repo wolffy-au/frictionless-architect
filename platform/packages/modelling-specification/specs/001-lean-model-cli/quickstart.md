@@ -10,7 +10,7 @@ In a new project's `pyproject.toml`:
 
 ```toml
 [tool.poetry.dependencies]
-modelling-specification = { git = "https://github.com/wolffy-au/frictionless-architect.git", subdirectory = "platform/packages/modelling-specification" }
+modelling-specification = { git = "<this repo>", subdirectory = "platform/packages/modelling-specification" }
 ```
 
 ```bash
@@ -54,7 +54,9 @@ file per the precedence in `data-model.md`.
 cd platform
 poetry run pytest packages/modelling-specification/tests/unit/test_cli.py
 poetry run pytest packages/modelling-specification/tests/unit/test_modelling_specification_package.py
-poetry run pytest packages/modelling-specification/tests/unit/test_config.py   # new, this feature
+poetry run pytest packages/modelling-specification/tests/unit/test_config.py      # new, this feature
+poetry run pytest packages/modelling-specification/tests/unit/test_packaging.py   # new, this feature
+poetry run pytest packages/modelling-specification/tests/unit/test_derived.py     # new, this feature
 ```
 
 These cover: the dependency-boundary assertion (FR-006), config discovery/precedence/invalid-

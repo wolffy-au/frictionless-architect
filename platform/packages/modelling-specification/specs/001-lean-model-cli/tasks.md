@@ -1,5 +1,4 @@
 ---
-
 description: "Task list for the lean model tooling dependency and end-to-end CLI (GH #237, #238, #145)"
 ---
 
@@ -26,19 +25,19 @@ machinery Foundational builds.
 
 ## Phase 1: Setup
 
-- [ ] T001 [P] In `platform/packages/modelling-specification/pyproject.toml`, move `fastapi`,
+- [X] T001 [P] In `platform/packages/modelling-specification/pyproject.toml`, move `fastapi`,
   `uvicorn`, `litellm`, `markdown`, `nh3`, `llm-provider-config`, `digital-twin-knowledge-graph`,
   `pii-gateway` out of `[project.dependencies]` into a new `[project.optional-dependencies]`
   table under the key `authoring`; mark the three path dependencies `optional = true` in
   `[tool.poetry.dependencies]` (research.md, "Split the dependency surface"). `pyarchimate`,
   `pyyaml`, `defusedxml`, `rapidfuzz`, `filelock` stay in `[project.dependencies]`.
-- [ ] T002 [P] In the same file, add `[project.scripts]` with
+- [X] T002 [P] In the same file, add `[project.scripts]` with
   `modelling-specification = "modelling_specification.cli:main"` (research.md, "console-script
   entry point").
-- [ ] T003 In `platform/pyproject.toml`, change the `modelling-specification` path dependency
+- [X] T003 In `platform/pyproject.toml`, change the `modelling-specification` path dependency
   to `{ path = "packages/modelling-specification", extras = ["authoring"], develop = true }`
   — this repo's own checkout still runs the authoring service and its tests.
-- [ ] T004 Refresh both Poetry locks (`platform/poetry.lock` via `poetry lock` run from
+- [X] T004 Refresh both Poetry locks (`platform/poetry.lock` via `poetry lock` run from
   `platform/`, and the repo-root `poetry.lock`) to pick up T001–T003's `pyproject.toml`
   changes. Depends on T001, T002, T003.
 
@@ -53,44 +52,44 @@ ADR decision (Constitution Principle X).
 
 **⚠️ CRITICAL**: US2 and US3 depend on this phase. US1 does not.
 
-- [ ] T005 Draft an amendment to `docs/adr/0045-tool-model-separation-for-multi-tenant-use.md`
+- [X] T005 Draft an amendment to `docs/adr/0045-tool-model-separation-for-multi-tenant-use.md`
   recording three extensions to its existing decision: (1) the `authoring` extra split
   (T001–T003), (2) the `[tool.modelling_specification]` config-file source added alongside the
   existing `FRICTIONLESS_*` env vars (T007–T011 below), (3) `check_derived.py`'s logic moving
   into the package (T019 below) — the one script ADR-0045's Consequences section explicitly
   left behind, now brought in line with `validate.py`/`viewpoints.py`. Per Constitution
   Principle X, filed as an amendment, not a new ADR (plan.md Constitution Check).
-- [ ] T006 Update `ARCHITECTURE.md`'s `modelling-specification` package narrative to mention
+- [X] T006 Update `ARCHITECTURE.md`'s `modelling-specification` package narrative to mention
   the `authoring` extra and the `[tool.modelling_specification]` config-file source, and
   update `docs/adr/README.md`'s `0045` index line to summarize the amendment. Constitution
   Principle X requires an Accepted ADR's reflection in `ARCHITECTURE.md` in the same PR as the
   amendment — ADR-0045's index entry is already marked **A** (reflected); if this task lands
   in a separate commit from T005 within the same PR, mark the index entry **A\*** until it
   does. Depends on T005.
-- [ ] T007 [P] In `platform/packages/modelling-specification/src/modelling_specification/cli.py`,
+- [X] T007 [P] In `platform/packages/modelling-specification/src/modelling_specification/cli.py`,
   add a `_load_config_table(explicit_path: str | None) -> dict[str, str]` function: if
   `explicit_path` is given, read that TOML file's `[tool.modelling_specification]` table via
   the standard-library `tomllib`; otherwise walk up from `Path.cwd()` to the nearest
   `pyproject.toml` and read the same table there (empty dict if none found or the table is
   absent). Only `model_dir`, `model_name`, `c4_system` keys are read; any other key in the
   table is ignored (data-model.md, "Project-Local Configuration File").
-- [ ] T008 In `cli.py`, add `--model-dir`, `--model-name`, `--c4-system`, `--config` options to
+- [X] T008 In `cli.py`, add `--model-dir`, `--model-name`, `--c4-system`, `--config` options to
   the top-level `argparse.ArgumentParser` (`ap`), before `add_subparsers()`, so they are
   parsed regardless of which subcommand is given (contracts/cli.md, "Global options").
-- [ ] T009 In `cli.py`'s `main()`, after parsing args and before dispatch, resolve each of
+- [X] T009 In `cli.py`'s `main()`, after parsing args and before dispatch, resolve each of
   `model_dir`/`model_name`/`c4_system` in precedence order — the parsed CLI flag, else the
   matching `FRICTIONLESS_*` environment variable if already set, else the config table from
   T007, else no action — and for a value that came from the CLI flag or the config table
   (never for one already in the environment), set the matching `FRICTIONLESS_MODEL_DIR` /
   `FRICTIONLESS_MODEL_NAME` / `FRICTIONLESS_C4_SYSTEM` environment variable (data-model.md,
   "Resolved Setting"; FR-008). Depends on T007, T008.
-- [ ] T010 In `cli.py`, move `from modelling_specification import model_io, rendering` out of
+- [X] T010 In `cli.py`, move `from modelling_specification import model_io, rendering` out of
   module scope and into each subcommand handler function (`_build`, `_render`, `_validate`,
   and the new handlers added in Phase 5) immediately before first use, so the import — and
   therefore `model_io.py`'s import-time constant resolution — happens after T009's environment
   variables are set, not before (research.md, "Resolve config precedence in `cli.py`, before
   `model_io` is imported"). Depends on T009.
-- [ ] T011 In `cli.py`, catch the `ValueError` `model_io.env_dir`/`_model_name` already raise
+- [X] T011 In `cli.py`, catch the `ValueError` `model_io.env_dir`/`_model_name` already raise
   for an invalid value, and re-raise or print it with the offending setting's name and which
   source produced it (CLI flag, environment variable, or the config file's path) so the error
   is actionable per FR-010, rather than only the existing bare message. Depends on T010.
@@ -113,7 +112,7 @@ of the authoring-only packages are installed (spec.md US1 Independent Test).
 
 ### Tests for User Story 1
 
-- [ ] T012 [P] [US1] Add `platform/packages/modelling-specification/tests/unit/test_packaging.py`:
+- [X] T012 [P] [US1] Add `platform/packages/modelling-specification/tests/unit/test_packaging.py`:
   parse `pyproject.toml` with `tomllib` and assert that none of `fastapi`, `uvicorn`,
   `litellm`, `markdown`, `nh3`, `llm-provider-config`, `digital-twin-knowledge-graph`,
   `pii-gateway` appear in `[project.dependencies]` — only under
@@ -122,13 +121,13 @@ of the authoring-only packages are installed (spec.md US1 Independent Test).
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] In `platform/packages/modelling-specification/README.md`, document the
+- [X] T013 [US1] In `platform/packages/modelling-specification/README.md`, document the
   `authoring` extra, the console-script entry point (alongside the existing `python -m`
   form), and a minimal external-consumer `pyproject.toml` snippet with install, version-pin
   and upgrade guidance that links to the repository's existing release process rather than
   stating a new compatibility guarantee (FR-004, FR-005; Clarifications Q3). Depends on T001,
   T002.
-- [ ] T014 [US1] Manually run quickstart.md's "Downstream consumer: install and run the
+- [X] T014 [US1] Manually run quickstart.md's "Downstream consumer: install and run the
   model-tooling capability" section end to end (a scratch project, or a temporary venv in
   `/tmp`/the scratchpad directory) and fix any drift found between the documented commands
   and actual behaviour. Depends on T001, T002, T004, T013.
@@ -148,7 +147,7 @@ invalid config file produces an actionable error (spec.md US2 Independent Test).
 
 ### Tests for User Story 2
 
-- [ ] T015 [P] [US2] Add `platform/packages/modelling-specification/tests/unit/test_config.py`
+- [X] T015 [P] [US2] Add `platform/packages/modelling-specification/tests/unit/test_config.py`
   covering: config-file-only resolution (FR-007), an environment variable overriding the
   config file (FR-008 scenario 2), a CLI flag overriding both (FR-008 scenario 3), no config
   file/env var/flag leaving this repository's own default behaviour unchanged (FR-009), and a
@@ -157,11 +156,11 @@ invalid config file produces an actionable error (spec.md US2 Independent Test).
 
 ### Implementation for User Story 2
 
-- [ ] T016 [US2] In `platform/packages/modelling-specification/README.md`, document the
+- [X] T016 [US2] In `platform/packages/modelling-specification/README.md`, document the
   `[tool.modelling_specification]` table (the three keys, data-model.md's schema) and the
   CLI-flag > env-var > config-file > default precedence order, as an amendment to the existing
   ADR-0045 environment-variable table (FR-005, FR-007, FR-008). Depends on T005, T006, T007–T011.
-- [ ] T017 [US2] Manually run quickstart.md's "Downstream consumer: configure once" section
+- [X] T017 [US2] Manually run quickstart.md's "Downstream consumer: configure once" section
   (the `[tool.modelling_specification]` example) and fix any drift found. Depends on T007–T011,
   T016.
 
@@ -182,7 +181,7 @@ scripts (spec.md US3 Independent Test).
 
 ### Tests for User Story 3
 
-- [ ] T018 [P] [US3] Extend `platform/packages/modelling-specification/tests/unit/test_cli.py`
+- [X] T018 [P] [US3] Extend `platform/packages/modelling-specification/tests/unit/test_cli.py`
   with: `pipeline` on a valid model running build→validate→render and reporting success
   (FR-011 scenario 1); `pipeline` on an invalid model stopping after validation, before
   render, with a non-zero exit (FR-011 scenario 2); `pipeline --check` against stale/orphaned
@@ -192,14 +191,14 @@ scripts (spec.md US3 Independent Test).
 
 ### Implementation for User Story 3
 
-- [ ] T019 [US3] In `cli.py`, add a `pipeline` subcommand with `--check`/`--no-svg` options:
+- [X] T019 [US3] In `cli.py`, add a `pipeline` subcommand with `--check`/`--no-svg` options:
   call `model_io.write_and_validate()`; on any error, report and return non-zero without
   calling render; on success, call `rendering.render_diagrams(check=args.check,
   svg=not args.no_svg)` and report per its `code`/`stale`/`orphan` result, matching `_render`'s
   existing reporting shape (FR-011; data-model.md, "End-to-End Pipeline Command Run";
   contracts/cli.md, "Pipeline subcommand sequence"; plan.md's new pipeline activity diagram).
   Depends on T010.
-- [ ] T020 [P] [US3] Create
+- [X] T020 [P] [US3] Create
   `platform/packages/modelling-specification/src/modelling_specification/derived.py`: port
   `check()`, `SERVING_EXCEPTIONS`, `IT4IT_FLOW_EXCEPTION_REASON` and `_accepted_reason()`
   verbatim from `.claude/skills/model-archimate/scripts/check_derived.py`, plus a
@@ -207,25 +206,25 @@ scripts (spec.md US3 Independent Test).
   `python -m modelling_specification.derived`, matching `viewpoints.py`'s existing pattern
   (FR-014, FR-016; research.md, "Move `check_derived.py`'s logic into a new
   `modelling_specification.derived` module"). Depends on T005.
-- [ ] T021 [US3] In `cli.py`, add `viewpoint-list`, `viewpoint-show SLUG`, and
+- [X] T021 [US3] In `cli.py`, add `viewpoint-list`, `viewpoint-show SLUG`, and
   `viewpoint-check MODEL --view NAME --viewpoint SLUG` subcommands that call
   `modelling_specification.viewpoints`' existing `list`/`show`/`check` logic directly
   (FR-013; contracts/cli.md subcommand table). Depends on T010.
-- [ ] T022 [US3] In `cli.py`, add a `check-derived MODEL [--json] [--strict]` subcommand that
+- [X] T022 [US3] In `cli.py`, add a `check-derived MODEL [--json] [--strict]` subcommand that
   calls `derived.check()` directly and reports in the same format
   `check_derived.py`'s own `main()` does (FR-014). Depends on T020, T010.
-- [ ] T023 [US3] Rewrite `.claude/skills/model-archimate/scripts/check_derived.py` as a thin
+- [X] T023 [US3] Rewrite `.claude/skills/model-archimate/scripts/check_derived.py` as a thin
   wrapper shelling into `poetry run python -m modelling_specification.cli check-derived`,
   matching `validate.py`'s existing wrapper pattern exactly (imports, `PLATFORM` path,
   `subprocess.run`) (FR-016). Depends on T022.
-- [ ] T024 [P] [US3] Add `platform/packages/modelling-specification/tests/unit/test_derived.py`
+- [X] T024 [P] [US3] Add `platform/packages/modelling-specification/tests/unit/test_derived.py`
   asserting `derived.check()` produces the same findings/`unexplained_count`/`clean` shape the
   ported logic always has, including at least one accepted-exception case and the
   all-accepted / none-accepted extremes (spec.md Edge Cases; FR-014). Depends on T020.
-- [ ] T025 [P] [US3] Extend `tests/unit/test_cli.py` with `viewpoint-list`/`viewpoint-show`/
+- [X] T025 [P] [US3] Extend `tests/unit/test_cli.py` with `viewpoint-list`/`viewpoint-show`/
   `viewpoint-check`/`check-derived` subcommand tests asserting output equivalent to the
   standalone scripts, including `--json` mode (FR-013, FR-014). Depends on T021, T022.
-- [ ] T026 [US3] In `platform/packages/modelling-specification/README.md`, document `pipeline`,
+- [X] T026 [US3] In `platform/packages/modelling-specification/README.md`, document `pipeline`,
   `viewpoint-list`/`viewpoint-show`/`viewpoint-check`, and `check-derived`, and note that the
   skill script at `.claude/skills/model-archimate/scripts/check_derived.py` is now a thin
   wrapper (FR-005). Depends on T019, T021, T022, T023.
@@ -238,7 +237,7 @@ scripts (spec.md US3 Independent Test).
 
 **Purpose**: Gate compliance and closing out the superseded issue.
 
-- [ ] T027 [P] Run `ruff check`, `pyright`, `mypy` and `pymarkdown` on every file this feature
+- [X] T027 [P] Run `ruff check`, `pyright`, `mypy` and `pymarkdown` on every file this feature
   touched and fix any finding.
 - [ ] T028 [P] Run quickstart.md's full automated-validation command block
   (`test_cli.py`, `test_modelling_specification_package.py`, `test_config.py`,

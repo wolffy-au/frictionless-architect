@@ -163,8 +163,6 @@ endif
 @enduml
 ```
 
-
-
 ## Complexity Tracking
 
 Not applicable — no Constitution Check violations.
