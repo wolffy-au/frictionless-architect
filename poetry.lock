@@ -79,14 +79,14 @@ typing-extensions = ">=4.5.0"
 
 [[package]]
 name = "argcomplete"
-version = "3.7.2"
+version = "3.9.3"
 description = "Bash tab completion for argparse"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "argcomplete-3.7.2-py3-none-any.whl", hash = "sha256:6029205678bdd9c1c728a155f5f9ecf5812393f969eef58807641a2bc2aa5b19"},
-    {file = "argcomplete-3.7.2.tar.gz", hash = "sha256:aad8b69a0b9969edb62db0d1752354c0d50717b10e0cbb00e2a958381b9fc6b9"},
+    {file = "argcomplete-3.9.3-py3-none-any.whl", hash = "sha256:ef2964bcf8ec0b46015be696bf5fa2ad78e2f3b176163da58a0439f01a11cc3b"},
+    {file = "argcomplete-3.9.3.tar.gz", hash = "sha256:4a5c5e3fa695b75c0d8691c9240d9720c076f22590009f34f3ee5695f8bef138"},
 ]
 
 [package.extras]
@@ -837,18 +837,18 @@ wcwidth = "*"
 
 [[package]]
 name = "commitizen"
-version = "4.20.1"
+version = "4.20.2"
 description = "Python commitizen client tool"
 optional = false
 python-versions = "<4.0,>=3.10"
 groups = ["dev"]
 files = [
-    {file = "commitizen-4.20.1-py3-none-any.whl", hash = "sha256:47412baf5614445e733a1339573977e057c94327a735dd9bb7b1046937ae0ca9"},
-    {file = "commitizen-4.20.1.tar.gz", hash = "sha256:352833227ae3a34e5f892e94cc9499737b3d0f1ca985353340946fb470ced7bd"},
+    {file = "commitizen-4.20.2-py3-none-any.whl", hash = "sha256:ad53e187c2188a0f44372cd07f4108aab6bc63fff7c143bc85adab94d06fbf64"},
+    {file = "commitizen-4.20.2.tar.gz", hash = "sha256:38b63b358ca530354324e5fc2298b50e853b05cc8cd5766b29ae347edbbee8f1"},
 ]
 
 [package.dependencies]
-argcomplete = ">=1.12.1,<3.8"
+argcomplete = ">=1.12.1,<3.10"
 charset-normalizer = ">=2.1.0,<4"
 colorama = ">=0.4.1,<1.0"
 decli = ">=0.6.0,<1.0"
@@ -1320,14 +1320,14 @@ standard-no-fastapi-cloud-cli = ["email-validator (>=2.0.0)", "fastapi-cli[stand
 
 [[package]]
 name = "filelock"
-version = "4.5.3"
+version = "4.7.0"
 description = "A platform independent file lock."
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "filelock-4.5.3-py3-none-any.whl", hash = "sha256:06886998a31a109eba424856c325ba935bc3a3d4c78e902b64a0179780f33ea9"},
-    {file = "filelock-4.5.3.tar.gz", hash = "sha256:d61a1ef06e7eb38e07eff592fc365bbb57e1811fc3f916cd571518a1f2743f60"},
+    {file = "filelock-4.7.0-py3-none-any.whl", hash = "sha256:4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b"},
+    {file = "filelock-4.7.0.tar.gz", hash = "sha256:e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"},
 ]
 
 [[package]]
@@ -2260,14 +2260,14 @@ htmlsoup = ["BeautifulSoup4"]
 
 [[package]]
 name = "markdown-it-py"
-version = "4.3.0"
+version = "4.4.0"
 description = "Python port of markdown-it. Markdown parsing, done right!"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "markdown_it_py-4.3.0-py3-none-any.whl", hash = "sha256:7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa"},
-    {file = "markdown_it_py-4.3.0.tar.gz", hash = "sha256:91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa"},
+    {file = "markdown_it_py-4.4.0-py3-none-any.whl", hash = "sha256:54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad"},
+    {file = "markdown_it_py-4.4.0.tar.gz", hash = "sha256:fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503"},
 ]
 
 [package.dependencies]
@@ -2275,9 +2275,9 @@ mdurl = ">=0.1,<1.0"
 
 [package.extras]
 benchmarking = ["psutil", "pytest", "pytest-benchmark"]
-compare = ["markdown (>=3.4,<4.0)", "markdown-it-pyrs", "mistletoe (>=1.0,<2.0)", "mistune (>=3.0,<4.0)", "panflute (>=2.3,<3.0)"]
+compare = ["markdown (>=3.4,<4.0)", "markdown-it-pyrs", "mistletoe (>=1.0,<2.0)", "mistune (>=3.0,<4.0)", "panflute (>=2.3,<4.0)"]
 coverage = ["coverage", "pytest-cov"]
-linkify = ["linkify-it-py (>=1,<3)"]
+linkify = ["linkify-it-py (>=2.2.1,<3)"]
 plugins = ["mdit-py-plugins (>=0.5.0)"]
 profiling = ["gprof2dot"]
 rtd = ["ipykernel", "jupyter_sphinx", "mdit-py-plugins (>=0.5.0)", "myst-parser", "pyyaml", "sphinx", "sphinx-book-theme (>=1.0,<2.0)", "sphinx-copybutton", "sphinx-design"]
@@ -2721,14 +2721,14 @@ et-xmlfile = "*"
 
 [[package]]
 name = "opentelemetry-api"
-version = "1.46.1"
+version = "1.46.2"
 description = "OpenTelemetry Python API"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "opentelemetry_api-1.46.1-py3-none-any.whl", hash = "sha256:d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5"},
-    {file = "opentelemetry_api-1.46.1.tar.gz", hash = "sha256:070965952c8c5c5fe4784b19c1a413aaa9d4f9e0651bc3cbac4aa8a74888acd9"},
+    {file = "opentelemetry_api-1.46.2-py3-none-any.whl", hash = "sha256:fabde235081afc2c5a5203d5df75e15297720295c423a6258ac729b60d6ac15e"},
+    {file = "opentelemetry_api-1.46.2.tar.gz", hash = "sha256:8d740299afccbd592fce4e3b37cb48f5f4719ed1ace5415b6e5db9654725ad16"},
 ]
 
 [package.dependencies]
@@ -3130,33 +3130,33 @@ testing = ["aboutcode-toolkit (>=6.0.0)", "black", "pytest (>=6,!=7.0.0)", "pyte
 
 [[package]]
 name = "platformdirs"
-version = "4.14.10"
+version = "4.16.0"
 description = "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`."
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "platformdirs-4.14.10-py3-none-any.whl", hash = "sha256:07e98f10d92bf06a67da3ed7c0ddaf972b44d2325294e42e63bf7ac56eb98207"},
-    {file = "platformdirs-4.14.10.tar.gz", hash = "sha256:4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"},
+    {file = "platformdirs-4.16.0-py3-none-any.whl", hash = "sha256:b1e850499b77dd0c1d949a34c72f54efa964c59e66eb94bcc9ea05ceeb33dc18"},
+    {file = "platformdirs-4.16.0.tar.gz", hash = "sha256:95b650a05a7ff99a7b1dc618e19ae3fd4711431d0bd42fef3ece7d4014b6a2ef"},
 ]
 
 [[package]]
 name = "playwright"
-version = "1.66.0"
+version = "1.66.1"
 description = "A high-level API to automate web browsers"
 optional = false
 python-versions = ">=3.10"
 groups = ["tests"]
 files = [
-    {file = "playwright-1.66.0-py3-none-macosx_10_13_x86_64.whl", hash = "sha256:a4e42c37b75ba20e0944d1256b80a6e7157a409aa7bd6d9c43c82d7d8c9e255c"},
-    {file = "playwright-1.66.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:b54c2f7908be95aa443ff74fd1c0f842ca87b0bef008652c339e5ae27e48bf9d"},
-    {file = "playwright-1.66.0-py3-none-macosx_11_0_universal2.whl", hash = "sha256:48746d5da5a39902c83afb07e0cb800ce056cfcfeccf184f828114202f0e0594"},
-    {file = "playwright-1.66.0-py3-none-manylinux1_x86_64.whl", hash = "sha256:1c761e39d5b665e38d99abf939781ea41d4d23a18c161683816c353d9726a143"},
-    {file = "playwright-1.66.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:105f31249b7033963135601b312c7433389845bd2cabbd73e2f5fd6e2b3e67f3"},
-    {file = "playwright-1.66.0-py3-none-win32.whl", hash = "sha256:0b773e958dd5361820a4743b6f045ba7ac5c5fa2f18319170a7f2c72bae5ac8c"},
-    {file = "playwright-1.66.0-py3-none-win_amd64.whl", hash = "sha256:7e5dc3ecbe73242f85dc0379dcb18f39938a9ab2463cc960662bd7cd3becaf7d"},
-    {file = "playwright-1.66.0-py3-none-win_arm64.whl", hash = "sha256:1a1a3616a0212d5bba360e695d46d26364c1d02c972169cf2efd268dd83e5431"},
-    {file = "playwright-1.66.0.tar.gz", hash = "sha256:fcc49836e79b31e96d8b91e7bd4059d56f74e16640a146f818a10e623a1185ee"},
+    {file = "playwright-1.66.1-py3-none-macosx_10_13_x86_64.whl", hash = "sha256:eaa9ede6f1b3f2c8382717284e5380d0cca778bce853f2226f797a69fc48d1e1"},
+    {file = "playwright-1.66.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:b39d82771387f78de4e8af24663dfe2f521951c0438e2d99288e0a4d4c7585a3"},
+    {file = "playwright-1.66.1-py3-none-macosx_11_0_universal2.whl", hash = "sha256:2d92ed205953b6b32005e1a75a1dd73c3a29963ae319bd110e0222bf91c787a5"},
+    {file = "playwright-1.66.1-py3-none-manylinux1_x86_64.whl", hash = "sha256:e7914239af3b60589b8f6c19ee6fb04a9d65ee094d1be30e7e839f5e71440aa7"},
+    {file = "playwright-1.66.1-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:097918a80904f811c6a7c1f192b6e43c08a9dbd1aa9e9a1c47c0e281659ddc46"},
+    {file = "playwright-1.66.1-py3-none-win32.whl", hash = "sha256:19f094b84d1fd6f111e388112013211113a30033a77805d5041663f476f78785"},
+    {file = "playwright-1.66.1-py3-none-win_amd64.whl", hash = "sha256:da81808829484d9986f571d8cf85781d12e9d747e44a77c2bc2abd5ae13e31db"},
+    {file = "playwright-1.66.1-py3-none-win_arm64.whl", hash = "sha256:5946c85d1bc1181fc87098c03314e75cb0db9039938f7b2bd10df3146f36ad8e"},
+    {file = "playwright-1.66.1.tar.gz", hash = "sha256:c9a5b33627171be1ad3c917b3712d6fa6d0a8bc18b43159c362da115ee79c231"},
 ]
 
 [package.dependencies]
@@ -3263,14 +3263,14 @@ type-checks = ["mypy", "types-pyyaml"]
 
 [[package]]
 name = "pyarchimate"
-version = "2.6.3"
+version = "2.6.4"
 description = "A library to create & manage Archimate files"
 optional = false
 python-versions = "<3.15,>=3.11"
 groups = ["dev"]
 files = [
-    {file = "pyarchimate-2.6.3-py3-none-any.whl", hash = "sha256:0a508ba8dacf51ce6aff0970dc843c73d693150c5ee8b1390afd0846422feb94"},
-    {file = "pyarchimate-2.6.3.tar.gz", hash = "sha256:684bec504d7ec6d719a8cdd903a29d7f3925e8a16ede16bd87c89fc6793ec6cc"},
+    {file = "pyarchimate-2.6.4-py3-none-any.whl", hash = "sha256:e0ae20c668051d873046269ab73c8c4d86c4c1120c1ccf6b1ab7e61974e1bfd6"},
+    {file = "pyarchimate-2.6.4.tar.gz", hash = "sha256:865149c0e1042816e4f9594e90a3828ac4ff576b582eca90541bea95033fd2e0"},
 ]
 
 [package.dependencies]
@@ -3510,192 +3510,176 @@ windows-terminal = ["colorama (>=0.4.6)"]
 
 [[package]]
 name = "pyjson5"
-version = "2.0.1"
+version = "2.1.0"
 description = "JSON5 serializer and parser for Python 3 written in Cython."
 optional = false
-python-versions = "~=3.8"
+python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "pyjson5-2.0.1-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:d07c502c369a88f3a0cae5e9d463ed6fe6f17e45f7b6945968ab2df7c611d377"},
-    {file = "pyjson5-2.0.1-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:6818355a4d660b43238e513a02f7a46de9213465a296cb975cced6a0339dafc3"},
-    {file = "pyjson5-2.0.1-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:46fda0fd7d371666925658a7222aef9528e7dde8b8bfb872680b78adb75518bf"},
-    {file = "pyjson5-2.0.1-cp310-cp310-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:e20dcacabaef89b9ff8769686b94258f714906f1fa6996137e85d38e715883b0"},
-    {file = "pyjson5-2.0.1-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e9bebce8288974b9dee9d63a34988306eda475e90dcdfbbe38017a80d41f3df2"},
-    {file = "pyjson5-2.0.1-cp310-cp310-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:c26dfbf0ce988a3d770ba420eb826af1896a202e98eb51fb576ff992f2468b93"},
-    {file = "pyjson5-2.0.1-cp310-cp310-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:136717f28cbc6907e41c6fd056e2849c2adbd223addc84133a9166b3788933ad"},
-    {file = "pyjson5-2.0.1-cp310-cp310-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:c9b07d954f32e24ca58ee2c3db23cef6b963d4d458d6bc286668a4ab4dc321ce"},
-    {file = "pyjson5-2.0.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:f5fefd3048a56e755ee2a5e3d6e37819bf03bc38b01e065d4029bb121c42879e"},
-    {file = "pyjson5-2.0.1-cp310-cp310-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:e56ef09d3fc85cd88f274f9b4e6570d9504d8f57c0fbb92023afb31c5b022881"},
-    {file = "pyjson5-2.0.1-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:d7214aafe42be1eb822c5685ee513df8569b6d485ef38a3c12325c52be319501"},
-    {file = "pyjson5-2.0.1-cp310-cp310-musllinux_1_2_armv7l.whl", hash = "sha256:cb5e53bf406509a942bef646668904c66f2d331528ef7d601f3882eaa163fd7b"},
-    {file = "pyjson5-2.0.1-cp310-cp310-musllinux_1_2_i686.whl", hash = "sha256:786b6979347245229a6c7b6ba27d3a36406c3b7b3008ec46a1bebddec63bf076"},
-    {file = "pyjson5-2.0.1-cp310-cp310-musllinux_1_2_ppc64le.whl", hash = "sha256:0261b3014431e344b679da8b27a27007bdc6a63648fc372cbcf66cbcedd2814b"},
-    {file = "pyjson5-2.0.1-cp310-cp310-musllinux_1_2_riscv64.whl", hash = "sha256:7e812c837e0a5fa34f1687e0a4d6467cf67cfdb7cf562623c236a641285e9fae"},
-    {file = "pyjson5-2.0.1-cp310-cp310-musllinux_1_2_s390x.whl", hash = "sha256:a9910ba42cb2f3ad55b3a5e18605d71c8cf88f4ba1d9f347d17f09637a3fda47"},
-    {file = "pyjson5-2.0.1-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:5d3c241176e73a8c0f2f527f325bfb1c397766d5acc34e3cffa4f8962a9760b8"},
-    {file = "pyjson5-2.0.1-cp310-cp310-win32.whl", hash = "sha256:b75e6e8734d78b2d1a2d8aa73df96238149ac8751d09a83d165ebb731e770f62"},
-    {file = "pyjson5-2.0.1-cp310-cp310-win_amd64.whl", hash = "sha256:1c13d6591efdd317b84eb01017a7dfc3ade38c76732abdc09937bffe77df024c"},
-    {file = "pyjson5-2.0.1-cp310-cp310-win_arm64.whl", hash = "sha256:9adf3767a806007350f14389fcf4b1cc484844d4dba49f01dff4f29670682a24"},
-    {file = "pyjson5-2.0.1-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:1727cebec0ca73597188057bb826cd96c8503ced9b22a9cc73501f2e68d91ea0"},
-    {file = "pyjson5-2.0.1-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:4833d46e8dc4bcba54db038305c8a7455d05cf8533d52a2297abff634cf69fa3"},
-    {file = "pyjson5-2.0.1-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:d73d09a5cad4e3325bd6737697d649a4594c4fde8df8eb784ed795dea845435f"},
-    {file = "pyjson5-2.0.1-cp311-cp311-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:ac66d237c78b9ecda45506225c7eed648d2e6750532e15e1ac2052acf3e2d444"},
-    {file = "pyjson5-2.0.1-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ef1c0fa8af1cac361b2bbb030be942ead42bf872f279bc8e2666a8d5d6e7e7ee"},
-    {file = "pyjson5-2.0.1-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:3e2e3ade7f34e1ad2b270fdaa6a11c31c7cb5f07379a422e9a714791d345e4bf"},
-    {file = "pyjson5-2.0.1-cp311-cp311-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:55780f15c6d00a8d7847c7291c1a09492beab61460cf1b4725177b189cfaab65"},
-    {file = "pyjson5-2.0.1-cp311-cp311-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:2f80ec4e18b2a8d42832f843b48cf06e77240c8e9cb046ea7e10752e8135ce87"},
-    {file = "pyjson5-2.0.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:94a645be2b846a6a1155296047176099b6ce987030fb7723208d364cb1b73eed"},
-    {file = "pyjson5-2.0.1-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:2c34ddc5a211ecebcfadeb9c698abd047245bac83ab7340811b77fd41aab76e4"},
-    {file = "pyjson5-2.0.1-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:3614a579966cc22bc4e83599a786bd875e2c1de4baf71898763623f670df69a2"},
-    {file = "pyjson5-2.0.1-cp311-cp311-musllinux_1_2_armv7l.whl", hash = "sha256:1925fa0b53bf722d6d263e1eeafd6c009dd4dc975bc481e03786497b2c25eb08"},
-    {file = "pyjson5-2.0.1-cp311-cp311-musllinux_1_2_i686.whl", hash = "sha256:497b4d61617db4498a20b47827939034d9234c695d44df7dc907ec455068070e"},
-    {file = "pyjson5-2.0.1-cp311-cp311-musllinux_1_2_ppc64le.whl", hash = "sha256:d8ca0d3e4fc92dd20ae76d067ae692cac35161f83f0712c5b20d8f7ba73730b9"},
-    {file = "pyjson5-2.0.1-cp311-cp311-musllinux_1_2_riscv64.whl", hash = "sha256:6899d9e22660862fb9baf3eb5ac9b2887eb478b18d14f95de94feffed5ce0558"},
-    {file = "pyjson5-2.0.1-cp311-cp311-musllinux_1_2_s390x.whl", hash = "sha256:4671741493245604579cd9a9c044fd12341a0a61cf0fda8fb844812e29a1a488"},
-    {file = "pyjson5-2.0.1-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:1f5ae05506fc86bbe5716ec102cd023d20d2051f43f4eb3a741b557616c3245d"},
-    {file = "pyjson5-2.0.1-cp311-cp311-win32.whl", hash = "sha256:90ef60fe98b6d0eaef3a6cdc81a6b1c6acb135a061bc695c00f3b6fdb86f3f90"},
-    {file = "pyjson5-2.0.1-cp311-cp311-win_amd64.whl", hash = "sha256:9f5d62dfe22810a3ad2252c1b0d7f89b0673255263410d999d88bfd6f46b0ca8"},
-    {file = "pyjson5-2.0.1-cp311-cp311-win_arm64.whl", hash = "sha256:25ee8af17c19d0a31adc3672adc9c92429130e171e6fbe374468519892fd218b"},
-    {file = "pyjson5-2.0.1-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:ee62394660d54e76ff8a968c8194b252be23d184f05a00238d4def9624454ea6"},
-    {file = "pyjson5-2.0.1-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:58dfa4cf5c327e14c530b16c23e812c021fe53b19e6f9cdfce257d8c02244895"},
-    {file = "pyjson5-2.0.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:07cb90a31f962a6de9e49592a306046ee015da73510c6d215e9481a2a21c9ac2"},
-    {file = "pyjson5-2.0.1-cp312-cp312-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:ef4026a90a68cd2bcb64d89ca064a1615b60a61c7694714e2b8ef30434f365b5"},
-    {file = "pyjson5-2.0.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:04b4929a7adf0e0720da92ac54c92d408e8057158be3ccc34da17c7767a9af78"},
-    {file = "pyjson5-2.0.1-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:e889b039d6bffda9a6b8d822073bbdb4a60166af22f075e7faa0c03c2dfcf17b"},
-    {file = "pyjson5-2.0.1-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:a08e99d0a33463728fb016f5eec680504499c4be280dac016de2da70ec55b0db"},
-    {file = "pyjson5-2.0.1-cp312-cp312-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:035c094feb6a9d4312183f9f34228d976102eefb971e9e3dd972d8c7900a466a"},
-    {file = "pyjson5-2.0.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6d178025a5317db44663dc87aab90f34674991b3da40dbedc3c108e7b03b6466"},
-    {file = "pyjson5-2.0.1-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:381ca5b3172bccf9c29c5823a0173ab9118d579d0f5bb4fca20b803daa6e72d5"},
-    {file = "pyjson5-2.0.1-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:8e158caf0dd7fbf7afe12f92fcc9cba26bceac4b38615c087fd592e9e3240d9f"},
-    {file = "pyjson5-2.0.1-cp312-cp312-musllinux_1_2_armv7l.whl", hash = "sha256:c8010e9a02b6a0719234f8d074639f9051afe579ff0f74d3367af1d8b4c7d839"},
-    {file = "pyjson5-2.0.1-cp312-cp312-musllinux_1_2_i686.whl", hash = "sha256:3543e067d1d8ab6cb1cd41add38a42eaf82e9a7e802e8a08f1acda9f22199b00"},
-    {file = "pyjson5-2.0.1-cp312-cp312-musllinux_1_2_ppc64le.whl", hash = "sha256:3e496938e7e0defc33bfbd0ff581d4ffdc428c598cc5d679232f34df27f7330a"},
-    {file = "pyjson5-2.0.1-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:2badbc101908123905a38789cc552b99ab896a7ec0ce4fa6ee2bb7b613c85c1b"},
-    {file = "pyjson5-2.0.1-cp312-cp312-musllinux_1_2_s390x.whl", hash = "sha256:b1b0df4898e2e046fa1e9b5df436fe11d9b681b1e5fc9877508d982d2059aaf1"},
-    {file = "pyjson5-2.0.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:8fcc96c429888f2293f672e33d01da8a0847cd5116a773c9a1903b8bc2f12bc1"},
-    {file = "pyjson5-2.0.1-cp312-cp312-win32.whl", hash = "sha256:48c97e2f7f02171948f8a7ed6c9b2b2faea00653a3348d9e810238a688f07b6c"},
-    {file = "pyjson5-2.0.1-cp312-cp312-win_amd64.whl", hash = "sha256:8dea9976eea0aa7af8b5ad49df3fa831d6bda08ffd7bb11409d6a81961491219"},
-    {file = "pyjson5-2.0.1-cp312-cp312-win_arm64.whl", hash = "sha256:264ab65fb7d68a763567c2302151f1f074bf053c8479939aa8e75f5f9518fe31"},
-    {file = "pyjson5-2.0.1-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:8a661d292801b38434d5288bf7329f9b50b3a693b1d2941c7595175842692eba"},
-    {file = "pyjson5-2.0.1-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:1cb5c1c066038ce6e1922d9d5be23f5cd14d5b5a3c96e6358aa5d0e379014a93"},
-    {file = "pyjson5-2.0.1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:7417eab751817fa5f070e41975d9df4aec3532d21389073318161f63cd96d636"},
-    {file = "pyjson5-2.0.1-cp313-cp313-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:cc4802093b4ab9039367774988486fd04754cf416c32aebf94a94bafd8b8a478"},
-    {file = "pyjson5-2.0.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:bc3181274ed19ecb2315cf85a499bf83002554f42c72453666c616059d665a7b"},
-    {file = "pyjson5-2.0.1-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:5398306b8aa253e620af9ed8085767de9cd28d6846da45e535e80fcffa9f33d7"},
-    {file = "pyjson5-2.0.1-cp313-cp313-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:b97b592287d52a6ec5af84dca94aab02b185f72f8ddb6fc99c58efb8891be5cd"},
-    {file = "pyjson5-2.0.1-cp313-cp313-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:4efbf5e910a3aa6f330a92d1ae940dda5ed662976ed5056526baaf2e1821f95d"},
-    {file = "pyjson5-2.0.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:0e042f9b869e7f21d5f53a2638e5d0cf1daaba2342127c8777c502daf972602e"},
-    {file = "pyjson5-2.0.1-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:26074370d7a6dd38b6e8c28a2f10c790fc6dec938ec22ec3de6c93c97d195f10"},
-    {file = "pyjson5-2.0.1-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:3cb163a495096716a7a01d052b60bda0308ecfaeddcb2d50a247ba9d707e3e40"},
-    {file = "pyjson5-2.0.1-cp313-cp313-musllinux_1_2_armv7l.whl", hash = "sha256:5fdd66bdddc2d53421ab7427bedcd2ca9b2f1b4b3b464381aa60d305c94be38c"},
-    {file = "pyjson5-2.0.1-cp313-cp313-musllinux_1_2_i686.whl", hash = "sha256:4ad222a3eff1cc93f9b70894c5f3d2ff5e46531e88feaa4818e329d5f3ae4307"},
-    {file = "pyjson5-2.0.1-cp313-cp313-musllinux_1_2_ppc64le.whl", hash = "sha256:63f5cf25113dd1bf3bfeda211d99413e58ec6b9036ff34f7b69f85f23695e9c4"},
-    {file = "pyjson5-2.0.1-cp313-cp313-musllinux_1_2_riscv64.whl", hash = "sha256:b0001eecce9080e6c170e978786501e8931e2075a3d15f5260e1bdd6a45e8976"},
-    {file = "pyjson5-2.0.1-cp313-cp313-musllinux_1_2_s390x.whl", hash = "sha256:40371c73cc83ed81914028786a6cc5950bdf300ae82443df83a5dfa80c582fca"},
-    {file = "pyjson5-2.0.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:c9dca542eeb6e8fbbc1fe3373bfd18ae6250f1aedc78f39242ac12c8837091b8"},
-    {file = "pyjson5-2.0.1-cp313-cp313-win32.whl", hash = "sha256:d30c8b2c91d530be475a8fab6dde8c3bcd3e89b999c9e0f05aec2bf2c24b0638"},
-    {file = "pyjson5-2.0.1-cp313-cp313-win_amd64.whl", hash = "sha256:67f8f5b8d3e3b2ca5f618c928729986aa00fb588c476c0d0d3a151633ff41e0d"},
-    {file = "pyjson5-2.0.1-cp313-cp313-win_arm64.whl", hash = "sha256:bdf30ce5b1242f63254d936b30af75cae237fab0ee71cc2544163c82b6bc9201"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-macosx_10_13_universal2.whl", hash = "sha256:954c14d40022fa40e0d36e0ebd337e9e90fd71145592d25a0e2868344e3daca0"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-macosx_10_13_x86_64.whl", hash = "sha256:f57529b98d21e8b76f8bc51af9d3c3057dd04a92287fd21ef7ec55255ca6f5c5"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-macosx_11_0_arm64.whl", hash = "sha256:545b655ef0b59f39fc29e2b63b4dadd45e447ad77bad2fdca859ff4db69e21f5"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:b519de49dd4cbf254179749e5c6bfe9bd8fd1f97e7755bff2e17cc6f79f85aa5"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:de48fbd0466c114c17f408be7bcbc5b3aedeb29ff5f73187022915e6d5eb7817"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:fe6516ff9ab94368c18ff8ac0ebdb53fac9e047da093d43e67d5e7cd98cdd0bf"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:ea7aadacac7ac6661117b708175f6beff75e132322c08bbf3794d8ec4ba572b4"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:e5c339bcac113dfc30a1f88f23af273d67bb6169abee1684c0dd27daa71a32f9"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:075de0f1e5e0ffee174a8941b5d9d8af632772a6e5eebe92fb0899db7f6ab7fa"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:c463c9bf508c1d316191898a3c0bfc03dd3de67bdc02f480b0742ac5c859eaeb"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-musllinux_1_2_aarch64.whl", hash = "sha256:54427c8cad0c1a516bad5b4457167cde1e7ef7ee563e28a944f59b3c7413b6a0"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-musllinux_1_2_armv7l.whl", hash = "sha256:ca04839cecd364cb53de7ebcd81fd5915193707d968730ea1c8d4ff5c9c2f1a8"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-musllinux_1_2_i686.whl", hash = "sha256:13a2de8b14aeb576b1623c8af419510bf871b8d9cc2308db41a46bcc94d00f2f"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-musllinux_1_2_ppc64le.whl", hash = "sha256:c8a689f5252e9791bfbc8fa916999202556a1e8c7b24dfd72de1ad84c493e10a"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-musllinux_1_2_riscv64.whl", hash = "sha256:3dc0c2c80fd9d1e4c26f8b6c91a54d38b48648b93ae3f09355856c75fda3e460"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-musllinux_1_2_s390x.whl", hash = "sha256:13d78b3e2c60b81bd7e6b00e6ab24a664ba1fd64b5d86baa65c4cdfae1fff7ae"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-musllinux_1_2_x86_64.whl", hash = "sha256:a7b640dbeabbd7d975170f793f90a7500cc5d510aeae9364a1bc558bcc5336ed"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-win32.whl", hash = "sha256:46e7c5525034fde8abf3aaf100ed7660c1b618ccd3205544ed7c99e4c55cf201"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-win_amd64.whl", hash = "sha256:207c00e7f9641e0358bdc848a1c0610f26f2e8bd51d73bd64e5a0ab3b725f1d8"},
-    {file = "pyjson5-2.0.1-cp313-cp313t-win_arm64.whl", hash = "sha256:4917d5b6186bfa48ec4d85326e2a09769a5f7844963307ab2710429e1f743264"},
-    {file = "pyjson5-2.0.1-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:573fecd7cad4e24d232053f9ebf331c80fe1b0ed6e2064f7614797a7f691e7ca"},
-    {file = "pyjson5-2.0.1-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:a8ade508a046a5407a322c098e3b7e6033216b158a7746eb8962b7a4cdbf9248"},
-    {file = "pyjson5-2.0.1-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:4635e349bb1d1f1e854dc790f14be31b6cb198d6453848e8d86818104074f805"},
-    {file = "pyjson5-2.0.1-cp314-cp314-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:3d274697f81f143abac12ce256a06b61635c30d0f8cc11eefae7182655dac9a5"},
-    {file = "pyjson5-2.0.1-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:be4e2242e55a2651fd8696cfd67ec8e04f54f4ed6c089cceea2b63763a7516d8"},
-    {file = "pyjson5-2.0.1-cp314-cp314-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:af855c680feaa39cae4a44914ee2863eeae1549f37ce58069c747b3d4803999a"},
-    {file = "pyjson5-2.0.1-cp314-cp314-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:bb769d90516da904e6cf0ba58f3d5830f4a5804486b5e85c5ca42ba3146d187a"},
-    {file = "pyjson5-2.0.1-cp314-cp314-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:6484c14e07aa46abeb3cb2ff0204a765260763ad7cf3f87f601f26b20ed607f3"},
-    {file = "pyjson5-2.0.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cc03673adb544324500d79b2acfe2ced038998b2aceb564d335de9cc238cbdb0"},
-    {file = "pyjson5-2.0.1-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:5d714daf784bec2e14fc06c0c26e4a373a6157eaeddaed2d5a7b7b6ae2aabc33"},
-    {file = "pyjson5-2.0.1-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:5cf3ded356730e08b5941a16db6525efc0de26f35468ab09ad573056c4efc6e5"},
-    {file = "pyjson5-2.0.1-cp314-cp314-musllinux_1_2_armv7l.whl", hash = "sha256:cc00d4669fb4170c28b2c9ed3cd1c2af9f21727c55d6866030cc154f31f68747"},
-    {file = "pyjson5-2.0.1-cp314-cp314-musllinux_1_2_i686.whl", hash = "sha256:a77a91c2e019476345c03cde105da44100daaabc3fa56f82f2bd9eb2ebbcb698"},
-    {file = "pyjson5-2.0.1-cp314-cp314-musllinux_1_2_ppc64le.whl", hash = "sha256:9ae54e5d717982cb7a082c700ab1f7f965c6aedea6fcb003ec4bdeac4f02bf52"},
-    {file = "pyjson5-2.0.1-cp314-cp314-musllinux_1_2_riscv64.whl", hash = "sha256:ce4f5b67b3a6fab623a31d83416b51a5b2c97cb172194f214078484bbb4783a6"},
-    {file = "pyjson5-2.0.1-cp314-cp314-musllinux_1_2_s390x.whl", hash = "sha256:f8d2e61f7bed0b40cfe5f62375581bf56d7b5b9707c9d74747b5931149d7d376"},
-    {file = "pyjson5-2.0.1-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:2930140edd1a64eb42689993c5ae317bca2e6bc785b5dc5053bd5e9d184c98ad"},
-    {file = "pyjson5-2.0.1-cp314-cp314-win32.whl", hash = "sha256:51733f91dda897239ca10928f363ce6f4b5eadaf797e74477f6c1c3222c185a7"},
-    {file = "pyjson5-2.0.1-cp314-cp314-win_amd64.whl", hash = "sha256:698c73aacff49ea35bbbf7f700a97785626201ea7aa2e1f1e0a4fe23788c3be2"},
-    {file = "pyjson5-2.0.1-cp314-cp314-win_arm64.whl", hash = "sha256:d447e2e5756f89abfd0ad82d1438075bcbc701c1cc9279b43d24825aaac67356"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:5603be4f0cb9685d7c2cbd408ddec21b33f415252bee00ac7969f20b5789a1d1"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:87267520a256b3f2dba7f2995b745e8b3f2dd72bbf8436010a5191f7809f8ab6"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:77e58307b74019d90aff9f2781bcffbbea3315b15fc814f8fa9b8d334b956ff4"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:dd1712038837342dea73ed526883e53c6e85a158242b6f574b9ad9cdd3199c7f"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1dba36677c77aed5d680827c65478933705ca156a34838f1250ea191ffc27662"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:04356d0c09e58907f60675d33859f269473479b90add5026231ef2fadba5207e"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:b331a0fbe2ae26f4ccb88045ebaecc00aeeeab23ff858f9a2223cedd969ec6d6"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:5ca55878d923ba5764254ad1c020c22b33e6161b3555d1f457b8060f2b3c6c17"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:35e18d11e4c2034b78a664affe18c153a8efbf8872cf6bed7f12dc4fb819d440"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:b710a7489b6e134890eaa1fdb285e9644a1e730c1cfcf1cd90a87859b87a84a9"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:08920c0dd6aba3fb6bc6c849e6f05731c5fb2716cd651de424ff60cdd12eae65"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-musllinux_1_2_armv7l.whl", hash = "sha256:e166dadb3275025cff5ee8602131372a3ea171c6727b3fc6e44697348e3972c5"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-musllinux_1_2_i686.whl", hash = "sha256:ea3c2b4e7b8e209e7f59bd6a925d79b69cd0a4ffa12f2df0c6af55514c8b2227"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-musllinux_1_2_ppc64le.whl", hash = "sha256:b710fc8ce00c984c8865131f05a8536163e1d3caffb9d081647879eca7424670"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-musllinux_1_2_riscv64.whl", hash = "sha256:a9784d79275d1b06d95f2920c3f260ce5d3f6671f65a1fae1464f83fbfc834a0"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-musllinux_1_2_s390x.whl", hash = "sha256:0ef86c53d0e14991b5b0fe58f225e3d8faec437aa0a70da4762525b6bc2fca10"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:1d9faccf5a9e86f14104eec31c13428ef8baeb867182ce107e0c68fcc5c62477"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-win32.whl", hash = "sha256:2df497af7ab03cf82d9278a4707a83d0ae4e6d727f919a883b5ccec3f7d92650"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-win_amd64.whl", hash = "sha256:3b31cf4f4a4f01800812865af3b02f6700cefb9377e4d9a9c6b78fdcf41fd973"},
-    {file = "pyjson5-2.0.1-cp314-cp314t-win_arm64.whl", hash = "sha256:15f0d8baea89d35c6c01c60b944c778a79cac10f77f71b727f1b244e2c7a8ccb"},
-    {file = "pyjson5-2.0.1-cp38-cp38-macosx_10_9_universal2.whl", hash = "sha256:c2c70319f4be1d5833557a1abbae8a72243cbdb62fdda7c82a32a24aeb5007ee"},
-    {file = "pyjson5-2.0.1-cp38-cp38-macosx_10_9_x86_64.whl", hash = "sha256:bcf554ef39c637e37db39280659d672943ff1c3889fbc3ed0292ea84c1487793"},
-    {file = "pyjson5-2.0.1-cp38-cp38-macosx_11_0_arm64.whl", hash = "sha256:7726b337c40d3878375755ededc4a110eef966661562c738c989b91f64437973"},
-    {file = "pyjson5-2.0.1-cp38-cp38-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:3867be39061aa50c4ef9781f2a3ae1a125f2dee40f5b14704497b07e51d50944"},
-    {file = "pyjson5-2.0.1-cp38-cp38-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:50d031f5140aa63b199fcefc9d2ead7c22e864cb7036e1c0c1700eb6f2989199"},
-    {file = "pyjson5-2.0.1-cp38-cp38-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:dffd1fb255c815d04c95ecfa20e21ce96df3d1a2068afd757b7a095ba69b7956"},
-    {file = "pyjson5-2.0.1-cp38-cp38-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:b3b9422db273c45da1fdf977f2e66a12ce2a6484baaf7b996965f465222bb642"},
-    {file = "pyjson5-2.0.1-cp38-cp38-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:dc3a664d894681314e6ce53d03735a463e36e320caff3f9b3d8f249a9aadac9f"},
-    {file = "pyjson5-2.0.1-cp38-cp38-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d0a5a1bd0c6daf83201bbd82987ec225e13bf0c0506f42a47278990c99acefa5"},
-    {file = "pyjson5-2.0.1-cp38-cp38-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:75b1b8e3ac1d747819038acf1c59c3d12dd3d793739e7c0e547ec6ddd11d9542"},
-    {file = "pyjson5-2.0.1-cp38-cp38-musllinux_1_2_aarch64.whl", hash = "sha256:1b0da3fadbe62ee81b03566849c576abf06921d4b36df7fd9a28503f19edcfeb"},
-    {file = "pyjson5-2.0.1-cp38-cp38-musllinux_1_2_armv7l.whl", hash = "sha256:28ee0a39692c8a4118222deab8ad7c239084f3a6531109f17f662640fcb3f24a"},
-    {file = "pyjson5-2.0.1-cp38-cp38-musllinux_1_2_i686.whl", hash = "sha256:67d6b506c13b84ab019f297ac1e918cc2f4c33a3deeb4493b97fb068b91a3476"},
-    {file = "pyjson5-2.0.1-cp38-cp38-musllinux_1_2_ppc64le.whl", hash = "sha256:0daa97829ad832e79e556c387d621286562b79cac0502a64f5ad96843050f4a1"},
-    {file = "pyjson5-2.0.1-cp38-cp38-musllinux_1_2_riscv64.whl", hash = "sha256:78723988cface78999805b6359dac9b872b73afb7845cc4e6dff4cfaf2af2974"},
-    {file = "pyjson5-2.0.1-cp38-cp38-musllinux_1_2_s390x.whl", hash = "sha256:fd9f1cd76042d4157cfb4e6aa1bcfa4a20fdc1e5b29c3148e846c4c679ca65a8"},
-    {file = "pyjson5-2.0.1-cp38-cp38-musllinux_1_2_x86_64.whl", hash = "sha256:72af5d1d2979969642f30aab4b2f5aa6748bb38e80fcd0bab6afcfd091a81bba"},
-    {file = "pyjson5-2.0.1-cp38-cp38-win32.whl", hash = "sha256:9e2c6783a0bc112fed2550bd6659237a21a22b587e6d83f423f0dd9d286a7dbd"},
-    {file = "pyjson5-2.0.1-cp38-cp38-win_amd64.whl", hash = "sha256:82eae8318a2254157c1777e2f245b951dbda80380ab13f6ea5432d7b57a30236"},
-    {file = "pyjson5-2.0.1-cp39-cp39-macosx_10_9_universal2.whl", hash = "sha256:50140a71c02b9d502366c977ca00829e7344affdb3b6b25b645dec436d71542d"},
-    {file = "pyjson5-2.0.1-cp39-cp39-macosx_10_9_x86_64.whl", hash = "sha256:6ebc9c1c505bf610d2334ed5588841019775f7cc6e4f0810fccd5bfaff6fd55d"},
-    {file = "pyjson5-2.0.1-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:f71a1d85877f5235cccd4995cee5930c8fecf4621fd76d19aef34302636ccd46"},
-    {file = "pyjson5-2.0.1-cp39-cp39-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:8c62fa6541c1857c1e27569fca5a8baf818bd77574602212c77d8655ade4fb6e"},
-    {file = "pyjson5-2.0.1-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:eb4e03c930023ba47261b5108f287a1a52a49a06f17ac9a199e7c01e2b0d6171"},
-    {file = "pyjson5-2.0.1-cp39-cp39-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:18afd79c2138d68ab89903556c99bff4aaf1a55bddd16ca6b72443b316f575ad"},
-    {file = "pyjson5-2.0.1-cp39-cp39-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:e47b73de266054d3e126249b0050c5c5434c8f55f1c1de98d34fc776cedf97b3"},
-    {file = "pyjson5-2.0.1-cp39-cp39-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:3df82cfe805c7e0f93c0fe7e5aacd6641aff2e54b0859329e095eb8e0c580506"},
-    {file = "pyjson5-2.0.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4e75aabffd398c1cf03fd12ba8ecc296eacbb0051dd721c004afe81e1f788cbd"},
-    {file = "pyjson5-2.0.1-cp39-cp39-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:41bfb80c10e6c370ecd98dfe5da1ce57abacbc46164a9fa099116a6479b7a496"},
-    {file = "pyjson5-2.0.1-cp39-cp39-musllinux_1_2_aarch64.whl", hash = "sha256:35e8ab84ced52ad1e5c85fbf151cd263bf0162d37cab9a45e3ee13578000893b"},
-    {file = "pyjson5-2.0.1-cp39-cp39-musllinux_1_2_armv7l.whl", hash = "sha256:4898e4b9089c07662562faaa5099d88557af98ad0bc2f38f7f557dee115f8ef7"},
-    {file = "pyjson5-2.0.1-cp39-cp39-musllinux_1_2_i686.whl", hash = "sha256:80dac1d7d57c5a5e684d830a5157272d4ea234b033cb1857cdbcf2689a1dac8e"},
-    {file = "pyjson5-2.0.1-cp39-cp39-musllinux_1_2_ppc64le.whl", hash = "sha256:0213a9203cf045c5a3678facbbd164d9f00d645e55e707e36dd3b916a9e05002"},
-    {file = "pyjson5-2.0.1-cp39-cp39-musllinux_1_2_riscv64.whl", hash = "sha256:358e251da1cb7e591fd5e6e09db5987215a70651ea7a9e45f061c32e32457b4b"},
-    {file = "pyjson5-2.0.1-cp39-cp39-musllinux_1_2_s390x.whl", hash = "sha256:6476dddcbd019b9b7fde4a4b817a83f18f5c49ad7d21a4a6254d251ea7a7f6b7"},
-    {file = "pyjson5-2.0.1-cp39-cp39-musllinux_1_2_x86_64.whl", hash = "sha256:ef10ea9098aab120b2e5c8b339b58690604f1dce7002a1f4edc49dae7d5acbd5"},
-    {file = "pyjson5-2.0.1-cp39-cp39-win32.whl", hash = "sha256:a8e32790cf0d4371ad0d9b5e21bdce051cc8a5d858a784d2ff4919a1bffef841"},
-    {file = "pyjson5-2.0.1-cp39-cp39-win_amd64.whl", hash = "sha256:c959d3509e5c5b448246ac3a8fe6d171eb50d92c67b202af62414b584a669b1c"},
-    {file = "pyjson5-2.0.1-cp39-cp39-win_arm64.whl", hash = "sha256:1ffac43a997590577532ddc888b3b6289e2bf361e5e43c743c89cb127c92f257"},
-    {file = "pyjson5-2.0.1.tar.gz", hash = "sha256:a5b0e322e847b198a50d8a1ef16d6b2b19129644dc018d76773e81ef1487ca39"},
+    {file = "pyjson5-2.1.0-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:1623fb801c3019fad2aa2164d4384f7db1e2f4df4c50d789b31fec228adddcb4"},
+    {file = "pyjson5-2.1.0-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:2eebfc45575f12326280e960a328be8f7352b1b00e4713324287f4cc30b96323"},
+    {file = "pyjson5-2.1.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:9ecadafc05a4c8f0842c8143b8856af294798aa21564abaa640849c27bb6ae92"},
+    {file = "pyjson5-2.1.0-cp310-cp310-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:b5daa6c2d426b28e03f918c3b2cb2bd0671c4d568f3edf90ab5ee32fea1e8162"},
+    {file = "pyjson5-2.1.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1133d6bbddae1cca125db72e4ff6298579d840cb81549d0e07fefd1412bd6c32"},
+    {file = "pyjson5-2.1.0-cp310-cp310-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:c35adc2b57d8ef644c79c19d45421dcf6aa8e6d75486c90075b8555adbf0695b"},
+    {file = "pyjson5-2.1.0-cp310-cp310-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:851a87d8b949f04b3cf0a026ad607f8c14670ccdd1eb973d91be3a4492dc939a"},
+    {file = "pyjson5-2.1.0-cp310-cp310-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:ee21252c8770d01c2c00b2455fe9243a12c4797b2f3431da71aa7eebf67b1177"},
+    {file = "pyjson5-2.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ec5a25d77fb260942fa46304116e1b89b865ed1632c1085fc8162f119273aff6"},
+    {file = "pyjson5-2.1.0-cp310-cp310-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:b5f9ca9edda4872b3f9cd8135d8d7e6cd2a335bb6e15f8935396c4bd66761f3e"},
+    {file = "pyjson5-2.1.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:12a5aa8fb4bd5e0ae83e349ab72a36e127c0e654abf5891ce0ab882276b24720"},
+    {file = "pyjson5-2.1.0-cp310-cp310-musllinux_1_2_armv7l.whl", hash = "sha256:b5441a875c5f597cec8e9506e34febb950b7df9bbff78558b07597108c90eb7a"},
+    {file = "pyjson5-2.1.0-cp310-cp310-musllinux_1_2_i686.whl", hash = "sha256:6d34eaf2856e4f00a9661bc9c82e8afa5938d95365fd4a6148903e461c35e6ef"},
+    {file = "pyjson5-2.1.0-cp310-cp310-musllinux_1_2_ppc64le.whl", hash = "sha256:502d909f867440f4084ecb48a3e6910c2628e110d22f562d6df20da732a65479"},
+    {file = "pyjson5-2.1.0-cp310-cp310-musllinux_1_2_riscv64.whl", hash = "sha256:aec45408c87f19109afc9eacf9686496f3af3e7f4399b2b7d64cf2487a284513"},
+    {file = "pyjson5-2.1.0-cp310-cp310-musllinux_1_2_s390x.whl", hash = "sha256:18454d49cba9ef3335ca22b3a7cb77fd457ad1d1cae726d943664735357f3b40"},
+    {file = "pyjson5-2.1.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:233e88a688f3834fd7f70029ffc33225ada6b0af3a35bdf2aeabe18d8cea7aee"},
+    {file = "pyjson5-2.1.0-cp310-cp310-win32.whl", hash = "sha256:da96bfa761accd3c7ebca20a474dcab6a476d5c9213fbf514838b5b662da1a30"},
+    {file = "pyjson5-2.1.0-cp310-cp310-win_amd64.whl", hash = "sha256:4c91a18ebbdd932d5cfdc4d3b2452914a6271d9a162d4037e008e92b923bc1da"},
+    {file = "pyjson5-2.1.0-cp310-cp310-win_arm64.whl", hash = "sha256:d0be6978c52e4106753d5c30954fc28769488137bdf19ef6825b0d848c78aa3f"},
+    {file = "pyjson5-2.1.0-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:bba4564792410cdb22be6828b0cc19e48f0446a1bb95ac95ca34b3082f9d39c8"},
+    {file = "pyjson5-2.1.0-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:b560a7ee7e3fba64a2aff015cca46cf08559a59b0472046e4c43ba154d9e437f"},
+    {file = "pyjson5-2.1.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:2ec175070bf68b4da04cf29cd043bf503647dcf96feded6dbf580f9616480e76"},
+    {file = "pyjson5-2.1.0-cp311-cp311-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:4b9d20205c4e47bc9cb02c251c514e3479993ae6db2fcac736be95e9bef7a128"},
+    {file = "pyjson5-2.1.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2afb777e1e53a2c7a22f270ff398c2aae43a662f6504c7b0dbceaed6284c58db"},
+    {file = "pyjson5-2.1.0-cp311-cp311-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:25b8670db4543f6a920baa76b78dec55591c55dad40237b90bfd81e239c2d2a2"},
+    {file = "pyjson5-2.1.0-cp311-cp311-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:bb5934c46a122b78175c513bd843cc8d5d96b60ea21b83df4dad24a858e838d9"},
+    {file = "pyjson5-2.1.0-cp311-cp311-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:13116c2d27627d1364b4371f354d70a9532307cdaee6c8a3f5fb71f7f0b46c3b"},
+    {file = "pyjson5-2.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ff11aa9a5435cf2f8376214039ae97613097499bc5c42a344e2a4ea3f769316b"},
+    {file = "pyjson5-2.1.0-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:701ea39eb11074ebe9abbba70b024852f6cd8fb2d45a9b4fe735e3c6cbb8e686"},
+    {file = "pyjson5-2.1.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:9ecf3cba9796edadae98cd3634bbc3358e09b0e57a315803ed2162a95745ed09"},
+    {file = "pyjson5-2.1.0-cp311-cp311-musllinux_1_2_armv7l.whl", hash = "sha256:d7fb6932b4edc9eaa7c319589897c2f6991dfa3180dcc4c3bfb4223e1ae54d8d"},
+    {file = "pyjson5-2.1.0-cp311-cp311-musllinux_1_2_i686.whl", hash = "sha256:e331bfd933666e84d5acc69065b3313af6ac67a5dcc46735bdbc22f15f872a42"},
+    {file = "pyjson5-2.1.0-cp311-cp311-musllinux_1_2_ppc64le.whl", hash = "sha256:d4011674f00fe8ddbd83a76e7dc539a7c500d591bd0ad4476176fdd85817104a"},
+    {file = "pyjson5-2.1.0-cp311-cp311-musllinux_1_2_riscv64.whl", hash = "sha256:e4286b063b55f79eabdcdb0b5167b8cacdcf383fc8455e4c9df91934c4f78508"},
+    {file = "pyjson5-2.1.0-cp311-cp311-musllinux_1_2_s390x.whl", hash = "sha256:51e3ebb65ad38d0334825ea6593a27d6aa352271692146307fd35517768af427"},
+    {file = "pyjson5-2.1.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:7f8ae1acb64128cde0a593275127b322fb3974cfd55e5591c214f968e77c845a"},
+    {file = "pyjson5-2.1.0-cp311-cp311-win32.whl", hash = "sha256:821adc729b94e284df0d34b733208cfeee3a709ea9bcd5d7bccca8aa25f23587"},
+    {file = "pyjson5-2.1.0-cp311-cp311-win_amd64.whl", hash = "sha256:0e1b5a755d7df98fd06c067206f50da715918a2bb3326f7a84c884ac8cbc342b"},
+    {file = "pyjson5-2.1.0-cp311-cp311-win_arm64.whl", hash = "sha256:18537b99dd4de961599e63d908703dbecfa439bca258fc62b449717f1b23bcd4"},
+    {file = "pyjson5-2.1.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:0605a101b0109e05eece74f432243d5a93633837562c4404b399a1d3d60f2d95"},
+    {file = "pyjson5-2.1.0-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:7ca70a98516321301fda169882e29d46ec6fc27c850e05fdfa03378c9bb38cc2"},
+    {file = "pyjson5-2.1.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:b672057131087ec7fe522e9a773e029c3e4aa7a96e6f80eeb7ec0e3adb46d5e9"},
+    {file = "pyjson5-2.1.0-cp312-cp312-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:bf465d4297c78f62bc7b95e6abaaf4e4468d8e71d33b8e08e71f821a256bbefb"},
+    {file = "pyjson5-2.1.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:cbb3168072ebeb5e05123f0d868c691000cb69b037e638b4a9453f4ad258779f"},
+    {file = "pyjson5-2.1.0-cp312-cp312-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:612be5de0188dc0f4613c6c7be4182bb139d5ade50cd6435a75216db353ef0b2"},
+    {file = "pyjson5-2.1.0-cp312-cp312-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:cf7ce2a7a635d43c10d33fed2d1673ab8a43cd2c467bbdfcceea6e8db1ac4bd4"},
+    {file = "pyjson5-2.1.0-cp312-cp312-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:82d7084f30e55c6025e7f187a77163438f14a8f9291526e84aa1125c38911ef5"},
+    {file = "pyjson5-2.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b56d4d9b2ad97ba409e4a6180e8b37ba4ef9551eb6c187b14115f556cca4b5c7"},
+    {file = "pyjson5-2.1.0-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:8ad941703f076e2ed3aaeaaeb7acd4299057f3102d1e45280a40a11a96c19b97"},
+    {file = "pyjson5-2.1.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:bccdad2204111b0edc317adce40c069da3209f4e4ecae7da197aec6df032e2db"},
+    {file = "pyjson5-2.1.0-cp312-cp312-musllinux_1_2_armv7l.whl", hash = "sha256:978e25dbc25108371e927e6f79c1381764746b3cfe8733b338a7b9b6c42095b1"},
+    {file = "pyjson5-2.1.0-cp312-cp312-musllinux_1_2_i686.whl", hash = "sha256:5d07a52bb42ab73b49b07f425a01fdffc1eace22fd4ce9958a5a9006b38d95ec"},
+    {file = "pyjson5-2.1.0-cp312-cp312-musllinux_1_2_ppc64le.whl", hash = "sha256:09a1efd7d136282b6e189e70bbaace9272ea6f3c4b24b863d4f2f491177bb5a0"},
+    {file = "pyjson5-2.1.0-cp312-cp312-musllinux_1_2_riscv64.whl", hash = "sha256:9f878cc0caf0ca59687f89e56da6070ad60972734ad439ca042c51edb98fa2f0"},
+    {file = "pyjson5-2.1.0-cp312-cp312-musllinux_1_2_s390x.whl", hash = "sha256:82ab0a2b16c45c8396bdced10df11ed6928eac4703c1a27eee345a4ca1a219c3"},
+    {file = "pyjson5-2.1.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:eac40f4c546c5fbd9b855a2bfd7f4dde02777d3c2f8d2481cc0447996aec3d96"},
+    {file = "pyjson5-2.1.0-cp312-cp312-win32.whl", hash = "sha256:c4eb1814cc3d3110c213957d4cfcc44d49f4c5e54a1fa3cf71d1b6b4dbb0e8de"},
+    {file = "pyjson5-2.1.0-cp312-cp312-win_amd64.whl", hash = "sha256:3d6be183cb901e631ecc39d1d6599a77fbb7ec1218067af3f5c1b6cd1341fd2b"},
+    {file = "pyjson5-2.1.0-cp312-cp312-win_arm64.whl", hash = "sha256:4826366b0f60af21e905eb5ef7200d9012815f60fe891ea7051df2d993766e4c"},
+    {file = "pyjson5-2.1.0-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:fae4933d0f0ed7b6101f2ec914e48870b1c25eff0890f591e11eca9ce9b544af"},
+    {file = "pyjson5-2.1.0-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:9738b50c605279ba8c7aae7ddb9ce62741c66734f75be8d05eec5b17b57c8b6c"},
+    {file = "pyjson5-2.1.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:8b3ef1cc3291703be686cc8c72ff2910a7eca8738200dad2202f882fb65d787b"},
+    {file = "pyjson5-2.1.0-cp313-cp313-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:0751b58bbf15dc5555a43ca324e9f4fffaebfc3a20a498b0512be0d8474a17d1"},
+    {file = "pyjson5-2.1.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:114bb542d6c90e42ba810b933c5393cb1962fc88edef17d4d3a9446f3a46a99f"},
+    {file = "pyjson5-2.1.0-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:eb2a4d338b5781a97512d15a204dce0e75426b7ae4e6c51510ce0cd3fd4e4d49"},
+    {file = "pyjson5-2.1.0-cp313-cp313-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:402d6e2802bc7b0695432c6d9004c9d35452320f5f676f8a27188a66768bbb87"},
+    {file = "pyjson5-2.1.0-cp313-cp313-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:3e700f2289cec91dea41006094356e250d91f5c085cd78b279a6237e8b347645"},
+    {file = "pyjson5-2.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a678812bc64269516d46b7daaa28f8274c4165616dcccc42d6ce962349d9a3b8"},
+    {file = "pyjson5-2.1.0-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:7409e4294ff837e576dae5200ec30c6114604d2e8293c10e7e5c78fd23900e7e"},
+    {file = "pyjson5-2.1.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:56cb56141f3bc129863d328e65336561c0c4f4a58ccf828f09d7c3079a15fc66"},
+    {file = "pyjson5-2.1.0-cp313-cp313-musllinux_1_2_armv7l.whl", hash = "sha256:5856a6415d134a661c39b1beebfa465413d68b0902a1ecc3d7676eb93163f7e5"},
+    {file = "pyjson5-2.1.0-cp313-cp313-musllinux_1_2_i686.whl", hash = "sha256:2cfb21fbd132547117463691ac28cf6c03ca1548d378c44b8c5d9e479eab92a9"},
+    {file = "pyjson5-2.1.0-cp313-cp313-musllinux_1_2_ppc64le.whl", hash = "sha256:465f0595418a71d4b37c143374422e94d91bc7b60abd469e6d60f667a00f11fa"},
+    {file = "pyjson5-2.1.0-cp313-cp313-musllinux_1_2_riscv64.whl", hash = "sha256:5a24d2256d8f6ef27f0c855ae0e840c9163fe33d4a9f0bd71f315acfa64956eb"},
+    {file = "pyjson5-2.1.0-cp313-cp313-musllinux_1_2_s390x.whl", hash = "sha256:2028edf618c7e9c4db35b6ee1531623049415c5e61ea82b3d5f995091d5963b1"},
+    {file = "pyjson5-2.1.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:4e6cb985d470352536fbfc3acd7a35a1c355f765c2ff22bea0b7adf3c3484f8c"},
+    {file = "pyjson5-2.1.0-cp313-cp313-pyemscripten_2025_0_wasm32.whl", hash = "sha256:560388f4bd9e01ecd15b2f8ff59e4a17c6a4ce0e33c1be84b0171a39349fd50b"},
+    {file = "pyjson5-2.1.0-cp313-cp313-win32.whl", hash = "sha256:4cffdea5b21ca44e815f13812c79e76a9126554981c7c961a9ed26567e6ad41e"},
+    {file = "pyjson5-2.1.0-cp313-cp313-win_amd64.whl", hash = "sha256:56915e549dcd5ab09ce727731994ed7d2f5ad17c97efde96b32844d2f3d179df"},
+    {file = "pyjson5-2.1.0-cp313-cp313-win_arm64.whl", hash = "sha256:c37d9e6f4f126a5a6df76b883e6c9d87496ee4338042c9cb214bc682d3163772"},
+    {file = "pyjson5-2.1.0-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:5e0b6e6aa04189232752a0b245e4508022dcdeed75b57aad6ac8518aba980d60"},
+    {file = "pyjson5-2.1.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:6e79140312305203406ed622c661b3ecaecc0ebdf72dccee4da81fdc07f5934e"},
+    {file = "pyjson5-2.1.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:01eea32d88c13043c3d5b1ad3fd0898c6d736c65d68ccbc0b6ed11d38ffe437e"},
+    {file = "pyjson5-2.1.0-cp314-cp314-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:9fae19982dc07004f82386414dfb494d14ce8fdd0ff13933d53b452d148e9a02"},
+    {file = "pyjson5-2.1.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:463d626eb8306deb34081b5cbacd525497898a5405ab0552bfd9ed5f90d03ca5"},
+    {file = "pyjson5-2.1.0-cp314-cp314-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:c5c2ec4895ba1e1966cbab1a8869ced70d3164b8fdfd119d1196dd3287e79f93"},
+    {file = "pyjson5-2.1.0-cp314-cp314-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:11c3c02ab9d6dffbb570edda67bb46ad2991fe1aab0067c16912943e6e1ff12b"},
+    {file = "pyjson5-2.1.0-cp314-cp314-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:dd4d16b0cf837629e8aefb767c53760979be58161a9928331798602a93680a39"},
+    {file = "pyjson5-2.1.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:20ebe6c174afae8417995845d4060585726953dfda55dc7498d6288d592b3f02"},
+    {file = "pyjson5-2.1.0-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:91d0e395f0e0a1ad14a1fd3711aab99144281b6ac84ac0ae9b70c42a4d52870b"},
+    {file = "pyjson5-2.1.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:03ab74122fc47ab63d447b634918e72784bb9b29b5fb05e3b5857099f0f9775e"},
+    {file = "pyjson5-2.1.0-cp314-cp314-musllinux_1_2_armv7l.whl", hash = "sha256:87f3998df7237e54c2e9071e1a878f81d4d3c0c54fdb86eda9138085b6da2764"},
+    {file = "pyjson5-2.1.0-cp314-cp314-musllinux_1_2_i686.whl", hash = "sha256:ae27ad6446cae0b40e1e3bf3db502bf918061a87de8be5f4cffa38ce830608e2"},
+    {file = "pyjson5-2.1.0-cp314-cp314-musllinux_1_2_ppc64le.whl", hash = "sha256:3f0095f36a1c9905b9d0d229d26bd5b0c3667c2c9672df90bce84a826edb39e6"},
+    {file = "pyjson5-2.1.0-cp314-cp314-musllinux_1_2_riscv64.whl", hash = "sha256:f5f919463cf648b11abf73555ab86f876f2ad2740bb680c7e912527bde0a4df1"},
+    {file = "pyjson5-2.1.0-cp314-cp314-musllinux_1_2_s390x.whl", hash = "sha256:951001ce595df71d3008482e5dd78d852f3a41a475f570812e78cb3525890eb0"},
+    {file = "pyjson5-2.1.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:e924ce308de308c9741ea8742aebfb77a23801ee0df9ec7c1d80cb35c3a7fdc0"},
+    {file = "pyjson5-2.1.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl", hash = "sha256:1b3ba21e400192300c17d492a80a743a3373a448490795e2ec8b77d6d67c5709"},
+    {file = "pyjson5-2.1.0-cp314-cp314-win32.whl", hash = "sha256:adeb485df3633f98a1f89f387a4d22591207e7b4548e35adc41daa269dcec7d4"},
+    {file = "pyjson5-2.1.0-cp314-cp314-win_amd64.whl", hash = "sha256:ce21f10cf5f5c69350d55ee1bf598d1b9ad06b3523e8ff1e056f8208feb41ab7"},
+    {file = "pyjson5-2.1.0-cp314-cp314-win_arm64.whl", hash = "sha256:2ebe0fada990ae82974641ffbbe4a97d0d2fde1d493b8066fa818a0e8cb4bc86"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:874ba6d00ac0018a46af5c5f851f8fa1a4544909e1d70f8b97470d53ab50b243"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:80417c88a5c780dbaafa637e3c72a369441f1f3db348e5c3285fb7ca20e7d56b"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:3a83e1fb0fa1a8e8dcde99108e4a4d0994bbaa66739f80badd4dc023b16c0d5c"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:a5cffd32b8131d9c419d53113a20833cc00fa2148ae1508ebf63deecff66b1fe"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7169081805d106d5ac781200a63b86156f1e29d4aa3e5bf7e17f3fd43345cc72"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:21c4c68659bdc7fbd632c48092ec2f10de396e93fdd1cfbe27c0e0f2db9cc457"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:56ed9277bbbcf173da247b1eb95fd71ab036632eaa7341d81f9022b90ea28796"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:fa06193856564c5caac8820e2b0b6eeb9cc4b5578fcd604c6919989aa1566daa"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:1ca262ea7360b647cece1998993522879409a0c665f220656fe8def94d56cdf4"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:b6b6ced6c2b3370546df64954ff271efcf36317d19f6284e197ad2f303697d86"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:fe04a944ec942670a694c302e6d49b50a2f962c79814f276a36efb1661f5bcc8"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-musllinux_1_2_armv7l.whl", hash = "sha256:fe8be75f755763dddb2e64c9044cd2add1b7f498a8da7f55fa92e6d35d994689"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-musllinux_1_2_i686.whl", hash = "sha256:ea45011dc07b0876d598300b64d061e5bab58909c583f4cbf41810b2252879e4"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-musllinux_1_2_ppc64le.whl", hash = "sha256:b319771553de8a9719f56f9553d10ef2fff50924f8299cea292446012d6ec319"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-musllinux_1_2_riscv64.whl", hash = "sha256:15ab4951488a38ba8656e9ae847aa4524ca5c515367b62d3a69e08202d46a409"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-musllinux_1_2_s390x.whl", hash = "sha256:ddd5e4be542329cad262a133c229a08e2aae7f1ab12382958c9b87de15746150"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:be049d0e6da5611d5cb737668581ad492c6ce0b3354ff39239e5d4348634a662"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-win32.whl", hash = "sha256:bd5f6a3a0561379e2e16cabc8be5dd7f508412623217da1fe98f4fecd28c39b9"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-win_amd64.whl", hash = "sha256:8a3fef3bda1a5b28e3cf182c640c8d3609304fb201dc8c843b6952b74200a3eb"},
+    {file = "pyjson5-2.1.0-cp314-cp314t-win_arm64.whl", hash = "sha256:0bdb03056189419d0c5aff3dd07ba29d5332ee1261739e08af935a8f4a1ed9b0"},
+    {file = "pyjson5-2.1.0-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:848f95a7affebc646fc5205fd96300cead82b54e60e68058b2908688fe384424"},
+    {file = "pyjson5-2.1.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:6b47ad9876c38f96a6b1219b8f6d839c0e3c6b46ad49dd2d6ffe4ecc4f1aa562"},
+    {file = "pyjson5-2.1.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:78d04cb9658ca92a5ba6ece2a76d9471e384fef69ad8069367b6daa51539bc39"},
+    {file = "pyjson5-2.1.0-cp315-cp315-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:1a85469445f89026795563503edeff1db507158ca30843f6b9295ee68ace4dc6"},
+    {file = "pyjson5-2.1.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5cf8eec117f0c81e96737aa308d75389a3c6be5445f4374daabd322f85073542"},
+    {file = "pyjson5-2.1.0-cp315-cp315-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:d4e630b1f1d9f6389627869ed43d509b1000b6bef22c2925f738921604c8db1d"},
+    {file = "pyjson5-2.1.0-cp315-cp315-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:f3fa38839cfe815b38c6e325ec10aacebbb4f5a1964478f837f8d10c6dd7d117"},
+    {file = "pyjson5-2.1.0-cp315-cp315-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:35b6dd7639e3f3a7edd0cb4b2caa88c40e3a9d499a554614c2173ba931b110f1"},
+    {file = "pyjson5-2.1.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:78922b092469e29cd57178c5ae95b10c7b2590d90b22ab272f4f5bfb4ba51aae"},
+    {file = "pyjson5-2.1.0-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:61b9d5c9ae8fd822f2de64ca05a00c349d2e3727d6bbe9d0ee2f7d444924da93"},
+    {file = "pyjson5-2.1.0-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:aa314d611c04f4398d36aa952e00a6e7bee2641cf22db72cb6a8f881c0fca19b"},
+    {file = "pyjson5-2.1.0-cp315-cp315-musllinux_1_2_armv7l.whl", hash = "sha256:574dd0ee0487d19d82453ddb5f047ad73f228a7c5e674b543b84e9c533dc53e4"},
+    {file = "pyjson5-2.1.0-cp315-cp315-musllinux_1_2_i686.whl", hash = "sha256:24d77653cd3ce765dba3a99b4ef6e772d5d41031eba4131b67ba06ae5bfdd1d0"},
+    {file = "pyjson5-2.1.0-cp315-cp315-musllinux_1_2_ppc64le.whl", hash = "sha256:42361e8939a70c56b842216fbba9c8e1e2dfd196269a773363c3e528ff6fdc86"},
+    {file = "pyjson5-2.1.0-cp315-cp315-musllinux_1_2_riscv64.whl", hash = "sha256:762317285b0b30e1eadca705c7172f363606094da175ad4e750a67c1e150233d"},
+    {file = "pyjson5-2.1.0-cp315-cp315-musllinux_1_2_s390x.whl", hash = "sha256:a51a01ebfd8c3e3f1a165611b4ae747b2ee0fad00ee126df1da3be1a14adc847"},
+    {file = "pyjson5-2.1.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:bfc7e9719d30290b2179b908dd73e223bdf3c88331a06d7919a4193258c7f344"},
+    {file = "pyjson5-2.1.0-cp315-cp315-pyemscripten_2026_5_wasm32.whl", hash = "sha256:22c0c0cd5708a0a0e9f3ed7d83595dfb81051e3b2d7c9ff17fa9da158f2adfc3"},
+    {file = "pyjson5-2.1.0-cp315-cp315-win32.whl", hash = "sha256:809cf85f2defdfd7194932d77762680f835e6315028b4dd181740026c8ceca04"},
+    {file = "pyjson5-2.1.0-cp315-cp315-win_amd64.whl", hash = "sha256:84faf783331cf656a4e7e20b144ab05c691c51c09e5815946abb81c0a107c6b3"},
+    {file = "pyjson5-2.1.0-cp315-cp315-win_arm64.whl", hash = "sha256:1af33fb391d79eb5749c5a613ae8c7d6539577ad6361066865d9003f35e55949"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-macosx_10_15_universal2.whl", hash = "sha256:81f45b2486d37264333c9190c9beb4fac9f279ec89258ef8b799f779600fa91c"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:a0012848b81785519ece1e352b7bc0e6c96c6bcb46af85d8f0012a65e2d60e1e"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:d920e78f2a8404c0d7ba06daa48e1cecda9ded8e42fb208babeb811729d99e2b"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:b362eea813259988366a3fb8b4259cdee0f88d5838ff2aa7bf7e2502d34a839d"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:aaf7d7405641156b690fbea8daff95ea1d7bf364b08b97a75a1cd4e5f306a55d"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:a6878cb024f647e4b0ee5b3a7c2e401e7ccd5f0d4e9b2d702701caaf8998b143"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:d3ba63bc89cc8fbd90bcf2c6289d4bc1d412a3d6632cc158d222ea4fcb4f2d04"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:c7ea6c3d5338677753c9c0666b04df51ac5239c87177453bcaf765ef2d9bbc6a"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4939765eaedacf9524851c8a6fc46d64abc22a15f1d93593427adf35317c4f43"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:95f2e038486cb8e46f1a28e4fb3f23fe148c6ad92ff70ae8774b5ce4bef12e88"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:2c0958b27c8e27b5270a01d24a9c49f277102a07216dbee576089af89c7ec731"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-musllinux_1_2_armv7l.whl", hash = "sha256:16608214e25e69a8a66fc05832a605e7bc3b32794d1ef4e950476954b268a9b9"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-musllinux_1_2_i686.whl", hash = "sha256:76720380db66c7efa6f6e2cc13b317046c05ec6a9886e45e36e86fd6f65db1e5"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-musllinux_1_2_ppc64le.whl", hash = "sha256:f87957ca168ea4b97148b8d1a0c31de6c58e07215208fcdde2c4a191fadb94c0"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-musllinux_1_2_riscv64.whl", hash = "sha256:d0c93d4116db0c4767c18c2999862119ba0e395aeedd66b705dea16474c4c990"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-musllinux_1_2_s390x.whl", hash = "sha256:8187cfebe2334327e5b136903ec106288fa4567dacea545fd8c978a34ac53c2c"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:c854bdd6d96c03f727b0ca100c2fa71c68ca0580ca76ff55b2d6f6c3607dbd40"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-win32.whl", hash = "sha256:6c3b3e07b2066db744da70a6c6f2f92a097c6d4ba8f744a1b5fc9da69a1f6523"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-win_amd64.whl", hash = "sha256:9acafe2357da2c4ffa16c43e504f9dd971b4e5145775b0d0043425a39e96999c"},
+    {file = "pyjson5-2.1.0-cp315-cp315t-win_arm64.whl", hash = "sha256:71af5df5b96342795c09c9658025c5d5a5376c18e86552d9430c20814810bac0"},
+    {file = "pyjson5-2.1.0.tar.gz", hash = "sha256:29c80cf2246878365dacef772d09b367c691a254ceb944e3834ec8e8a8e8d2d6"},
 ]
 
 [[package]]
@@ -3761,14 +3745,14 @@ tests = ["hypothesis (>=3.27.0)", "pytest (>=7.4.0)", "pytest-cov (>=2.10.1)", "
 
 [[package]]
 name = "pyparsing"
-version = "3.3.3"
+version = "3.3.4"
 description = "pyparsing - Classes and methods to define and execute parsing grammars"
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
 files = [
-    {file = "pyparsing-3.3.3-py3-none-any.whl", hash = "sha256:ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4"},
-    {file = "pyparsing-3.3.3.tar.gz", hash = "sha256:928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36"},
+    {file = "pyparsing-3.3.4-py3-none-any.whl", hash = "sha256:908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac"},
+    {file = "pyparsing-3.3.4.tar.gz", hash = "sha256:dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260"},
 ]
 
 [package.extras]
@@ -3993,14 +3977,14 @@ toml = ["toml"]
 
 [[package]]
 name = "python-socketio"
-version = "5.19.1"
+version = "5.20.0"
 description = "Socket.IO server and client for Python"
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
 files = [
-    {file = "python_socketio-5.19.1-py3-none-any.whl", hash = "sha256:8b5d9a5aea96b5a49fa60052bcc3fa209a3a5fe322d6b097a5f26d53d23f450f"},
-    {file = "python_socketio-5.19.1.tar.gz", hash = "sha256:e89c43430d3e01d3705b773aed9b83fc2beca939d2e81ff0c5cd5bb50cf1a7b3"},
+    {file = "python_socketio-5.20.0-py3-none-any.whl", hash = "sha256:e4237184d9c0b528583f78efac9192c4597b9e8aba9c516a546635241dc4e73c"},
+    {file = "python_socketio-5.20.0.tar.gz", hash = "sha256:095733dc7d6812ca26befdcaba3972c54c882675fd2bfc428cc6e66bbbe38194"},
 ]
 
 [package.dependencies]
@@ -4343,30 +4327,30 @@ oldlibyaml = ["ruamel.yaml.clib ; platform_python_implementation == \"CPython\""
 
 [[package]]
 name = "ruff"
-version = "0.17.7"
+version = "0.17.8"
 description = "An extremely fast Python linter and code formatter, written in Rust."
 optional = false
 python-versions = ">=3.7"
 groups = ["lint"]
 files = [
-    {file = "ruff-0.17.7-py3-none-linux_armv6l.whl", hash = "sha256:21434120bed4413219f624dc04125ba422a9fc9bf4cf1213531b97f1197a3d10"},
-    {file = "ruff-0.17.7-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:e0c44e4a0c62d8e14a33bae9858f95877c84eacc88caee8bc9e03a1bec3eb238"},
-    {file = "ruff-0.17.7-py3-none-macosx_11_0_arm64.whl", hash = "sha256:3a1bbc782cf763ebb988372c60d63ec789b57909acbe755e68d1c1a797f0c90e"},
-    {file = "ruff-0.17.7-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:41cd3bef2a845d39dbda78bebee7e5b87d69a22e21a095575be53cd847f55317"},
-    {file = "ruff-0.17.7-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:ab4ec74f703b4f268742013c3ea0de5c532c1c234f43eebd8b03be6d6407db4c"},
-    {file = "ruff-0.17.7-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:699e0f54294962ee15cdf3aff81cbdfb9f3beb7785b397d8a13b622b8b258251"},
-    {file = "ruff-0.17.7-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:07883a843afd3bc75e484363c0ea6d32e983cd87e40c58601f7792c064a9e12e"},
-    {file = "ruff-0.17.7-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:b16bc3ef5265807c01f9121eb45f9a06deefe3ad5c459f933b3ce9055f6a9e59"},
-    {file = "ruff-0.17.7-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:2efb76d650e55ea77211887e8ebfad1ba419e289fe17ec2db543bdc07553489f"},
-    {file = "ruff-0.17.7-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:c8bfa02dcaadfe0d207470ee0ec72146e6c9d9c6344883c941681f48ffd72d73"},
-    {file = "ruff-0.17.7-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:9277cff36ca5b733e9a20d5ab6c72728477f11215d44c68fec033bd9bf42a4e4"},
-    {file = "ruff-0.17.7-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:6fa5ef81d44ddfaa149ed7c837287537da050272b0127af0449e9c97b2e34d10"},
-    {file = "ruff-0.17.7-py3-none-musllinux_1_2_i686.whl", hash = "sha256:f7719af6a816271e40e3b1744952a2864df20104a172b0cebb711cf4ba1bbb82"},
-    {file = "ruff-0.17.7-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:92210232f44599ec0eebe5ab3464064f73a4c0472ecc40b7e6d5c7cc2a7542fe"},
-    {file = "ruff-0.17.7-py3-none-win32.whl", hash = "sha256:d2527c1c60390bea5673730609244654bec120c9360071ea1b1669b95302f884"},
-    {file = "ruff-0.17.7-py3-none-win_amd64.whl", hash = "sha256:ce9915aa189ff1155a9c63b3fd65127735e7b1c7029cea164fed28e26088df3a"},
-    {file = "ruff-0.17.7-py3-none-win_arm64.whl", hash = "sha256:cc801abca6532236c7786cb54197dad6b173157af6e4da5b48706e25e2693b9d"},
-    {file = "ruff-0.17.7.tar.gz", hash = "sha256:74362b58b8ddc34a6f7072b338e2d03022c4469debaad8a9b8079fe8ee73cc8c"},
+    {file = "ruff-0.17.8-py3-none-linux_armv6l.whl", hash = "sha256:94fd372d8e90cb23893354cc2225efcc36620659b7ecbb3c993d16c1ef1c0dae"},
+    {file = "ruff-0.17.8-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:2d0b10cb54b8b27767f1d1e4380be7073e35782706b8558b647f06d81769182b"},
+    {file = "ruff-0.17.8-py3-none-macosx_11_0_arm64.whl", hash = "sha256:c868910abb6414d441e2fd2107c26ab535f54989c9801db3779b15a4a35f92df"},
+    {file = "ruff-0.17.8-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:587f1062e2ad0edcee1531ec91658b4fc2380c3773c7ea94db4a4d9348002efe"},
+    {file = "ruff-0.17.8-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:5f911a0f292b81f9c22c5f1631e8aae7eca27a504297a49215af2eb42282bfbd"},
+    {file = "ruff-0.17.8-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:a075991ca59c12f20d78c89e4e461449ef91e5eb723d62aa8a471caaa753c35c"},
+    {file = "ruff-0.17.8-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:4df43606bfb61b83e832f78b561b77b9906e4204699ed55e56b0c5ad1fa7fb4b"},
+    {file = "ruff-0.17.8-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:e38042321446dd24bd5204cab6aac498f01565ee4710d84c0ffaa1bc092a8a24"},
+    {file = "ruff-0.17.8-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c7bd5ecaa7d7546b337e0219be60a935b1bb9ef390fa337c7879b691bc022824"},
+    {file = "ruff-0.17.8-py3-none-manylinux_2_31_riscv64.whl", hash = "sha256:32e7799f9786c9247209890d60192fb13a79dba6fbf3563b4fa36e045e46ec4e"},
+    {file = "ruff-0.17.8-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:fa99ad7d33d49ef792889959f9916ca37cf4ad87f5b796a36ab0dbd3c31c1e40"},
+    {file = "ruff-0.17.8-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:9c84f91cdd882f8ac036c1fb18f9db3dd22f4dd7c8bb3cb293269a2c11aca71c"},
+    {file = "ruff-0.17.8-py3-none-musllinux_1_2_i686.whl", hash = "sha256:6dc7334818f4479f68919e4e18ecc4c17915738c738b7d3124724b64356213f0"},
+    {file = "ruff-0.17.8-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:7e7c2dfccb55165da4030be2bef959aaf5e5d80aa8b4e47c6d37089ef3fcf909"},
+    {file = "ruff-0.17.8-py3-none-win32.whl", hash = "sha256:50575bffb2dca4d030675804713f9530aa96d5051af66311d42e5d791c80fdbe"},
+    {file = "ruff-0.17.8-py3-none-win_amd64.whl", hash = "sha256:8113402adfdac5d658656755bc8c56f457d28a9396aa6668c97d14df7f6a46d2"},
+    {file = "ruff-0.17.8-py3-none-win_arm64.whl", hash = "sha256:905fbc444636ab1625d9344b7a73053224a1012d18341d589cdce69b8f924c04"},
+    {file = "ruff-0.17.8.tar.gz", hash = "sha256:8e95a0096bebf3ac5d6eb70e10ec8c72be80d33591d6edd1c5c6bc999650f248"},
 ]
 
 [[package]]
@@ -4466,14 +4450,14 @@ files = [
 
 [[package]]
 name = "starlette"
-version = "1.10.0"
+version = "1.11.2"
 description = "The little ASGI library that shines."
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "starlette-1.10.0-py3-none-any.whl", hash = "sha256:478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4"},
-    {file = "starlette-1.10.0.tar.gz", hash = "sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"},
+    {file = "starlette-1.11.2-py3-none-any.whl", hash = "sha256:90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1"},
+    {file = "starlette-1.11.2.tar.gz", hash = "sha256:1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"},
 ]
 
 [package.dependencies]
@@ -4731,18 +4715,18 @@ typing-extensions = ">=4.15.0"
 
 [[package]]
 name = "urllib3"
-version = "2.8.0"
+version = "2.8.1"
 description = "HTTP library with thread-safe connection pooling, file post, and more."
 optional = false
 python-versions = ">=3.10"
 groups = ["main", "dev", "lint"]
 files = [
-    {file = "urllib3-2.8.0-py3-none-any.whl", hash = "sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"},
-    {file = "urllib3-2.8.0.tar.gz", hash = "sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"},
+    {file = "urllib3-2.8.1-py3-none-any.whl", hash = "sha256:12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"},
+    {file = "urllib3-2.8.1.tar.gz", hash = "sha256:e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"},
 ]
 
 [package.extras]
-brotli = ["brotli (>=1.2.0) ; platform_python_implementation == \"CPython\"", "brotlicffi (>=1.2.0.0) ; platform_python_implementation != \"CPython\""]
+brotli = ["brotli (>=1.2.0) ; platform_python_implementation == \"CPython\"", "brotlicffi (>=1.2.1.0) ; platform_python_implementation != \"CPython\""]
 h2 = ["h2 (>=4,<5)"]
 socks = ["pysocks (>=1.5.6,!=1.5.7,<2.0)"]
 zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
