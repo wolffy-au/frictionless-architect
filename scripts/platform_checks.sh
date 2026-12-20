@@ -7,6 +7,13 @@
 #
 # Called by pre_commit_checks.sh, pre_merge_checks.sh, the pre-push hook and CI.
 # Pass --update to refresh platform/poetry.lock first (pre-merge only).
+# Pass --package <name> to scope every check (pyright, mypy, pytest, behave)
+# to exactly that one packages/<name> -- CI's platform-test job is a matrix
+# over packages (one job, one runner, per package) and passes this instead of
+# relying on diff-scoping, so each matrix job's worker-count math below (which
+# divides by how many packages are running at once) sees pkg_count=1 and gives
+# that single package the runner's full worker budget, instead of the 1
+# worker/package it got when every package shared one job.
 #
 # Diff-scoping: when run as the git pre-push hook, pre-commit sets
 # PRE_COMMIT_FROM_REF/PRE_COMMIT_TO_REF to the range being pushed. A manual
@@ -37,10 +44,29 @@ unset VIRTUAL_ENV
 
 root="$(git rev-parse --show-toplevel)"
 
+UPDATE_LOCK=0
+PACKAGE_FILTER=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --update)
+      UPDATE_LOCK=1
+      shift
+      ;;
+    --package)
+      PACKAGE_FILTER="${2:?--package requires a packages/<name> value}"
+      shift 2
+      ;;
+    *)
+      echo "Unknown argument: $1" >&2
+      exit 1
+      ;;
+  esac
+done
+
 DIFF_FROM_REF="${PRE_COMMIT_FROM_REF:-}"
 DIFF_TO_REF="${PRE_COMMIT_TO_REF:-}"
 diff_label="between $DIFF_FROM_REF and $DIFF_TO_REF"
-if [[ "${1:-}" != "--update" && -z "$DIFF_FROM_REF" && -z "$DIFF_TO_REF" && -z "${CI:-}" ]]; then
+if [[ "$UPDATE_LOCK" -eq 0 && -z "$PACKAGE_FILTER" && -z "$DIFF_FROM_REF" && -z "$DIFF_TO_REF" && -z "${CI:-}" ]]; then
   merge_base="$(git -C "$root" merge-base HEAD origin/develop 2>/dev/null || git -C "$root" merge-base HEAD develop 2>/dev/null || true)"
   if [[ -n "$merge_base" ]]; then
     DIFF_FROM_REF="$merge_base"
@@ -52,7 +78,10 @@ if [[ "${1:-}" != "--update" && -z "$DIFF_FROM_REF" && -z "$DIFF_TO_REF" && -z "
 fi
 
 SCOPE_PACKAGES=""
-if [[ -n "$DIFF_FROM_REF" ]]; then
+if [[ -n "$PACKAGE_FILTER" ]]; then
+  SCOPE_PACKAGES="$PACKAGE_FILTER"
+  echo "Scoping platform/ checks to package: $PACKAGE_FILTER (explicit --package)"
+elif [[ -n "$DIFF_FROM_REF" ]]; then
   changed="$(git -C "$root" diff --name-only "$DIFF_FROM_REF" ${DIFF_TO_REF:+"$DIFF_TO_REF"} -- platform/ || true)"
   if [[ -z "$changed" ]]; then
     echo "No platform/ changes $diff_label — skipping platform/ package checks."
@@ -78,7 +107,7 @@ fi
 
 cd "$root/platform"
 
-if [[ "${1:-}" == "--update" ]]; then
+if [[ "$UPDATE_LOCK" -eq 1 ]]; then
   echo "Updating platform/poetry.lock to the latest compatible versions..."
   poetry update --no-interaction
   if ! git diff --quiet -- poetry.lock; then
