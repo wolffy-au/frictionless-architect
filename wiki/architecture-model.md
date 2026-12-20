@@ -1,7 +1,7 @@
 ---
 title: Architecture Model
-generated: '2026-11-23'
-generator: claude-sonnet-5-5
+generated: '2026-12-20'
+generator: claude-sonnet-5
 sources:
 - architecture/model/README.md
 - architecture/model/build.py
@@ -289,7 +289,9 @@ authoring UI's view picker (see
 (`platform/packages/modelling-specification/src/modelling_specification/rendering.py`
 `_context_split_jobs`, `_group_label`, `list_views`). On the loading side,
 `model_io.py`'s `_STANDALONE_THIRD_PARTY_MODELS` is now `{"sample-azure",
-"sample-gcp"}`, so neither is swept into the root model (see
+"sample-gcp", "sample-oscal"}` — `sample-oscal` joined once it gained its
+own common-core + NIST SC-28(1) risk-overlay ArchiMate model
+(ADR-0052) — so none of the three is swept into the root model (see
 [Build Pipeline & IT4IT Merge](architecture-model-build-it4it.md)).
 
 77 ArchiMate views cover the merged model: 41 declared in this repo's own

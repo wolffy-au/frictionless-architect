@@ -1,4 +1,4 @@
-generated: '2026-11-25'
+generated: '2026-12-20'
 generator: claude-sonnet-5
 topics:
   agent-workflows:
@@ -1029,7 +1029,7 @@ topics:
       urls: {}
     title: 'Architecture Views & Diagrams: Platform, Migration & Rendering'
   architecture-model:
-    built: '2026-11-23'
+    built: '2026-12-20'
     page: wiki/architecture-model.md
     sources:
       files:
@@ -1055,11 +1055,11 @@ topics:
           lines: 118
           sha256: 86621fc22322103fdd18769a67891df5547ac1e27e12d7811a9e1775e755b7ed
         platform/packages/modelling-specification/src/modelling_specification/model_io.py:
-          lines: 1863
-          sha256: cc7254c32cb0d46b0d85cdd2c58072c25dfe57a7f467198d5cc31dd141b09110
+          lines: 1865
+          sha256: d66095b3fd593a18d6ceab3827050e06873676478ee6a2226bede7b7ba6e4931
         platform/packages/modelling-specification/src/modelling_specification/rendering.py:
-          lines: 597
-          sha256: 96684e42307387c0dba67158f3f5074fc42911211a4b005bb450d39888655bd3
+          lines: 615
+          sha256: c3edee8eb4f2dfa6d00d5d2488c0063ae4c19f3367ebc48c66eb52a76926425c
       urls: {}
     title: Architecture Model
   architecture-model-artefact-flow:
@@ -1079,7 +1079,7 @@ topics:
       urls: {}
     title: 'Architecture Model: Artefact Flow'
   architecture-model-build-it4it:
-    built: '2026-11-23'
+    built: '2026-12-20'
     page: wiki/architecture-model-build-it4it.md
     sources:
       files:
@@ -1108,8 +1108,8 @@ topics:
           lines: 118
           sha256: 86621fc22322103fdd18769a67891df5547ac1e27e12d7811a9e1775e755b7ed
         platform/packages/modelling-specification/src/modelling_specification/model_io.py:
-          lines: 1863
-          sha256: cc7254c32cb0d46b0d85cdd2c58072c25dfe57a7f467198d5cc31dd141b09110
+          lines: 1865
+          sha256: d66095b3fd593a18d6ceab3827050e06873676478ee6a2226bede7b7ba6e4931
         third_party/it4it/elements.yaml:
           lines: 1127
           sha256: 60002f1ce238f396a46f24bdca2f562c21075fdeead9583261659c838cc4cd4e
@@ -1456,7 +1456,7 @@ topics:
       urls: {}
     title: 'Architecture Decision Log: OSCAL, Roadmap & Authoring Foundations (ADR-0030–0039)'
   decision-log-0040-onward:
-    built: '2026-11-25'
+    built: '2026-12-20'
     page: wiki/decision-log-0040-onward.md
     sources:
       files:
@@ -1497,8 +1497,8 @@ topics:
           lines: 52
           sha256: a5b7000d7c718b6bc2b9759a6da409b5c122a48c2c1dc9469224a16cfb8a88a1
         docs/adr/0052-sample-azure-as-standalone-reference-model.md:
-          lines: 67
-          sha256: 792c6adfdbb394ffbbb443835e688512e6cec56c5a9558b3bd2ff6f0724e7ce4
+          lines: 113
+          sha256: b8c1d71fa703014e9b5359464ddc7d0f7b13de1c794ac643dffca6424865acd4
         docs/adr/0053-browser-ui-tests-extend-behave-playwright.md:
           lines: 73
           sha256: 9eba1b280ce00a8efbf6f29f0b171f82abef572cbcb53e1aad82b863ced5f088

@@ -42,20 +42,23 @@ ignore:
         reason: >-
           litellm is used only as a client library (completion calls via
           llm-provider-config / controls-compliance-catalog); the litellm proxy
-          server these advisories concern is never run. No fixed release was known
-          on 2026-10-31, and Snyk still flags the locked version.
-          Re-review on expiry.
-        expires: 2026-11-30T00:00:00.000Z
+          server these advisories concern is never run. Still no fixed release as
+          of 2026-12-20 (Snyk: "There is no fixed version for litellm"), and
+          Snyk still flags the locked 1.114.2. Renewed on re-review; re-review
+          again on expiry.
+        expires: 2027-02-28T00:00:00.000Z
         created: 2026-10-31T00:00:00.000Z
   SNYK-PYTHON-LITELLM-20840174:
     - '*':
         reason: >-
           CVE-2026-108575 (Red Hat Bugzilla 2549217): improper authorization via
           the api_key argument to litellm's get_secret (os.environ/NAME references),
-          reported up to 1.94.0, no vendor fix known. This is SDK code, not proxy-only.
+          reported up to 1.94.0, no vendor fix known (still true as of 2026-12-20
+          at locked version 1.114.2). This is SDK code, not proxy-only.
           Mitigated in first-party code: llm-provider-config refuses os.environ/...
           values as API keys, and credentials or os.environ/... values in call
           params, on store and on use (credentials.py), so no user input can reach
-          get_secret as an api_key reference. Re-review on expiry.
-        expires: 2026-11-30T00:00:00.000Z
+          get_secret as an api_key reference. Renewed on re-review; re-review
+          again on expiry.
+        expires: 2027-02-28T00:00:00.000Z
         created: 2026-10-31T00:00:00.000Z
