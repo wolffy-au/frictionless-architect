@@ -1,6 +1,6 @@
 ---
 title: 'Architecture Model: Build Pipeline & IT4IT Merge'
-generated: '2026-12-20'
+generated: '2026-12-21'
 generator: claude-sonnet-5
 sources:
 - architecture/model/README.md
@@ -28,12 +28,15 @@ the files, schema and content sections.
 The package finds the model through `FRICTIONLESS_MODEL_DIR`, defaulting to this
 directory, so another repo can install it and point it at its own model
 (`architecture/model/README.md` §"Architecture model"; ADR-0045; see
-[Conversational Model Authoring](modelling-specification.md#using-it-against-another-model-adr-0045)).
+[Conversational Model Authoring](modelling-specification.md#using-it-against-another-model-adr-0045-amended-2026-12-20)).
 
 The root `build.py` dispatches to the package CLI, which owns the YAML-to-XML
 build path (`architecture/model/README.md` §"Architecture model";
 `architecture/model/build.py:1-55`;
-`platform/packages/modelling-specification/src/modelling_specification/cli.py:18-36`):
+`platform/packages/modelling-specification/src/modelling_specification/cli.py:83-101`; `cli.py` now
+also owns `render`/`validate`/`pipeline`/viewpoint/`check-derived` subcommands and a
+project-local config-file source for the env vars below — see
+[Conversational Model Authoring](modelling-specification.md#running-it)):
 
 1. The CLI loads and merges first-party YAML with optional vendored and
    generated layers (`build_model`), then assembles and validates the model
@@ -52,7 +55,7 @@ build path (`architecture/model/README.md` §"Architecture model";
 The loader rejects null YAML values rather than allowing truncated flow-style
 entries through (`_check_null_keys`), and writes the XML only after
 successful assembly (`write_and_validate`)
-(`platform/packages/modelling-specification/src/modelling_specification/model_io.py:274-295,1847-1862`).
+(`platform/packages/modelling-specification/src/modelling_specification/model_io.py:274-295,1192-1235`).
 `env_dir`, which resolves `FRICTIONLESS_MODEL_DIR` below, now also rejects a
 blank or NUL-bearing value and canonicalises the path with
 `os.path.realpath` rather than `Path.resolve()` — hardening against Snyk's
