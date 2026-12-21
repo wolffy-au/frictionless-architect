@@ -297,3 +297,17 @@ def test_check_derived_unreadable_model_text(
     monkeypatch.setattr(derived, "check", _raise)
     assert cli.main(["check-derived", "/no/such/model.xml"]) == 2
     assert "could not load" in capsys.readouterr().err
+
+
+def test_describe_error_augments_a_message_naming_a_sourced_env_var() -> None:
+    sources = {"FRICTIONLESS_MODEL_DIR": "the config file (pyproject.toml)"}
+    exc = ValueError("FRICTIONLESS_MODEL_DIR=/bad/path does not exist")
+    assert cli._describe_error(exc, sources) == (
+        "FRICTIONLESS_MODEL_DIR=/bad/path does not exist (set via the config file (pyproject.toml))"
+    )
+
+
+def test_describe_error_leaves_an_unrelated_message_unchanged() -> None:
+    sources = {"FRICTIONLESS_MODEL_DIR": "the config file (pyproject.toml)"}
+    exc = ValueError("something else went wrong")
+    assert cli._describe_error(exc, sources) == "something else went wrong"

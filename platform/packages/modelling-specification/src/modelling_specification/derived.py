@@ -168,32 +168,22 @@ def check(path: str, include_dependency: bool = True) -> dict[str, Any]:
     }
 
 
-def main() -> int:
-    """Run the ``MODEL [--json] [--strict]`` command-line entry point.
+def _cmd_check(model: str, *, json_output: bool, strict: bool) -> int:
+    """Run the check and print its result; shared by ``main()`` and the package CLI.
 
     Returns:
-        Process exit code: 0 always (advisory only).
+        Process exit code: 0 on success (advisory only), 2 on a loader/parse error.
     """
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("model")
-    ap.add_argument("--json", action="store_true", help="machine-readable output")
-    ap.add_argument(
-        "--strict",
-        action="store_true",
-        help="use the narrower Appendix B.2 scope only (exclude Access/Influence/Association chaining)",
-    )
-    args = ap.parse_args()
-
     try:
-        result = check(args.model, include_dependency=not args.strict)
+        result = check(model, include_dependency=not strict)
     except Exception as exc:  # noqa: BLE001 - surface any loader/parse error
-        if args.json:
-            print(json.dumps({"path": args.model, "error": str(exc), "clean": False}))
+        if json_output:
+            print(json.dumps({"path": model, "error": str(exc), "clean": False}))
         else:
-            sys.stderr.write(f"could not load {args.model}: {exc}\n")
+            sys.stderr.write(f"could not load {model}: {exc}\n")
         return 2
 
-    if args.json:
+    if json_output:
         print(json.dumps(result, indent=2))
     else:
         scope = "extended" if result["extended_scope"] else "strict"
@@ -215,5 +205,24 @@ def main() -> int:
     return 0  # advisory only -- never fails the build
 
 
-if __name__ == "__main__":
+def main() -> int:
+    """Run the ``MODEL [--json] [--strict]`` command-line entry point.
+
+    Returns:
+        Process exit code: 0 always (advisory only).
+    """
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("model")
+    ap.add_argument("--json", action="store_true", help="machine-readable output")
+    ap.add_argument(
+        "--strict",
+        action="store_true",
+        help="use the narrower Appendix B.2 scope only (exclude Access/Influence/Association chaining)",
+    )
+    args = ap.parse_args()
+
+    return _cmd_check(args.model, json_output=args.json, strict=args.strict)
+
+
+if __name__ == "__main__":  # pragma: no cover
     raise SystemExit(main())

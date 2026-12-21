@@ -206,34 +206,7 @@ def _viewpoint_check(args: argparse.Namespace) -> int:
 def _check_derived(args: argparse.Namespace) -> int:
     from modelling_specification import derived
 
-    try:
-        result = derived.check(args.model, include_dependency=not args.strict)
-    except Exception as exc:  # noqa: BLE001 - surface any loader/parse error
-        if args.json:
-            print(json.dumps({"path": args.model, "error": str(exc), "clean": False}))
-        else:
-            sys.stderr.write(f"could not load {args.model}: {exc}\n")
-        return 2
-
-    if args.json:
-        print(json.dumps(result, indent=2))
-    else:
-        scope = "extended" if result["extended_scope"] else "strict"
-        print(f"{result['path']}: {result['checked_relationships']} relationships checked ({scope} scope)")
-        if not result["findings"]:
-            print("no likely-derived relationships found")
-        else:
-            accepted = [f for f in result["findings"] if f["accepted_reason"]]
-            unexplained = [f for f in result["findings"] if not f["accepted_reason"]]
-            print(
-                f"{len(result['findings'])} possible derived relationship(s) found "
-                f"({len(accepted)} accepted exception(s), {len(unexplained)} unexplained):"
-            )
-            for f in unexplained:
-                print(f"  [{f['type']}] {f['detail']}")
-            for f in accepted:
-                print(f"  [{f['type']}] [accepted] {f['detail']} — {f['accepted_reason']}")
-    return 0  # advisory only — never fails the build
+    return derived._cmd_check(args.model, json_output=args.json, strict=args.strict)
 
 
 def main(argv: list[str] | None = None) -> int:
