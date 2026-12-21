@@ -190,6 +190,11 @@ total_worker_cap=$(( 4 / pkg_count ))
 [[ $total_worker_cap -lt 1 ]] && total_worker_cap=1
 [[ $pytest_workers -gt $total_worker_cap ]] && pytest_workers=$total_worker_cap
 
+# Comfortably inside CI's 20-minute job timeout (platform-test in
+# .github/workflows/ci.yml) so a hung behave run fails on its own terms --
+# see the comment at its call site below.
+BEHAVE_TIMEOUT_SECONDS="${BEHAVE_TIMEOUT_SECONDS:-600}"
+
 run_package_checks() {
   local pkg="$1" name="$2"
   echo "── $name: mypy"
@@ -209,7 +214,32 @@ run_package_checks() {
     --cov-report="xml:$root/build/platform-coverage-$name.xml"
   if [[ -d "$pkg/tests/features" ]]; then
     echo "── $name: behave"
-    poetry run behave "$pkg/tests/features"
+    # Bounded well under CI's 20-minute job timeout (.github/workflows/ci.yml
+    # platform-test): a genuine hang here (e.g. a Playwright browser/server
+    # fixture that never tears down) used to run out the *job's* timeout with
+    # zero console output, since this function's stdout was only ever surfaced
+    # by the final `cat` below -- which a timed-out job never reaches (see the
+    # `tee`-based streaming this is paired with). Failing behave itself inside
+    # the gate, loudly, leaves a diagnosable failure instead of a silently
+    # cancelled job.
+    # Not `if ! timeout ...; then` -- `!` collapses the exit status to a
+    # plain 0/1, which would have thrown away the 124 (timed out)/137 (timed
+    # out, then needed SIGKILL) distinction below. `set +e` only around this
+    # one command so `$?` reflects timeout's actual exit status, re-enabling
+    # `set -e` immediately after (this function otherwise still relies on it
+    # for mypy/pytest).
+    set +e
+    timeout --signal=TERM --kill-after=30s "$BEHAVE_TIMEOUT_SECONDS" poetry run behave "$pkg/tests/features"
+    local behave_status=$?
+    set -e
+    if [[ $behave_status -ne 0 ]]; then
+      if [[ $behave_status -eq 124 || $behave_status -eq 137 ]]; then
+        echo "── $name: behave TIMED OUT after ${BEHAVE_TIMEOUT_SECONDS}s -- a scenario or its" \
+          "teardown (browser/server fixture) never completed; this fails fast instead of" \
+          "silently eating the whole CI job timeout" >&2
+      fi
+      return "$behave_status"
+    fi
   fi
 }
 
@@ -230,7 +260,20 @@ for pkg in packages/*/; do
     echo "── $name: skipped (no $pkg/src yet)"
     continue
   fi
-  run_package_checks "$pkg" "$name" > "$root/build/platform-check-$name.log" 2>&1 &
+  # Stream each package's output live (prefixed, so concurrent packages'
+  # output can be told apart) instead of buffering it all in a file to `cat`
+  # only after `wait` returns below. A job that is killed by CI's job-level
+  # timeout (e.g. a genuine hang the BEHAVE_TIMEOUT_SECONDS guard above
+  # doesn't catch) never reaches that `wait`/`cat`, so every byte of
+  # diagnostic output used to be lost with it -- this is what left the
+  # investigation of a real hang with nothing but orphaned-process names to
+  # go on. The subshell's own exit status (not `tee`'s) is what `wait`
+  # reports, since `exec > >(...)` redirects the subshell's fd without
+  # putting it last in a pipeline.
+  (
+    exec > >(stdbuf -oL sed "s/^/[$name] /" | tee "$root/build/platform-check-$name.log") 2>&1
+    run_package_checks "$pkg" "$name"
+  ) &
   pids+=("$!")
   names+=("$name")
 done
@@ -244,8 +287,6 @@ for i in "${!pids[@]}"; do
     echo "── $name: FAILED"
     status=1
   fi
-  echo "---- $name output ----"
-  cat "$root/build/platform-check-$name.log"
 done
 
 if [[ $status -ne 0 ]]; then
