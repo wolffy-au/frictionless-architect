@@ -62,3 +62,104 @@ ignore:
           again on expiry.
         expires: 2027-02-28T00:00:00.000Z
         created: 2026-10-31T00:00:00.000Z
+  # orjson/pyyaml below are the *latest* released versions of their packages (checked
+  # against PyPI 2026-12-21) and Snyk lists all five as "Issues with no direct upgrade
+  # or patch" -- there is no fixed release to move to. Both arrive transitively via
+  # compliance-trestle@5.2.2 (no newer release exists either; latest is 5.2.2), which
+  # only ever calls orjson/pyyaml on OSCAL catalog/profile/SSP documents (plain
+  # JSON/YAML dicts and lists of strings/numbers), never on NumPy arrays or
+  # memoryviews, and never on externally attacker-supplied input at this layer.
+  # httpx below was bumped to 0.29.0 (the latest release) via platform/pyproject.toml's
+  # tests-group constraint, but Snyk still flags it -- both CVEs are unfixed in any
+  # released httpx version yet (range [0,]). They're client-side decompression-bomb
+  # issues triggered by a malicious Content-Encoding response; httpx here only talks
+  # to configured LLM provider endpoints via litellm (controls-compliance-catalog /
+  # llm-provider-config), not arbitrary attacker-controlled servers.
+  SNYK-PYTHON-ORJSON-24223713:
+    - '*':
+        reason: >-
+          CVE-2026-111186 (CWE-122, Heap-based Buffer Overflow): triggered by
+          orjson.dumps() on a mixed array of strings followed by numbers. No
+          fixed orjson release exists (latest is 3.13.0, the locked version).
+          See the file-level note above for exposure in this codebase.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-ORJSON-24169316:
+    - '*':
+        reason: >-
+          CVE-2026-120506 (CWE-787, Out-of-bounds Write): triggered by
+          orjson.dumps() serializing a NumPy float64 array, which this codebase
+          never passes through compliance-trestle's orjson usage. No fixed
+          orjson release exists (latest is 3.13.0, the locked version). See the
+          file-level note above.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-ORJSON-24337611:
+    - '*':
+        reason: >-
+          CVE-2026-111182 (CWE-1025, Comparison Using Wrong Factors): a key-cache
+          poisoning issue in orjson.loads(). No fixed orjson release exists
+          (latest is 3.13.0, the locked version). See the file-level note above
+          for why the inputs that reach this path aren't attacker-controlled here.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-ORJSON-24337644:
+    - '*':
+        reason: >-
+          CVE-2026-111189 (CWE-416, Use After Free): triggered by passing a
+          released memoryview into orjson.loads() after its backing storage is
+          freed; this codebase never passes memoryviews through
+          compliance-trestle's orjson usage. No fixed orjson release exists
+          (latest is 3.13.0, the locked version). See the file-level note above.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-PYYAML-23352466:
+    - '*':
+        reason: >-
+          CVE-2026-142207 (CWE-407, Inefficient Algorithmic Complexity):
+          CPU exhaustion in construct_yaml_int() on crafted YAML scalars, reached
+          via compliance-trestle's python-frontmatter dependency (and 41 other
+          paths through controls-compliance-catalog). No fixed pyyaml release
+          exists (latest is 6.0.5, the locked version). YAML parsed here is
+          repo-local SSOT content, not externally attacker-supplied. See the
+          file-level note above.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-PILLOW-23049969:
+    - '*':
+        reason: >-
+          CVE-2026-137940 (CWE-190, Integer Overflow or Wraparound): triggered by
+          the DIV_I/MOD_I operators in ImageMath evaluating INT32_MIN / -1 on a
+          crafted image; modelling-specification's use of pyarchimate@2.6.4 never
+          calls ImageMath on untrusted images. No newer pyarchimate release exists
+          (latest is 2.6.4) and no fixed pillow release exists either (latest is
+          13.0.0, the locked version). Re-review on expiry; bump pyarchimate
+          immediately if a release pinning a fixed pillow ships sooner (precedent:
+          pyarchimate has been bumped before specifically to clear a Snyk/pillow
+          finding).
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-HTTPX-23352778:
+    - '*':
+        reason: >-
+          CVE-2026-142228 (CWE-409, Data Amplification): a decompression-bomb
+          issue in httpx's content decoders triggered by a malicious server's
+          Content-Encoding header. No fixed httpx release exists yet (latest is
+          0.29.0, the locked version -- already bumped to it in
+          platform/pyproject.toml's tests-group constraint, up from 0.28.1,
+          ahead of this Snyk re-review). httpx here is reached via litellm
+          (controls-compliance-catalog / llm-provider-config), talking only to
+          configured LLM provider endpoints, not arbitrary attacker-controlled
+          servers.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-HTTPX-23352826:
+    - '*':
+        reason: >-
+          CVE-2026-142229 (CWE-770, Allocation of Resources Without Limits or
+          Throttling): same decoder-allocation issue as
+          SNYK-PYTHON-HTTPX-23352778, same basis for this ignore (no fixed httpx
+          release exists; already on the latest, 0.29.0; traffic is to configured
+          LLM provider endpoints only).
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z

@@ -1,6 +1,8 @@
-# Snyk policy for the repo root (`snyk code test`). Snyk Code supports only path excludes
-# here (per-finding ignores live in the Snyk UI), so keep each entry to one exact file and
-# say why. platform/.snyk holds the dependency ignores for platform/.
+# Snyk policy for the repo root. Two different scans read this one file:
+# `snyk code test` (the `exclude:` block below -- Snyk Code supports only path
+# excludes, not per-finding ignores, so keep each entry to one exact file and say
+# why) and `snyk test` open-source scan of the root poetry.lock (the `ignore:`
+# block -- per-finding, same shape as platform/.snyk's dependency ignores).
 version: v1.25.0
 exclude:
   code:
@@ -15,3 +17,64 @@ exclude:
     # Third-party numpy/fastembed stack semsearch.py installs here on first use; gitignored,
     # never shipped, and not this repo's code. Snyk Code scans it anyway (121 findings).
     - .claude/skills/wiki-librarian/tools/.venv/**
+ignore:
+  # orjson@3.13.0 and pyyaml@6.0.5 below are both the *latest* released versions of
+  # their packages (checked against PyPI 2026-12-21) and Snyk itself lists all five
+  # as "Issues with no direct upgrade or patch" -- there is no fixed release to move
+  # to. Both arrive transitively via compliance-trestle@5.2.2 (root pyproject.toml),
+  # which has no newer release either (latest is 5.2.2). compliance-trestle only
+  # ever calls orjson/pyyaml on OSCAL catalog/profile/SSP documents (plain JSON/YAML
+  # dicts and lists of strings/numbers) -- never on NumPy arrays or memoryviews, and
+  # never attacker-supplied at this layer (inputs are repo-local SSOT YAML/JSON under
+  # our control, not external uploads), which narrows exploitability for the
+  # NumPy-array and memoryview-specific CWEs below. Renewed on re-review; re-review
+  # again on expiry (and drop the ignore immediately if a fixed release ships sooner).
+  SNYK-PYTHON-ORJSON-24223713:
+    - '*':
+        reason: >-
+          CVE-2026-111186 (CWE-122, Heap-based Buffer Overflow): triggered by
+          orjson.dumps() on a mixed array of strings followed by numbers. No
+          fixed orjson release exists (latest is 3.13.0, the locked version).
+          See the file-level note above for exposure in this codebase.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-ORJSON-24169316:
+    - '*':
+        reason: >-
+          CVE-2026-120506 (CWE-787, Out-of-bounds Write): triggered by
+          orjson.dumps() serializing a NumPy float64 array, which this codebase
+          never passes through compliance-trestle's orjson usage. No fixed
+          orjson release exists (latest is 3.13.0, the locked version). See the
+          file-level note above.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-ORJSON-24337611:
+    - '*':
+        reason: >-
+          CVE-2026-111182 (CWE-1025, Comparison Using Wrong Factors): a key-cache
+          poisoning issue in orjson.loads(). No fixed orjson release exists
+          (latest is 3.13.0, the locked version). See the file-level note above
+          for why the inputs that reach this path aren't attacker-controlled here.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-ORJSON-24337644:
+    - '*':
+        reason: >-
+          CVE-2026-111189 (CWE-416, Use After Free): triggered by passing a
+          released memoryview into orjson.loads() after its backing storage is
+          freed; this codebase never passes memoryviews through
+          compliance-trestle's orjson usage. No fixed orjson release exists
+          (latest is 3.13.0, the locked version). See the file-level note above.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
+  SNYK-PYTHON-PYYAML-23352466:
+    - '*':
+        reason: >-
+          CVE-2026-142207 (CWE-407, Inefficient Algorithmic Complexity):
+          CPU exhaustion in construct_yaml_int() on crafted YAML scalars, reached
+          via compliance-trestle's python-frontmatter dependency. No fixed pyyaml
+          release exists (latest is 6.0.5, the locked version). YAML parsed here
+          is repo-local SSOT content, not externally attacker-supplied. See the
+          file-level note above.
+        expires: 2027-02-28T00:00:00.000Z
+        created: 2026-12-21T00:00:00.000Z
