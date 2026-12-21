@@ -727,7 +727,8 @@
   name: GH-145 Move model-archimate scripts into modelling-specification
   props:
     gh-number: '145'
-    gh-state: open
+    gh-state: closed
+    gh-state-reason: not_planned
     gh-url: https://github.com/wolffy-au/frictionless-architect/issues/145
 - type: WorkPackage
   id: wp-oscal-conversion-backend-endpoints-gh-166
