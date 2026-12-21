@@ -103,7 +103,16 @@ jobs:
     # shared job before GitHub's own 360-minute default kills it — it fails
     # this one job within the timeout instead, and every other package's
     # result is already in regardless.
-    timeout-minutes: 20
+    #
+    # 20 was too tight for modelling-specification specifically: its mypy +
+    # pytest (615 items, 4 xdist workers) step alone measured 18m12s on a
+    # GH-hosted runner (run 50911071360), leaving no room for the behave
+    # suite after it even though the whole sequence completes in well under
+    # 20 minutes (~16-19m) on a beefier local devcontainer -- the job-level
+    # timeout was firing on ordinary runner-to-runner variance, not a hang
+    # (scripts/platform_checks.sh's own `timeout`-wrapped behave call is the
+    # guard against an actual hang, and fails fast well inside this budget).
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
