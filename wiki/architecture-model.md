@@ -1,6 +1,6 @@
 ---
 title: Architecture Model
-generated: '2026-12-20'
+generated: '2026-12-21'
 generator: claude-sonnet-5
 sources:
 - architecture/model/README.md
@@ -41,7 +41,10 @@ the `modelling-specification` package's CLI; model loading, merging,
 validation and rendering live there
 (`architecture/model/README.md` §"Architecture model";
 `architecture/model/build.py:1-55`;
-`platform/packages/modelling-specification/src/modelling_specification/cli.py:89-113`).
+`platform/packages/modelling-specification/src/modelling_specification/cli.py:83-101`; `cli.py` also now
+exposes `pipeline`/`viewpoint-list`/`viewpoint-show`/`viewpoint-check`/`check-derived`
+subcommands and a project-local config-file source for the env vars below —
+see [Conversational Model Authoring](modelling-specification.md#running-it)).
 The build checks the ArchiMate 3.2 relationship matrix and project-specific
 motivation conventions
 (`platform/packages/modelling-specification/src/modelling_specification/model_io.py:447-527`; see
@@ -216,7 +219,11 @@ Schema rules (`architecture/model/README.md` §"Schema";
 
 The model loader accumulates invalid model entries and reports collected
 build errors before writing or validating the exchange-format model
-(`platform/packages/modelling-specification/src/modelling_specification/model_io.py:242-295,1847-1862`).
+(`platform/packages/modelling-specification/src/modelling_specification/model_io.py:242-295,1192-1235`).
+View layout now calls pyArchimate's `auto_layout` directly rather than its `apply_layout`
+wrapper, which also ran an `auto_route` corridor search whose per-connection cost scaled
+with this repo's real merged model into a multi-hour `build`/`render` for routed
+waypoints nothing downstream reads back (`model_io.py`'s `_apply_view_layout`, GH #240).
 
 ## Model contents — per-layer pages
 

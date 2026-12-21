@@ -1,7 +1,7 @@
 ---
 title: 'Conversational Model Authoring: Candidate-Delta Pipeline'
-generated: '2026-11-23'
-generator: claude-sonnet-5-5
+generated: '2026-12-21'
+generator: claude-sonnet-5
 sources:
 - docs/adr/0041-structured-suggestion-options-in-delta-py.md
 - platform/packages/modelling-specification/README.md

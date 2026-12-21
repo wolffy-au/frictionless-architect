@@ -7,7 +7,7 @@ import json
 from typing import Any
 
 import pytest
-from modelling_specification import cli, model_io, rendering
+from modelling_specification import cli, derived, model_io, rendering, viewpoints
 
 
 def test_build_against_the_real_repo_model_is_valid(capsys: pytest.CaptureFixture[str]) -> None:
@@ -125,3 +125,189 @@ def test_validate_unreadable_model_json(capsys: pytest.CaptureFixture[str]) -> N
 def test_validate_unreadable_model_text(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["validate", "/no/such/model.xml"]) == 2
     assert "could not load" in capsys.readouterr().err
+
+
+def test_pipeline_success_builds_and_renders(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    result = {
+        "elements": 3,
+        "relationships": 2,
+        "findings": [],
+        "clean": True,
+    }
+    monkeypatch.setattr(model_io, "write_and_validate", lambda: (0, [], [], result))
+    monkeypatch.setattr(rendering, "render_diagrams", lambda check, svg: (0, [], []))
+    assert cli.main(["pipeline"]) == 0
+    out = capsys.readouterr().out
+    assert f"wrote {model_io.project_relative(model_io.OUT)}" in out
+    assert "3 elements, 2 relationships" in out
+    assert "diagrams already up to date, nothing regenerated" in out
+
+
+def test_pipeline_build_errors_does_not_render(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def _render_must_not_be_called(check: bool, svg: bool) -> tuple[int, list[str], list[str]]:
+        raise AssertionError("render_diagrams must not be called when the build itself errors")
+
+    monkeypatch.setattr(model_io, "write_and_validate", lambda: (2, ["boom"], [], None))
+    monkeypatch.setattr(rendering, "render_diagrams", _render_must_not_be_called)
+    assert cli.main(["pipeline"]) == 2
+    assert "error: boom" in capsys.readouterr().err
+
+
+def test_pipeline_invalid_model_does_not_render(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    result = {
+        "elements": 1,
+        "relationships": 0,
+        "findings": [{"check": "illegal_relationship", "id": "x", "detail": "bad"}],
+        "clean": False,
+    }
+
+    def _render_must_not_be_called(check: bool, svg: bool) -> tuple[int, list[str], list[str]]:
+        raise AssertionError("render_diagrams must not be called when the model is invalid")
+
+    monkeypatch.setattr(model_io, "write_and_validate", lambda: (1, [], [], result))
+    monkeypatch.setattr(rendering, "render_diagrams", _render_must_not_be_called)
+    assert cli.main(["pipeline"]) == 1
+    out = capsys.readouterr().out
+    assert "INVALID — 1 finding(s)" in out
+    assert "[illegal_relationship] x: bad" in out
+
+
+def test_pipeline_check_lists_stale_and_orphan(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    result = {"elements": 1, "relationships": 0, "findings": [], "clean": True}
+    monkeypatch.setattr(model_io, "write_and_validate", lambda: (0, [], [], result))
+    monkeypatch.setattr(rendering, "render_diagrams", lambda check, svg: (1, ["a.puml"], ["b.puml"]))
+    assert cli.main(["pipeline", "--check"]) == 1
+    out = capsys.readouterr().out
+    assert "STALE   a.puml" in out
+    assert "ORPHAN  b.puml" in out
+    assert "run: poetry run python" in out
+    assert "regenerated" not in out
+    assert "removed" not in out
+
+
+def test_viewpoint_list(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["viewpoint-list"]) == 0
+    assert "value_stream" in capsys.readouterr().out
+
+
+def test_viewpoint_show(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["viewpoint-show", "value_stream"]) == 0
+    out = capsys.readouterr().out
+    assert "slug          : value_stream" in out
+    assert "name          : Value Stream" in out
+
+
+def test_viewpoint_show_unknown_slug(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli.main(["viewpoint-show", "nope"]) == 2
+    assert "unknown viewpoint" in capsys.readouterr().err
+
+
+def test_viewpoint_check_conformant(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr(viewpoints, "_cmd_check", lambda model, view, viewpoint: 0)
+    assert cli.main(["viewpoint-check", "m.xml", "--view", "Goals", "--viewpoint", "motivation"]) == 0
+
+
+def test_viewpoint_check_non_conformant(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr(viewpoints, "_cmd_check", lambda model, view, viewpoint: 1)
+    assert cli.main(["viewpoint-check", "m.xml", "--view", "Goals", "--viewpoint", "value_stream"]) == 1
+
+
+def test_check_derived_json(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    result = {
+        "path": "m.xml",
+        "checked_relationships": 10,
+        "extended_scope": True,
+        "findings": [
+            {"type": "Serving", "detail": "an unexplained duplicate", "accepted_reason": None},
+            {"type": "Flow", "detail": "an accepted duplicate", "accepted_reason": "reviewed and kept"},
+        ],
+        "unexplained_count": 1,
+        "clean": False,
+    }
+    monkeypatch.setattr(derived, "check", lambda model, include_dependency=True: result)
+    assert cli.main(["check-derived", "m.xml", "--json"]) == 0
+    payload: dict[str, Any] = json.loads(capsys.readouterr().out)
+    assert payload == result
+
+
+def test_check_derived_text(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    result = {
+        "path": "m.xml",
+        "checked_relationships": 10,
+        "extended_scope": True,
+        "findings": [
+            {"type": "Serving", "detail": "an unexplained duplicate", "accepted_reason": None},
+            {"type": "Flow", "detail": "an accepted duplicate", "accepted_reason": "reviewed and kept"},
+        ],
+        "unexplained_count": 1,
+        "clean": False,
+    }
+    monkeypatch.setattr(derived, "check", lambda model, include_dependency=True: result)
+    assert cli.main(["check-derived", "m.xml"]) == 0
+    out = capsys.readouterr().out
+    assert "m.xml: 10 relationships checked (extended scope)" in out
+    assert "2 possible derived relationship(s) found (1 accepted exception(s), 1 unexplained):" in out
+    assert "[Serving] an unexplained duplicate" in out
+    assert "[Flow] [accepted] an accepted duplicate — reviewed and kept" in out
+
+
+def test_check_derived_clean_text(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    result = {
+        "path": "m.xml",
+        "checked_relationships": 5,
+        "extended_scope": False,
+        "findings": [],
+        "unexplained_count": 0,
+        "clean": True,
+    }
+    monkeypatch.setattr(derived, "check", lambda model, include_dependency=True: result)
+    assert cli.main(["check-derived", "m.xml", "--strict"]) == 0
+    out = capsys.readouterr().out
+    assert "(strict scope)" in out
+    assert "no likely-derived relationships found" in out
+
+
+def test_check_derived_unreadable_model_json(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def _raise(model: str, include_dependency: bool = True) -> dict[str, Any]:
+        raise ValueError("boom")
+
+    monkeypatch.setattr(derived, "check", _raise)
+    assert cli.main(["check-derived", "/no/such/model.xml", "--json"]) == 2
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["clean"] is False
+    assert "error" in payload
+
+
+def test_check_derived_unreadable_model_text(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def _raise(model: str, include_dependency: bool = True) -> dict[str, Any]:
+        raise ValueError("boom")
+
+    monkeypatch.setattr(derived, "check", _raise)
+    assert cli.main(["check-derived", "/no/such/model.xml"]) == 2
+    assert "could not load" in capsys.readouterr().err
+
+
+def test_describe_error_augments_a_message_naming_a_sourced_env_var() -> None:
+    sources = {"FRICTIONLESS_MODEL_DIR": "the config file (pyproject.toml)"}
+    exc = ValueError("FRICTIONLESS_MODEL_DIR=/bad/path does not exist")
+    assert cli._describe_error(exc, sources) == (
+        "FRICTIONLESS_MODEL_DIR=/bad/path does not exist (set via the config file (pyproject.toml))"
+    )
+
+
+def test_describe_error_leaves_an_unrelated_message_unchanged() -> None:
+    sources = {"FRICTIONLESS_MODEL_DIR": "the config file (pyproject.toml)"}
+    exc = ValueError("something else went wrong")
+    assert cli._describe_error(exc, sources) == "something else went wrong"

@@ -1,7 +1,7 @@
 ---
 title: PII Gateway
-generated: '2026-11-23'
-generator: claude-sonnet-5-5
+generated: '2026-12-21'
+generator: claude-sonnet-5
 sources:
 - docs/adr/0014-pii-anonymization-gateway.md
 - docs/adr/0031-fr016-no-redaction-for-policy-documents.md
@@ -57,7 +57,13 @@ all ticked although `spec.md` still says Draft
 Consumers take it as a path dependency. ADR-0014 treats that as a build-time dependency,
 so the model has no per-consumer Serving edge
 (`docs/adr/0014-pii-anonymization-gateway.md` §Consequences;
-`platform/packages/modelling-specification/pyproject.toml:17`).
+`platform/packages/modelling-specification/pyproject.toml:51`). In
+`modelling-specification`, this dependency sits behind that package's `authoring` extra
+since the ADR-0045 amendment (2026-12-20, GH #237) — it is only needed by the
+conversational-authoring HTTP service, never by the deterministic model-tooling CLI
+pipeline, so `pii-gateway` (like `llm-provider-config` and
+`digital-twin-knowledge-graph`) is now marked `optional = true` in
+`[tool.poetry.dependencies]` to match — see [Conversational Model Authoring](modelling-specification.md#dependencies).
 
 ## The scrub contract
 

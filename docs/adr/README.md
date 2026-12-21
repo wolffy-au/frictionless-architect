@@ -161,7 +161,11 @@ not yet re-ratified in a spec).
   root is env-configured (`FRICTIONLESS_MODEL_DIR`/`FRICTIONLESS_THIRD_PARTY_DIR`);
   viewpoint checking and diagram projection move from `.claude/skills/*/scripts`
   into the `modelling-specification` package so it is installable standalone by
-  a different repo holding an unrelated model
+  a different repo holding an unrelated model. Amended 2026-12-20: the dependency
+  surface splits into a lean model-tooling core plus an `authoring` extra, a
+  project-local `[tool.modelling_specification]` config-file source supplements
+  the env vars, and `check_derived.py`'s logic moves into the package as a
+  `check-derived` CLI subcommand
 - **A** — [0046](0046-pii-gateway-engine-error-fail-closed-semantics.md) —
   `pii-gateway`'s engine-error redaction replaces the whole text (the zero-length
   synthetic span was a no-op redaction, the actual bug); `Resolution.ALLOW` is

@@ -1,7 +1,7 @@
 ---
 title: Conversational Model Authoring
-generated: '2026-11-23'
-generator: claude-sonnet-5-5
+generated: '2026-12-21'
+generator: claude-sonnet-5
 sources:
 - docs/adr/0037-conversational-model-authoring-architecture.md
 - platform/packages/modelling-specification/README.md
@@ -15,6 +15,7 @@ sources:
 - platform/packages/modelling-specification/src/modelling_specification/authoring/state.py
 - platform/packages/modelling-specification/src/modelling_specification/c4.py
 - platform/packages/modelling-specification/src/modelling_specification/cli.py
+- platform/packages/modelling-specification/src/modelling_specification/derived.py
 - platform/packages/modelling-specification/src/modelling_specification/markdown_render.py
 - platform/packages/modelling-specification/src/modelling_specification/model_io.py
 - platform/packages/modelling-specification/src/modelling_specification/puml.py
@@ -112,43 +113,64 @@ deliberated decision and there was nothing to supersede. See [Candidate-Delta Pi
 
 ## Dependencies
 
-`pyproject.toml` declares `fastapi`, `uvicorn`, `pyarchimate (>=2.0.0,<3.0.0)`,
-`rapidfuzz`, `pyyaml`, `litellm`, `defusedxml`, `markdown (>=3.7,<4.0)` and
-`nh3 (>=0.2.18,<0.3.0)` (server-side rendering of LLM chat replies to
-sanitised HTML, GH #185 — see [Candidate-Delta Pipeline](modelling-specification-pipeline.md)), and three
-sibling path dependencies: `llm-provider-config`, `pii-gateway` (which scrubs
-requests before the LLM call, see [Candidate-Delta Pipeline](modelling-specification-pipeline.md)) and,
-since the knowledge-graph scaffold landed,
-[`digital-twin-knowledge-graph`](digital-twin-knowledge-graph.md) —
-this package is that package's first real, permanent consumer, calling
-`KnowledgeGraphReadPath(GraphSettings()).collect()` as an ordinary function
-call. `pyarchimate` was bumped from `1.12.3` to `2.0.0` on 2026-10-24 to pull in
+**Split into a lean model-tooling core and an opt-in `authoring` extra (ADR-0045
+amendment, 2026-12-20, GH #237).** `[project.dependencies]` now holds only what the
+deterministic build/render/validate/viewpoints/check-derived pipeline itself imports:
+`pyarchimate (>=2.6.3,<3.0.0)`, `rapidfuzz (>=3.14.3,<4.0.0)`, `pyyaml (>=6.0,<7.0)`,
+`defusedxml (>=0.7.1,<0.8.0)` and `filelock (>=4.2.1)` — confirmed by import
+inspection that `model_io.py`/`rendering.py`/`viewpoints.py`/`puml.py`/`c4.py`/
+`derived.py` never import `fastapi`/`litellm`/`llm-provider-config`/
+`digital-twin-knowledge-graph`/`pii-gateway`/`markdown`/`nh3`. Those eight move to a
+new `[project.optional-dependencies].authoring` extra, used only by the
+conversational-authoring HTTP service (`app.py`/`router.py`/`ui.py`); the three
+sibling path dependencies (`llm-provider-config`, `digital-twin-knowledge-graph`,
+`pii-gateway`) are marked `optional = true` to match. A downstream consumer that only
+wants the CLI pipeline installs the bare package — none of the authoring stack lands
+in its venv — and this repo's own `platform/pyproject.toml` requests the extra back
+with PEP 508 bracket syntax, `modelling-specification[authoring]` (plain
+`extras = [...]` on the mirrored `[tool.poetry.dependencies]` path-dependency entry is
+poetry-specific metadata, not itself a resolver request for a PEP 621 `[project]`
+consumer — without the bracket syntax, `poetry lock` silently dropped `nh3`/
+`markdown` from `platform/poetry.lock`, since nothing else in the monorepo needs
+them). A `modelling-specification = "modelling_specification.cli:main"` console-script
+entry point is now declared too (`platform/packages/modelling-specification/pyproject.toml`).
+
+`pyarchimate` was bumped from `1.12.3` to `2.0.0` on 2026-10-24 to pull in
 `pillow` 13.0.0, clearing 36 open Snyk findings in the transitively-pinned
 `pillow` 12.3.0; its only breaking changes (dropping Python 3.10, an enum
 formatting change) don't affect this codebase. See
 [Controls & Compliance Catalog](controls-compliance-catalog.md) for a related
-fix the same day. An explicit `filelock (>=4.2.1)` floor was added on 2026-10-25
-for GHSA-v4x8-3wr5-3wq8 and related advisories, so Dependabot's per-manifest graph
-agrees with the lock. `markdown` and `nh3` (the Rust/Ammonia sanitiser) were added
-2026-11-07 for server-side chat-Markdown rendering (GH #185); the platform root's
-lint group gained `types-markdown` to type-check the `markdown.markdown(...)` call.
-The working indicator (GH #186) adds no dependency.
+fix the same day. The floor was raised again to `2.6.3` for a fix to a hang in the
+view auto-router's double-crossing untangle scan. An explicit `filelock (>=4.2.1)`
+floor was added on 2026-10-25 for GHSA-v4x8-3wr5-3wq8 and related advisories, so
+Dependabot's per-manifest graph agrees with the lock. `markdown` and `nh3` (the
+Rust/Ammonia sanitiser) were added 2026-11-07 for server-side chat-Markdown
+rendering (GH #185, now behind the `authoring` extra); the platform root's lint
+group gained `types-markdown` to type-check the `markdown.markdown(...)` call.
+The working indicator (GH #186) adds no dependency. Since the knowledge-graph
+scaffold landed, [`digital-twin-knowledge-graph`](digital-twin-knowledge-graph.md)
+is this package's first real, permanent consumer, calling
+`KnowledgeGraphReadPath(GraphSettings()).collect()` as an ordinary function call —
+it and `pii-gateway` (which scrubs requests before the LLM call, see
+[Candidate-Delta Pipeline](modelling-specification-pipeline.md)) are both behind the
+`authoring` extra now too.
 
 ## Package layout
 
 | File | Lines | Role |
 |---|---|---|
-| `model_io.py` | 1863 | Ported YAML load/merge/validate/write logic from root's `build.py`, plus (ADR-0037 item 8) the text-surgical edit/removal writers; `add_views` hands each view to `_build_view`; `VENDORED_MODELS` excludes `third_party/sample-azure` and `third_party/sample-gcp` (`_STANDALONE_THIRD_PARTY_MODELS`) from the default merge sweep (ADR-0045 standalone-repo models, not reference content; ADR-0052) |
+| `model_io.py` | 1880 | Ported YAML load/merge/validate/write logic from root's `build.py`, plus (ADR-0037 item 8) the text-surgical edit/removal writers; `add_views` hands each view to `_build_view`; `VENDORED_MODELS` excludes `third_party/sample-azure` and `third_party/sample-gcp` (`_STANDALONE_THIRD_PARTY_MODELS`) from the default merge sweep (ADR-0045 standalone-repo models, not reference content; ADR-0052). `_apply_view_layout` calls pyArchimate's `auto_layout` directly, not its `apply_layout` wrapper, since the wrapper's follow-on `auto_route` corridor search scaled with this repo's real merged model (architecture/ + it4it) into a multi-hour `build`/`render` (CI run 50594285706, GH #240) for routed waypoints no downstream code ever reads back — only cosmetic if the XML is opened directly in Archi |
 | `router.py` | 1091 | FastAPI router: propose/validate/decide/render/config/state; `_resolve_changes`, `_merge_into_delta` and `_resolved_text` hold the logic once inline in `propose`/`resolve_pii` |
 | `ui.py` | 898 | Split-screen authoring UI, including the "Thinking…" working indicator (GH #186) and a render-view picker that builds one `<optgroup>` per view `group` (falling back to "Other") |
 | `authoring/delta.py` | 603 | Natural-language request → structured Candidate Delta, via `llm-provider-config`/`litellm` |
-| `rendering.py` | 597 | Ported view-render logic from root's `render_diagrams.py`; passes `v.get("derived")` through as `--derived` on both the batch and single-view render paths; gained the GH #183 `package_diagrams: true` redirect (`_package_diagram_dir`/`_package_diagram_dirs`, ADR-0055), with the per-context fan-out now factored into `_context_split_jobs`; `list_views()` returns `{id, name, group}` sorted by group then name, the group coming from `_group_label` (Core Model, ArchiMate Viewpoints, Roadmap, or a vendored directory name such as `IT4IT`) — see [Architecture Model: Context-Level Viewpoints & Bounded Contexts](architecture-model-contexts.md) |
+| `rendering.py` | 615 | Ported view-render logic from root's `render_diagrams.py`; passes `v.get("derived")` through as `--derived` on both the batch and single-view render paths; gained the GH #183 `package_diagrams: true` redirect (`_package_diagram_dir`/`_package_diagram_dirs`, ADR-0055), with the per-context fan-out now factored into `_context_split_jobs`; allow-lists rendered SVG links and drops animation; `list_views()` returns `{id, name, group}` sorted by group then name, the group coming from `_group_label` (Core Model, ArchiMate Viewpoints, Roadmap, or a vendored directory name such as `IT4IT`) — see [Architecture Model: Context-Level Viewpoints & Bounded Contexts](architecture-model-contexts.md) |
 | `puml.py` | 525 | ArchiMate PlantUML projection, moved from `diagram-archimate`'s script (ADR-0045); prints to stdout. `--derived` (requires `--view`) overlays ArchiMate derived relationships via `_compute_derived_edges`/`pyArchimate.derivation.find_chains` — see [Architecture Views & Diagrams: Layered & C4](architecture-diagrams-layered-c4.md#derived-relationship-overlay-derived-true) |
 | `c4.py` | 379 | ArchiMate-to-C4 projection, moved from `diagram-c4`'s script (ADR-0045); prints to stdout |
 | `viewpoints.py` | 344 | Viewpoint lookup and conformance checking, moved from `model-archimate`'s script (ADR-0045), with its `reference/` data bundled |
 | `validation/conventions.py` | 329 | Loads and evaluates `conventions.yaml` rules |
 | `authoring/state.py` | 181 | In-memory Candidate Delta session store |
-| `cli.py` | 118 | `build`/`render`/`validate` entry points root's scripts shell into |
+| `cli.py` | 313 | `build`/`render`/`validate`/`pipeline`/`viewpoint-list`/`viewpoint-show`/`viewpoint-check`/`check-derived` entry points, now also the package's own `modelling-specification` console script (ADR-0045 amendment, GH #238); `_resolve_settings` layers CLI flag > env var > project-local config file > default, deferring `model_io`/`rendering` imports into each handler so a config-sourced env var lands before `model_io`'s import-time constant resolution runs; `pipeline` chains `build`→`validate`→`render`, stopping before render on a build/validation failure, sharing a `_report_render_result` helper with `render` |
+| `derived.py` | 219 | The derived-relationship advisory check (`SERVING_EXCEPTIONS`, `IT4IT_FLOW_EXCEPTION_REASON`, `_accepted_reason`, `check()`), moved in verbatim from the `model-archimate` skill's `check_derived.py` (ADR-0045 amendment, GH #238) and exposed as the `check-derived` subcommand; the skill script is now a thin wrapper shelling into the CLI, matching `validate.py`'s existing pattern |
 | `validation/patterns.py` | 107 | Interposed-element pattern matching and synthesis |
 | `validation/fixes.py` | 71 | Deterministic `proposed_fix` generation — never a second LLM call |
 | `authoring/overrides.py` | 62 | Drafts the Override Decision Record ADR stub |
@@ -223,15 +245,26 @@ All endpoints are under `/authoring`; shapes are in
 
 The same logic is reachable from the repo root as a CLI, which is what the
 root `build.py`/`render_diagrams.py` wrappers and the `model-archimate`
-skill's validator shell into:
+skill's `validate.py`/`check_derived.py` scripts shell into. Eight
+subcommands are exposed, including (ADR-0045 amendment, GH #238) a combined
+`pipeline` and viewpoint/derived-relationship checks:
 
 ```bash
 poetry run --directory platform python -m modelling_specification.cli build
 poetry run --directory platform python -m modelling_specification.cli render [--check] [--no-svg]
 poetry run --directory platform python -m modelling_specification.cli validate <model.xml> [--json]
+poetry run --directory platform python -m modelling_specification.cli pipeline [--check] [--no-svg]
+poetry run --directory platform python -m modelling_specification.cli viewpoint-list
+poetry run --directory platform python -m modelling_specification.cli viewpoint-show <slug>
+poetry run --directory platform python -m modelling_specification.cli viewpoint-check <model.xml> --view <name> --viewpoint <slug>
+poetry run --directory platform python -m modelling_specification.cli check-derived <model.xml> [--json] [--strict]
 ```
 
-## Using it against another model (ADR-0045)
+A package installed from PyPI/git (not this checkout) instead gets a
+`modelling-specification` console script doing the same (`[project.scripts]`,
+ADR-0045 amendment): `modelling-specification build`, etc.
+
+## Using it against another model (ADR-0045, amended 2026-12-20)
 
 The package no longer assumes it sits beside this repo's model. Every path resolves
 once from `model_io.py` at import, so another repo can install it and run
@@ -253,11 +286,36 @@ blank or NUL-bearing value and canonicalises the path with `os.path.realpath`
 (hardened 2026-11-06 against Snyk Code path-traversal findings; Snyk still reports
 them, since it does not treat `env_dir` as a sanitiser)
 (`platform/packages/modelling-specification/src/modelling_specification/model_io.py`).
-A consumer installs the package as a Poetry git dependency and must also list
-`llm-provider-config`, `digital-twin-knowledge-graph` and `pii-gateway` the same way,
-because they are not on PyPI. The `puml` and `c4` modules only print; `render` places
+A consumer installs the package as a Poetry git dependency with the `authoring`
+extra only if it needs the conversational HTTP service — otherwise the bare install
+is enough for the CLI pipeline — and must list `llm-provider-config`,
+`digital-twin-knowledge-graph` and `pii-gateway` the same way if it does, because they
+are not on PyPI. The `puml` and `c4` modules only print; `render` places
 their output, and anyone else redirects it
 (`platform/packages/modelling-specification/README.md`).
+
+**A project-local config file supplements the env vars (ADR-0045 amendment, GH
+#238).** `model_dir`, `model_name` and `c4_system` can also be set once in a
+`[tool.modelling_specification]` table in the consuming project's own
+`pyproject.toml` (an explicit `--config <path>` flag, or the nearest `pyproject.toml`
+walking up from the current directory), instead of exporting the env vars by hand
+every time:
+
+```toml
+[tool.modelling_specification]
+model_dir = "architecture/model"
+model_name = "my-org"
+c4_system = "My System"
+```
+
+Precedence is **CLI flag > env var > config file > default**. `cli.py`'s
+`_resolve_settings` reads the config table and sets the `FRICTIONLESS_*` env vars
+for flag/config-sourced values only (never overwriting one already set), before
+deferring the `model_io`/`rendering` imports whose module-level constants read
+those env vars — so a config-file value genuinely takes effect, not just the flags
+and env vars ADR-0045 originally supported. A `ValueError` from a bad value (e.g. a
+non-existent `model_dir`) is reported back naming which source set it — the flag,
+the env var, or the config file's path — rather than a bare traceback.
 
 ## Candidate-delta pipeline
 

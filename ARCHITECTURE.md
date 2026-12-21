@@ -101,7 +101,7 @@ end note
 | Schema visualiser (JSON API + placeholder page) | `src/frictionless_architect/visualizer/`, `app.py` | Runnable: `/schema-payload`, `/schema-payload/refresh`, `/schema-payload/status`, and a minimal placeholder HTML page at `GET /` (ADR-0053). Extracts to `schema-visualizer-api` in §8 step 7 |
 | Neo4j schema manager and seeding CLI | `src/frictionless_architect/schema/`, `scripts/neo4j_schema.py` | Runnable operator tooling |
 | `controls-compliance-catalog` | `platform/packages/controls-compliance-catalog/` | Policy-to-OSCAL conversion pipeline and playground UI |
-| `modelling-specification` | `platform/packages/modelling-specification/` | Conversational authoring service, split-screen UI and model build/render/validate CLI |
+| `modelling-specification` | `platform/packages/modelling-specification/` | Conversational authoring service, split-screen UI and model build/render/validate/pipeline CLI; the authoring service's dependencies are an opt-in `authoring` extra and the CLI's model location can also be set via a project-local config file (ADR-0045 amendment) |
 | `llm-provider-config` | `platform/packages/llm-provider-config/` | Shared provider/model/credential resolution |
 | `pii-gateway` | `platform/packages/pii-gateway/` | Shared PII/PHI scrubbing gateway (Presidio-backed, ADR-0014/ADR-0043); called from `modelling-specification` today |
 | `portal` | `platform/packages/portal/` | Composition host mounting the package UIs |
