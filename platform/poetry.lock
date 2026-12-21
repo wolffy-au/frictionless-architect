@@ -2042,14 +2042,14 @@ typing = ["types-PyYAML", "types-simplejson", "types-tqdm", "types-urllib3", "ty
 
 [[package]]
 name = "hyperframe"
-version = "6.1.0"
+version = "6.2.0"
 description = "Pure-Python HTTP/2 framing"
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "hyperframe-6.1.0-py3-none-any.whl", hash = "sha256:b03380493a519fce58ea5af42e4a42317bf9bd425596f7a0835ffce80f1a42e5"},
-    {file = "hyperframe-6.1.0.tar.gz", hash = "sha256:f630908a00854a7adeabd6382b43923a4c4cd4b821fcb527e6ab9e15382a3b08"},
+    {file = "hyperframe-6.2.0-py3-none-any.whl", hash = "sha256:85989d88c5a03aefbd2188baabf662dd7940f8039d4d8196ebd69b36958f9046"},
+    {file = "hyperframe-6.2.0.tar.gz", hash = "sha256:80a5e52b7efc9c70297820a50cf413effc0c64be2a3c8debbb8a9d9a7c24e84f"},
 ]
 
 [[package]]
@@ -6057,14 +6057,14 @@ files = [
 
 [[package]]
 name = "types-pyyaml"
-version = "6.0.12.20261217"
+version = "6.0.12.20261220"
 description = "Typing stubs for PyYAML"
 optional = false
 python-versions = ">=3.10"
 groups = ["lint"]
 files = [
-    {file = "types_pyyaml-6.0.12.20261217-py3-none-any.whl", hash = "sha256:046572601c2bbc19561b8dbc9f9c1fdc3e8c560230f9b36f10c1dcc00e50731d"},
-    {file = "types_pyyaml-6.0.12.20261217.tar.gz", hash = "sha256:34474947c7dde601b2afef65857add97b9abd5a3f22b84b57202aa5449db892f"},
+    {file = "types_pyyaml-6.0.12.20261220-py3-none-any.whl", hash = "sha256:d64bf06d1c034cfbf3c9abebefdb3df3432511e21703a2225322b1d7f973feee"},
+    {file = "types_pyyaml-6.0.12.20261220.tar.gz", hash = "sha256:3b04312cb013424b07765f8ab386cd26b5e2b7f22026afe2ea74e3992726067e"},
 ]
 
 [[package]]
