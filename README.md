@@ -225,8 +225,10 @@ monorepo (ADR-0002), which has its own lock and virtualenv — run its commands 
 - [`llm-provider-config`](platform/packages/llm-provider-config/README.md) — shared
   LLM provider, model and credential resolution.
 - [`modelling-specification`](platform/packages/modelling-specification/README.md) —
-  conversational ArchiMate model authoring (service, split-screen UI and model
-  build/render/validate CLI); run it with `./scripts/run-modelling_specification.sh`.
+  conversational ArchiMate model authoring (service, split-screen UI and a
+  `build`/`render`/`validate`/`pipeline`/`check-derived` model-tooling CLI, installable
+  on its own with no authoring extras); run the service with
+  `./scripts/run-modelling_specification.sh`.
 - [`pii-gateway`](platform/packages/pii-gateway/README.md) — shared package that
   scrubs PII/PHI from content before it reaches an LLM provider (Presidio-backed,
   ADR-0014/ADR-0043); called from `modelling-specification`'s conversational authoring today.
