@@ -171,6 +171,9 @@
   source: del-release-v0-12-0
   target: plat-policy-to-oscal-mvp-1
 - type: Realization
+  source: del-release-v0-14-0
+  target: plat-general-tasks-12
+- type: Realization
   source: del-release-v0-2-0
   target: plat-architecture-strategy-mvp-7
 - type: Realization
@@ -397,7 +400,7 @@
   target: del-release-v0-1-0
 - type: Realization
   source: wp-perf-scripts-cut-redundant-work-in-pre-gh-126
-  target: del-general-tasks-12-unreleased
+  target: del-release-v0-14-0
 - type: Realization
   source: wp-pluggable-framework-touchpoints-it4it-gh-146
   target: del-architecture-strategy-future-13-unreleased

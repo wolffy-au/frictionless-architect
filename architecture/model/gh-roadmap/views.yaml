@@ -88,12 +88,10 @@
   diagram: migration/plat-general-tasks-12
   members:
   - del-general-tasks-12-unreleased
-  - del-release-v0-12-0
+  - del-release-v0-14-0
   - plat-general-tasks-12
   - wp-ci-add-multi-os-test-matrix-gh-9
-  - wp-feat-portal-add-a-portal-host-package-gh-120
   - wp-perf-scripts-cut-redundant-work-in-pre-gh-126
-  - wp-test-ui-establish-playwright-browser-gh-119
   - wp-tighten-dev-workflow-gates-merge-gh-213
 - id: view-plat-github-importer-11
   name: 'Roadmap: github-importer'

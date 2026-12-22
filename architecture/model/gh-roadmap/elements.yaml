@@ -109,6 +109,13 @@
     gh-tag: v0.13.1
     gh-url: https://github.com/wolffy-au/frictionless-architect/releases/tag/v0.13.1
 - type: Deliverable
+  id: del-release-v0-14-0
+  name: v0.14.0
+  props:
+    gh-published: '2026-12-22T11:41:00Z'
+    gh-tag: v0.14.0
+    gh-url: https://github.com/wolffy-au/frictionless-architect/releases/tag/v0.14.0
+- type: Deliverable
   id: del-release-v0-2-0
   name: v0.2.0
   props:
