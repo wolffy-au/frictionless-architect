@@ -1,3 +1,43 @@
+## v0.14.0 (2026-12-22)
+
+### Feat
+
+- **modelling-specification**: lean deps, config file, pipeline CLI
+- **modelling-specification**: add sample-oscal's ArchiMate model
+- **agents**: let 3 report-only agents fix chosen findings
+
+### Fix
+
+- **ci**: give modelling-specification's platform-test job more room
+- **ci**: bound behave with a timeout, stream platform check output
+- **modelling-specification**: dedupe check-derived output and cover it
+- **deps**: record no-fix-available Snyk findings as accepted risk
+- **deps**: bump platform's httpx test dependency to 0.29.0
+- **modelling-specification**: request the authoring extra correctly
+- **modelling-specification**: stop pyArchimate auto-route hanging builds
+- **deps**: renew expired litellm Snyk ignores, re-verify mitigation
+- **scripts**: cap platform_checks.sh pytest workers at 4 total
+- **deps**: bump fastapi to clear a Snyk high-severity finding
+- **deps**: restore third_party/sample-oscal pointer to 2f6fd7e
+- **modelling-specification**: cap pyarchimate below 2.3.0 layout hang
+- **deps**: cap pyarchimate below 2.3.0 layout-routing hang
+- **scripts**: scope deps_audit_weekly.sh commits to their own path
+- **scripts**: link .env into the weekly dependency audit worktree
+- **scripts**: fix commit order in weekly dependency audit script
+- **scripts**: commit deps_audit_weekly.sh's lock refresh before gating
+- **scripts**: inline update-all.sh body into deps_audit_weekly.sh
+- **skills**: explain empty except blocks in semsearch memory probe
+- **llm-provider-config**: refuse credentials in LLM call params
+- **modelling-specification**: allow-list SVG links and drop animation
+
+### Refactor
+
+- **sample-data**: move oscal diagrams to third_party/sample-oscal
+
+### Perf
+
+- **scripts**: scope manual platform_checks.sh runs to the develop diff
+
 ## v0.13.1 (2026-11-24)
 
 ## v0.13.0 (2026-11-23)

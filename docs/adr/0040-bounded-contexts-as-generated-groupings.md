@@ -5,6 +5,14 @@
 - **Sources:** GH #129; `architecture/model/model_io.py`; `architecture/model/views.yaml`,
   `architecture/model/views-viewpoints.yaml`
 
+<!-- adr-auditor 2026-12-21: ORPHAN-REF — `architecture/model/model_io.py` does not exist; by this
+     ADR's own date (commit 2a0ce71), `architecture/model/build.py` was already a thin wrapper into
+     the modelling-specification package (GH #108), whose model_io.py module lives at
+     `platform/packages/modelling-specification/src/modelling_specification/model_io.py`. The
+     citation appears to have been wrong from the start, not a later drift; the decision itself
+     still matches that module's current context-tagging/Grouping logic. Left as a comment per
+     convention — a human should correct the Sources line. -->
+
 ## Context
 
 Six whole-platform viewpoint sweeps in `views-viewpoints.yaml`

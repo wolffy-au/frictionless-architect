@@ -473,7 +473,7 @@ def test_add_views_reports_a_layout_failure(monkeypatch: Any) -> None:
         layout_time_ms=0.0,
         error_message="boom",
     )
-    monkeypatch.setattr(model_io, "apply_layout", lambda view, cfg: failure)
+    monkeypatch.setattr(model_io, "auto_layout", lambda view, cfg: failure)
 
     model_io.add_views(model, [{"id": "v1", "name": "V1", "members": ["a"]}], elements, by_id, types, errors)
 

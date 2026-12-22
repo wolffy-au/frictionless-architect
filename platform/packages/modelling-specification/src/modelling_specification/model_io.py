@@ -40,7 +40,7 @@ from typing import Any
 
 import yaml
 from pyArchimate import ArchiType, Element, Model, check_valid_relationship
-from pyArchimate.view.layout import LayoutConfig, apply_format, apply_layout
+from pyArchimate.view.layout import LayoutConfig, apply_format, auto_layout
 
 from modelling_specification.viewpoints import UNRESTRICTED, check_conformance, get_viewpoint, known_slugs
 
@@ -101,14 +101,16 @@ VIEWS_FILENAME = "views.yaml"
 # A third_party/ directory can carry its own elements.yaml for a reason other than
 # "merge me into this repo's model": ADR-0045 lets a *different* repo install this
 # package and point FRICTIONLESS_MODEL_DIR straight at its own model directory --
-# third_party/sample-azure and third_party/sample-gcp (standalone demo apps) are
-# exactly that: their elements.yaml describes their own infrastructure, meant to
-# be built by pointing FRICTIONLESS_MODEL_DIR at it directly, not swept into the
-# root model alongside it4it. Excluded from the default sweep for that reason;
+# third_party/sample-azure, third_party/sample-gcp (standalone demo apps) and
+# third_party/sample-oscal (their common-core app shape plus an OSCAL-control
+# risk-overlay model, ADR-0052) are exactly that: their elements.yaml describes
+# their own infrastructure, meant to be built by pointing FRICTIONLESS_MODEL_DIR
+# at it directly, not swept into the root model alongside it4it. Excluded from
+# the default sweep for that reason;
 # still buildable/renderable on their own by cd-ing into them, or reachable here
 # by pointing FRICTIONLESS_THIRD_PARTY_DIR at a directory that includes them
 # under another name.
-_STANDALONE_THIRD_PARTY_MODELS = {"sample-azure", "sample-gcp"}
+_STANDALONE_THIRD_PARTY_MODELS = {"sample-azure", "sample-gcp", "sample-oscal"}
 VENDORED_MODELS = sorted(
     p.parent for p in THIRD_PARTY.glob(f"*/{ELEMENTS_FILENAME}") if p.parent.name not in _STANDALONE_THIRD_PARTY_MODELS
 )
@@ -1109,9 +1111,24 @@ def _connect_view_relationships(
 def _apply_view_layout(view: Any, v: dict[str, Any], errors: list[str]) -> None:
     """Grid layout is deterministic (layer-ordered row-major placement);
     apply_format then applies the ArchiMate per-category node sizes.
+
+    Deliberately `auto_layout` (node placement only), not pyArchimate's
+    `apply_layout` wrapper, which also runs `auto_route` -- an A* corridor
+    search per connection (pyArchimate/view/layout/routing/obstacle_map.py)
+    whose per-connection budget scales with the view's size, so on this
+    repo's real merged model (architecture/ + it4it, far bigger than any
+    package's own test fixtures) it drove `build`/`render` into a
+    multi-hour run. Those routed waypoints are never read back by this
+    codebase anyway: add_views's own docstring notes "the diagram skills
+    re-lay-out via PlantUML and ignore these coordinates" -- auto_route's
+    only effect is cosmetic, visible if someone opens the generated
+    .archimate XML directly in Archi: connections draw as straight lines
+    instead of routed around obstacles, and nodes stay at auto_layout's
+    grid placement instead of auto_route's follow-up routing-driven move
+    pass (FR-023) nudging a few to cut crossings.
     """
     cfg = LayoutConfig(alignment="grid", layer_direction="vertical")
-    for res in (apply_layout(view, cfg), apply_format(view, cfg)):
+    for res in (auto_layout(view, cfg), apply_format(view, cfg)):
         if not res.success:
             errors.append(f"view {v['id']} {res.algorithm_used} failed: {res.error_message}")
 

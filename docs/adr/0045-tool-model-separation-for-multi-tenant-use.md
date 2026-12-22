@@ -85,6 +85,34 @@ view in `architecture/model/` changes.
 - Future platform packages that grow a similar "real logic lives in a Claude Code skill
   script" split should be audited against this same test before being declared reusable.
 
+## Amendment (2026-12-20)
+
+The Lean Model Tooling Dependency & End-to-End CLI feature
+(`platform/packages/modelling-specification/specs/001-lean-model-cli/spec.md`, GH #237/#238/#145)
+extends this decision three ways, without changing it:
+
+1. **Dependency surface split.** `fastapi`, `uvicorn`, `litellm`, `llm-provider-config`,
+   `digital-twin-knowledge-graph`, `pii-gateway`, `markdown` and `nh3` — used only by the
+   conversational-authoring HTTP service (`app.py`/`router.py`/`ui.py`) — move from
+   `[project.dependencies]` into a new `authoring` extra under
+   `[project.optional-dependencies]`. The model-tooling pipeline's own hard dependencies are
+   now just `pyarchimate`, `rapidfuzz`, `pyyaml`, `defusedxml` and `filelock`, so a consumer
+   that only needs build/validate/render installs none of the authoring stack. A
+   `modelling-specification` console-script entry point is added under `[project.scripts]`.
+2. **Project-local config file.** A `[tool.modelling_specification]` TOML table
+   (`model_dir`, `model_name`, `c4_system`) supplements this ADR's `FRICTIONLESS_MODEL_DIR`/
+   `FRICTIONLESS_THIRD_PARTY_DIR`/`FRICTIONLESS_MODEL_NAME`/`FRICTIONLESS_ADR_DIR`/
+   `FRICTIONLESS_C4_SYSTEM` env-var surface, for only that subset of settings. Precedence is
+   CLI flag > environment variable > config file > default; the third-party vendor directory
+   and the ADR-override directory remain environment-variable-only.
+3. **`check_derived.py` moves into the package.** This ADR's own Consequences section left
+   `check_derived.py` behind as advisory-only, with no automated pipeline caller. Its logic
+   (the `SERVING_EXCEPTIONS` table, `IT4IT_FLOW_EXCEPTION_REASON`, `check()`) now moves into a
+   new `modelling_specification.derived` module, exposed as a `check-derived` CLI subcommand —
+   bringing it in line with `validate.py`/`viewpoints.py`, both already thin wrappers per
+   Decision 4 above. `.claude/skills/model-archimate/scripts/check_derived.py` becomes a thin
+   wrapper shelling into the CLI, matching `validate.py`'s existing pattern.
+
 ## Alternatives considered
 
 - **Split `architecture/model/` into its own repo** — rejected. The model and the tool

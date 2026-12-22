@@ -11,7 +11,7 @@ dependencies = [
     "keyring (>=25.0.0,<26.0.0)",
     "pydantic (>=2.0.0,<3.0.0)",
     "tomli-w (>=1.0.0,<2.0.0)",
-    "fastapi (>=0.141.0,<0.142.0)",
+    "fastapi (>=0.163.2,<0.169.0)",
     # Transitive floors for GHSA-9xw5-w5jj-pvcg et al. (aiohttp), GHSA-6q48-6c7w-9gw2 (certifi),
     # GHSA-v4x8-3wr5-3wq8 et al. (filelock) — already satisfied by the lock, pinned here so
     # Dependabot's per-manifest graph agrees with it.

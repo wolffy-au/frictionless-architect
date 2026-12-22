@@ -144,20 +144,20 @@ def _available_bytes() -> int:
             used = int(Path("/sys/fs/cgroup/memory.current").read_text())
             return max(0, int(cap) - used)
     except (OSError, ValueError):
-        pass
+        pass  # no cgroup v2 limit file here; fall through to cgroup v1
     try:  # cgroup v1
         cap_v1 = int(Path("/sys/fs/cgroup/memory/memory.limit_in_bytes").read_text())
         if cap_v1 < (1 << 62):
             used = int(Path("/sys/fs/cgroup/memory/memory.usage_in_bytes").read_text())
             return max(0, cap_v1 - used)
     except (OSError, ValueError):
-        pass
+        pass  # no cgroup v1 limit file either; fall through to /proc/meminfo
     try:
         for line in Path("/proc/meminfo").read_text().splitlines():
             if line.startswith("MemAvailable:"):
                 return int(line.split()[1]) * 1024
     except OSError:
-        pass
+        pass  # /proc/meminfo unreadable (non-Linux host); report "could not tell"
     return 0
 
 

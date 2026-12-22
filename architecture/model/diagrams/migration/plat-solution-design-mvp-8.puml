@@ -10,7 +10,7 @@ Implementation_WorkPackage(e_idae6bb83b081556, "GH-142 Adapt #108's agent to run
 Implementation_WorkPackage(e_id08ab25dbf5f154, "GH-140 Adapt #108's chat/live-view UI into reusable-architecture-library/ui behind a stubbed journey API")
 Implementation_WorkPackage(e_id116b299b20ab59, "GH-144 Changeset API with metamodel validation")
 Implementation_WorkPackage(e_id94129247d5ae58, "GH-141 Changeset review UI against the stub")
-Implementation_WorkPackage(e_id311dfd50533955, "GH-145 Move model-archimate scripts into modelling-specification")
+Implementation_WorkPackage(e_id311dfd50533955, " --GH-145 Move model-archimate scripts into modelling-specification--")
 Implementation_WorkPackage(e_id3e99ac1ff48453, " --GH-107 Re-home specs/ to two-tier scheme (ADR-0004, migration step 6)--")
 Implementation_WorkPackage(e_id70f95394827a54, "GH-162 Scaffold platform/packages/reusable-architecture-library (ADR-0004 two-tier numbering; relocate 002-solution-design-modelling spec)")
 Implementation_WorkPackage(e_idaab1c82c5fbc50, "GH-143 View rendering service in modelling-specification")

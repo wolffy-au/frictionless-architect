@@ -1,14 +1,14 @@
-generated: '2026-11-24'
+generated: '2026-12-21'
 generator: claude-sonnet-5
 topics:
   agent-workflows:
-    built: '2026-11-23'
+    built: '2026-11-25'
     page: wiki/agent-workflows.md
     sources:
       files:
         .claude/agents/README.md:
           lines: 40
-          sha256: a22b3adbd41f3d182d8fcfa3b4314bb63ace8d068993754ce770e2daad0beb2c
+          sha256: a482eef6acd15539caaa84f7813df101a83bbeb55883c2b8abf88882d3c499c8
         .claude/agents/acceptance-author.md:
           lines: 77
           sha256: 0dfe679f953201c94ca6b8c7c5f3e76d31a3647a6c023b79d274d19facc8082f
@@ -16,8 +16,8 @@ topics:
           lines: 114
           sha256: 17b00800f4db2260be63f59e9967c1893f916bad71189ef57aac6204883dba91
         .claude/agents/commit-auditor.md:
-          lines: 46
-          sha256: a8d5cafaad98f5ae5cfcb0e4b1ab7cf1be9c388b27cea7323e0084d43e2c12f1
+          lines: 74
+          sha256: 8743954a05fee16304d65b1d4152f292d21e171820468a67cd6dfc58d54daed6
         .claude/agents/coverage-uplift.md:
           lines: 72
           sha256: adb67534bc4d7aa538ae2e8b7f524e5b25fe342679f3963d0ba5e632f3e54b78
@@ -28,14 +28,14 @@ topics:
           lines: 76
           sha256: 18f645b3a76c87bbc4cfd20dca2907a4e74288ca4fe2a88bd32188432e43b9a0
         .claude/agents/refactor-analyst.md:
-          lines: 57
-          sha256: ebaa2b5f69b30f254628fe3552db51cc6a26a2346ceeba9df5804f9cadf79e2b
+          lines: 76
+          sha256: 6c2eda2cc373eebbddde85de30d98bf9cf33e2b858f1cf7eb9fe9832668299f4
         .claude/agents/release-runner.md:
-          lines: 102
-          sha256: ba2815528a4b52a0a0b36ae96f35e7e4985ceb8b408b46a509ea1b3875e55306
+          lines: 107
+          sha256: 6d175aa07f9b149854a42d689b4ca078f90a971e55f60bc8f266856990d4bfa7
         .claude/agents/spec-alignment.md:
-          lines: 96
-          sha256: 1526fcfe0971ef1d5b162f09a24ddc8f1febcec11326237fb013b8e3c93d914f
+          lines: 121
+          sha256: 2540f5965559d623a6a947b8de7d2bec81e01e8f4817b58dc05b109e63110a8d
         .claude/agents/vulnerability-remediator.md:
           lines: 70
           sha256: df6a95a4935cd91e796a030c61978cce11701b8307f2c341cc284ead4b409fe3
@@ -72,13 +72,13 @@ topics:
       urls: {}
     title: Agent Skills & Workflows
   architecture:
-    built: '2026-11-15'
+    built: '2026-11-25'
     page: wiki/architecture.md
     sources:
       files:
         ARCHITECTURE.md:
-          lines: 507
-          sha256: e4d5270c6c4f83883fa0d1a20388b76e607637cc0595bdb569e55d9ff64ed236
+          lines: 530
+          sha256: 6ed35887a475fde97e5329204b224c2556e7eef0cd2f2eb2ab23d28f328cf494
         TECHNICAL.md:
           lines: 439
           sha256: a9cc5c952b025937614d89bf9c78e62b519e04294e2fa440eab30eca71c1340e
@@ -1029,8 +1029,8 @@ topics:
       urls: {}
     title: 'Architecture Views & Diagrams: Platform, Migration & Rendering'
   architecture-model:
-    built: '2026-11-23'
-    page: wiki/architecture-model.md
+    built: '2026-12-21'
+    page: architecture-model.md
     sources:
       files:
         architecture/model/README.md:
@@ -1052,14 +1052,14 @@ topics:
           lines: 1259
           sha256: 15d88d6d82e74f123d87f9eba0db547df8d678339a2e3ab69d2838787659501a
         platform/packages/modelling-specification/src/modelling_specification/cli.py:
-          lines: 118
-          sha256: 86621fc22322103fdd18769a67891df5547ac1e27e12d7811a9e1775e755b7ed
+          lines: 313
+          sha256: 161a1b1e742a4c103d5a42cf180f88596674bad7fbcd4e62e787de6b71c03a5f
         platform/packages/modelling-specification/src/modelling_specification/model_io.py:
-          lines: 1863
-          sha256: cc7254c32cb0d46b0d85cdd2c58072c25dfe57a7f467198d5cc31dd141b09110
+          lines: 1880
+          sha256: ceaf61714acbead3a2984fdf408a8466d3f98e79f86642899f30938bb8d96ce5
         platform/packages/modelling-specification/src/modelling_specification/rendering.py:
-          lines: 597
-          sha256: 96684e42307387c0dba67158f3f5074fc42911211a4b005bb450d39888655bd3
+          lines: 615
+          sha256: c3edee8eb4f2dfa6d00d5d2488c0063ae4c19f3367ebc48c66eb52a76926425c
       urls: {}
     title: Architecture Model
   architecture-model-artefact-flow:
@@ -1079,8 +1079,8 @@ topics:
       urls: {}
     title: 'Architecture Model: Artefact Flow'
   architecture-model-build-it4it:
-    built: '2026-11-23'
-    page: wiki/architecture-model-build-it4it.md
+    built: '2026-12-21'
+    page: architecture-model-build-it4it.md
     sources:
       files:
         architecture/model/README.md:
@@ -1105,11 +1105,11 @@ topics:
           lines: 93
           sha256: 71839e834d40064c3df1210d66765568acb5499e5e753f7a6202ec709c8dcdbd
         platform/packages/modelling-specification/src/modelling_specification/cli.py:
-          lines: 118
-          sha256: 86621fc22322103fdd18769a67891df5547ac1e27e12d7811a9e1775e755b7ed
+          lines: 313
+          sha256: 161a1b1e742a4c103d5a42cf180f88596674bad7fbcd4e62e787de6b71c03a5f
         platform/packages/modelling-specification/src/modelling_specification/model_io.py:
-          lines: 1863
-          sha256: cc7254c32cb0d46b0d85cdd2c58072c25dfe57a7f467198d5cc31dd141b09110
+          lines: 1880
+          sha256: ceaf61714acbead3a2984fdf408a8466d3f98e79f86642899f30938bb8d96ce5
         third_party/it4it/elements.yaml:
           lines: 1127
           sha256: 60002f1ce238f396a46f24bdca2f562c21075fdeead9583261659c838cc4cd4e
@@ -1233,7 +1233,7 @@ topics:
       urls: {}
     title: 'Architecture Model: Strategy'
   controls-compliance-catalog:
-    built: '2026-11-23'
+    built: '2026-11-25'
     page: wiki/controls-compliance-catalog.md
     sources:
       files:
@@ -1257,7 +1257,7 @@ topics:
           sha256: 436cf98e9a5553b2cadea57055c877ef571587acd2cc2b9054af959ef91c192b
         platform/packages/controls-compliance-catalog/specs/001-oscal-ai-conversion/quickstart.md:
           lines: 91
-          sha256: dea7372913fcab3ca1ebf69f73c53e2eb4285827e4709acad715948ea4cdb659
+          sha256: dcd3afe4ae34207fd7b3c72337af7c709f62f6174004f6ba9ae5fa0c0e97bc8c
         platform/packages/controls-compliance-catalog/specs/001-oscal-ai-conversion/research.md:
           lines: 198
           sha256: 9c07282b1548d7904ae5568aaf6f0bc25af3021a180deaef78f7a6bd5ffa7ff5
@@ -1349,7 +1349,7 @@ topics:
       urls: {}
     title: Data Model
   decision-log:
-    built: '2026-11-23'
+    built: '2026-11-25'
     page: wiki/decision-log.md
     sources:
       files:
@@ -1414,18 +1414,18 @@ topics:
           lines: 31
           sha256: 02f9bf5e6990012c4dc623f29b77672993be8e95ac45faba23d07c99aa1661d7
         docs/adr/README.md:
-          lines: 197
-          sha256: 41f5dc0f0eabb12d9ea2d041d985a43a9032678f5c6db879d4b916c257913021
+          lines: 200
+          sha256: e7d1ff10e3f7549f1e4d6614f16052599465635ea02604ed57e1e8a9841b2aa0
       urls: {}
     title: Architecture Decision Log
   decision-log-0030-0039:
-    built: '2026-11-23'
+    built: '2026-11-25'
     page: wiki/decision-log-0030-0039.md
     sources:
       files:
         docs/adr/0030-vendor-oscal-reference-content.md:
-          lines: 236
-          sha256: 3375c290f8123368ced68aadf92d22e8640da701d2daf247182592beb4c6b6d4
+          lines: 254
+          sha256: d8efc8898d48db26aa8ce1a780182a8e1f72553d853c2b4c95b901144cd24dcc
         docs/adr/0031-fr016-no-redaction-for-policy-documents.md:
           lines: 48
           sha256: 753c699f633443bce3d376df219d67194d406622edf1c9acc8ff7eb9f34a418d
@@ -1456,7 +1456,7 @@ topics:
       urls: {}
     title: 'Architecture Decision Log: OSCAL, Roadmap & Authoring Foundations (ADR-0030–0039)'
   decision-log-0040-onward:
-    built: '2026-11-23'
+    built: '2026-12-20'
     page: wiki/decision-log-0040-onward.md
     sources:
       files:
@@ -1497,8 +1497,8 @@ topics:
           lines: 52
           sha256: a5b7000d7c718b6bc2b9759a6da409b5c122a48c2c1dc9469224a16cfb8a88a1
         docs/adr/0052-sample-azure-as-standalone-reference-model.md:
-          lines: 67
-          sha256: 792c6adfdbb394ffbbb443835e688512e6cec56c5a9558b3bd2ff6f0724e7ce4
+          lines: 113
+          sha256: b8c1d71fa703014e9b5359464ddc7d0f7b13de1c794ac643dffca6424865acd4
         docs/adr/0053-browser-ui-tests-extend-behave-playwright.md:
           lines: 73
           sha256: 9eba1b280ce00a8efbf6f29f0b171f82abef572cbcb53e1aad82b863ced5f088
@@ -1508,6 +1508,9 @@ topics:
         docs/adr/0055-package-local-diagram-output-path.md:
           lines: 66
           sha256: d2933b8e37fc68f90378bdf1a3f70fa1899d9056b30c717e310578eb01fc0bc3
+        docs/adr/0056-api-error-wire-format.md:
+          lines: 54
+          sha256: c1c78e8c3d2c35c5859ef2be26f0bf480d25c198cc95708397445c93b1001ac5
       urls: {}
     title: 'Architecture Decision Log: Contexts, Agents & Access (ADR-0040 onward)'
   decision-log-ui-visualiser-model:
@@ -1548,7 +1551,7 @@ topics:
       urls: {}
     title: 'Architecture Decision Log: UIs, Visualiser & Model Conventions (ADR-0020–0029)'
   development:
-    built: '2026-11-23'
+    built: '2026-11-25'
     page: wiki/development.md
     sources:
       files:
@@ -1559,8 +1562,8 @@ topics:
           lines: 135
           sha256: bbc2ee4e023ee3caf0667b39e64e4ea683245a0b1aba68c1f9cbb60a4f84d3b1
         AGENTS.md:
-          lines: 154
-          sha256: e0d4fb2c20dc85bcf39cf5cf5e5db1eb22f1ff8addd1b3e85e2fcc32587e9a87
+          lines: 156
+          sha256: ab3dbf6eaad8793017b9a611e7d6d02d877b7c4e4d2359fcbbed2e0f3b3bb9b2
         CODE_OF_CONDUCT.md:
           lines: 128
           sha256: c135627b08b25735d88156b519d9daacf42c3ce3e7ec08b6b4bc56b1a5c19df7
@@ -1568,8 +1571,8 @@ topics:
           lines: 122
           sha256: bcbc5cf3ed7aabee525c5cf9d692af56903ddb75cf88e01d26db4374a475cc69
         RELEASE.md:
-          lines: 303
-          sha256: ffc396dd43930964c51f5e4c6e877c26ae80a969474a2a1d41a6992a1d2fa7d5
+          lines: 324
+          sha256: 05467795341612e60425006ec0576f41f9c5702714556d9dd3c7f5e6fc34cce3
         SECURITY.md:
           lines: 52
           sha256: 111aef5523b0d54882cc75ee7635b77f5c4fde14d095ca6de8f5454b33efb8fc
@@ -1778,19 +1781,19 @@ topics:
       urls: {}
     title: LLM Provider Configuration
   modelling-specification:
-    built: '2026-11-23'
-    page: wiki/modelling-specification.md
+    built: '2026-12-21'
+    page: modelling-specification.md
     sources:
       files:
         docs/adr/0037-conversational-model-authoring-architecture.md:
           lines: 182
           sha256: cde2ad5cbb8c0e050aa225e769edf817cc23371e22f2889948919b10fa411ce7
         platform/packages/modelling-specification/README.md:
-          lines: 161
-          sha256: ae7234ee83028a943fda3804c7f5bfa80684b592c2ba71ea1a8d62474815b847
+          lines: 237
+          sha256: 08c781073e15478c7cd525f9f4dc781cfcbb4e51616041c507b608484a940997
         platform/packages/modelling-specification/pyproject.toml:
-          lines: 38
-          sha256: 7ed00485fa7578d784106f76d9dc0144653892c369626dbb59665eba563495ca
+          lines: 55
+          sha256: 5d3995744358bc03dad5086416619defdcb57bbc9579a466cc1429a9e4c86075
         platform/packages/modelling-specification/specs/README.md:
           lines: 8
           sha256: f6209429db4eb3a3a3fddbf29246c5697fa86dd83b6e974689ea94e6822a377d
@@ -1816,14 +1819,17 @@ topics:
           lines: 379
           sha256: 41d046d064b205e3a7e4399d03c272877df6d3edc5934b89e8f2e018a5360626
         platform/packages/modelling-specification/src/modelling_specification/cli.py:
-          lines: 118
-          sha256: 86621fc22322103fdd18769a67891df5547ac1e27e12d7811a9e1775e755b7ed
+          lines: 313
+          sha256: 161a1b1e742a4c103d5a42cf180f88596674bad7fbcd4e62e787de6b71c03a5f
+        platform/packages/modelling-specification/src/modelling_specification/derived.py:
+          lines: 219
+          sha256: da53fecc89f1c9c4c7117500190a79a7aadb77229da62f99aa4386ff579af117
         platform/packages/modelling-specification/src/modelling_specification/markdown_render.py:
           lines: 52
           sha256: 707a1252d57d5915a2bacb795c48cbef2a4e1c60b66101d9cf9f7dcb9a7d2073
         platform/packages/modelling-specification/src/modelling_specification/model_io.py:
-          lines: 1863
-          sha256: cc7254c32cb0d46b0d85cdd2c58072c25dfe57a7f467198d5cc31dd141b09110
+          lines: 1880
+          sha256: ceaf61714acbead3a2984fdf408a8466d3f98e79f86642899f30938bb8d96ce5
         platform/packages/modelling-specification/src/modelling_specification/puml.py:
           lines: 525
           sha256: 59c74805f6724b785292ef3c353a18fe8eea5d20ff0d0db0ba3c675fe9ce356d
@@ -1831,8 +1837,8 @@ topics:
           lines: 53
           sha256: 1c5740ae4ebe91c6e34123b521071361b258e86e489315179adfb6987fe72b16
         platform/packages/modelling-specification/src/modelling_specification/rendering.py:
-          lines: 597
-          sha256: 96684e42307387c0dba67158f3f5074fc42911211a4b005bb450d39888655bd3
+          lines: 615
+          sha256: c3edee8eb4f2dfa6d00d5d2488c0063ae4c19f3367ebc48c66eb52a76926425c
         platform/packages/modelling-specification/src/modelling_specification/router.py:
           lines: 1091
           sha256: f44cc55508701ff76e1124883c4dceadd8875cb4c4e8778fd793538aaec97285
@@ -1890,16 +1896,16 @@ topics:
       urls: {}
     title: Conversational Model Authoring
   modelling-specification-pipeline:
-    built: '2026-11-23'
-    page: wiki/modelling-specification-pipeline.md
+    built: '2026-12-21'
+    page: modelling-specification-pipeline.md
     sources:
       files:
         docs/adr/0041-structured-suggestion-options-in-delta-py.md:
           lines: 68
           sha256: 68cdb36ca73438463e78365dcfb0bad8c2e55e85e41ac3f701d8a4c8a0648e07
         platform/packages/modelling-specification/README.md:
-          lines: 161
-          sha256: ae7234ee83028a943fda3804c7f5bfa80684b592c2ba71ea1a8d62474815b847
+          lines: 237
+          sha256: 08c781073e15478c7cd525f9f4dc781cfcbb4e51616041c507b608484a940997
         platform/packages/modelling-specification/src/modelling_specification/authoring/__init__.py:
           lines: 1
           sha256: 39abd98b5f03137d7c8968fb531e3e9c2cdf13c4be3fbdb791fe45d6fecc2392
@@ -1982,28 +1988,16 @@ topics:
       urls: {}
     title: Non-Functional Requirements
   oscal-compliance:
-    built: '2026-11-24'
+    built: '2026-11-25'
     page: wiki/oscal-compliance.md
     sources:
       files:
         docs/adr/0030-vendor-oscal-reference-content.md:
-          lines: 236
-          sha256: 3375c290f8123368ced68aadf92d22e8640da701d2daf247182592beb4c6b6d4
+          lines: 254
+          sha256: d8efc8898d48db26aa8ce1a780182a8e1f72553d853c2b4c95b901144cd24dcc
         pyproject.toml:
           lines: 242
           sha256: afc702c3f396ef7eaeee9b0df83ac839d574cc15d5daf28fd69d53fec8a5610d
-        sample-data/oscal/01-nist-baseline-resolution.puml:
-          lines: 53
-          sha256: ed04db34794c95f0fd5dc1c3b4f343895381d1f07f85672db725f875aba38985
-        sample-data/oscal/01-nist-baseline-resolution.svg:
-          lines: 1
-          sha256: 70ded6f333a1ea54403cb1926dc853aac8f78c248942d1801a0a5190e63c42e9
-        sample-data/oscal/02-nist-fedramp-combined-resolution.puml:
-          lines: 44
-          sha256: c743a3e57f784cf136ef8cbd7bf5d5a4023a4bc69bbc1b1cb205d5603c44d428
-        sample-data/oscal/02-nist-fedramp-combined-resolution.svg:
-          lines: 1
-          sha256: e13b229dcf78f1757cbd30e62a72a74592a8428ebbe775963d277725f8979c29
         tests/fixtures/golden-oscal/README.md:
           lines: 73
           sha256: 8eb138ee6d0e8cd01cd250c3abd158025b47364cb4a16c5e37a5b8b884996f09
@@ -2049,8 +2043,8 @@ topics:
       urls: {}
     title: OSCAL Compliance Content
   pii-gateway:
-    built: '2026-11-23'
-    page: wiki/pii-gateway.md
+    built: '2026-12-21'
+    page: pii-gateway.md
     sources:
       files:
         docs/adr/0014-pii-anonymization-gateway.md:
@@ -2069,8 +2063,8 @@ topics:
           lines: 43
           sha256: adcba41b27d5dae3d3a57f22dfeccc66156128c6debeb3dac20d3727e0f30f01
         platform/packages/modelling-specification/pyproject.toml:
-          lines: 38
-          sha256: 7ed00485fa7578d784106f76d9dc0144653892c369626dbb59665eba563495ca
+          lines: 55
+          sha256: 5d3995744358bc03dad5086416619defdcb57bbc9579a466cc1429a9e4c86075
         platform/packages/modelling-specification/src/modelling_specification/authoring/delta.py:
           lines: 603
           sha256: f42109fa623219f428be049d2f292903f3a65e4ffc74c6c1ececa7cbab7108ff
@@ -2091,7 +2085,7 @@ topics:
           sha256: 9c6bc647f67a5ebe1a35fec74f5f75860c86f1636e7b2089d126ccc2000e4b2a
         platform/packages/pii-gateway/pyproject.toml:
           lines: 22
-          sha256: 9ec7b22ec0b8efb9c91d5abf80da157060962e38f6e5b1966c87ed3f6d4112a5
+          sha256: 62fb0f4aeac0074b74e3eba5515966863b2a566395909e98f1391074fdee3f60
         platform/packages/pii-gateway/specs/001-pii-gateway/checklists/requirements.md:
           lines: 41
           sha256: 9ee0528da4f75dd67f6d355b0e88df7e44282ba229a94343ac4a9fc66bc9e109
@@ -2218,16 +2212,10 @@ topics:
       urls: {}
     title: Project Overview
   sample-data:
-    built: '2026-10-24'
+    built: '2026-11-25'
     page: wiki/sample-data.md
     sources:
       files:
-        sample-data/oscal/01-nist-baseline-resolution.puml:
-          lines: 53
-          sha256: ed04db34794c95f0fd5dc1c3b4f343895381d1f07f85672db725f875aba38985
-        sample-data/oscal/02-nist-fedramp-combined-resolution.puml:
-          lines: 44
-          sha256: c743a3e57f784cf136ef8cbd7bf5d5a4023a4bc69bbc1b1cb205d5603c44d428
         sample-data/sample-01/sample-1-archimate.puml:
           lines: 24
           sha256: f30b3efa435e0aa2d1a072e599f8866fae576055bcc3a59ef33323cfc1f7fc5e

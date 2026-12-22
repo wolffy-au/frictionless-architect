@@ -9,8 +9,13 @@
 name = "frictionless-architect-platform"
 description = "Poetry monorepo root for the Frictionless Architecture Platform packages."
 requires-python = ">=3.11,<3.14"
-# Each package is listed here and sourced from its path below.
-dependencies = ["controls-compliance-catalog", "digital-twin-knowledge-graph", "llm-provider-config", "modelling-specification", "pii-gateway", "portal"]
+# Each package is listed here and sourced from its path below. modelling-specification's
+# `authoring` extra must be requested here (PEP 508 syntax) -- `[tool.poetry.dependencies]`'s
+# own `extras = [...]` override is poetry-specific metadata on an already-named dependency,
+# not itself a resolver request, so PEP 621's `[project.dependencies]` is where it actually
+# has to be asked for (confirmed: `poetry lock` never added nh3/markdown to the lock without
+# this, even with the override present).
+dependencies = ["controls-compliance-catalog", "digital-twin-knowledge-graph", "llm-provider-config", "modelling-specification[authoring]", "pii-gateway", "portal"]
 
 [tool.poetry]
 package-mode = false
@@ -19,7 +24,7 @@ package-mode = false
 controls-compliance-catalog = { path = "packages/controls-compliance-catalog", develop = true }
 digital-twin-knowledge-graph = { path = "packages/digital-twin-knowledge-graph", develop = true }
 llm-provider-config = { path = "packages/llm-provider-config", develop = true }
-modelling-specification = { path = "packages/modelling-specification", develop = true }
+modelling-specification = { path = "packages/modelling-specification", extras = ["authoring"], develop = true }
 pii-gateway = { path = "packages/pii-gateway", develop = true }
 portal = { path = "packages/portal", develop = true }
 
@@ -29,7 +34,7 @@ tests = [
     "pytest-cov>=7.0.0,<8.0.0",
     "behave>=1.2.6,<2.0.0",
     "playwright>=1.49.0,<2.0.0",
-    "httpx>=0.28.0,<0.29.0",
+    "httpx>=0.29.0,<0.30.0",
     "pytest-xdist (>=3.8.0,<4.0.0)",
 ]
 

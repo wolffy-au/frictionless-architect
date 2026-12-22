@@ -95,8 +95,40 @@ jobs:
           files: build/coverage.xml
 
   platform-test:
-    name: platform/ package checks
+    name: platform/ package checks (${{ matrix.package }})
     runs-on: ubuntu-latest
+    # Each package gets its own job/runner now (see the matrix below) instead
+    # of sharing one job's worker budget, so a single pathological package
+    # (e.g. a pyArchimate layout hang) no longer silently eats hours of a
+    # shared job before GitHub's own 360-minute default kills it — it fails
+    # this one job within the timeout instead, and every other package's
+    # result is already in regardless.
+    #
+    # 20 was too tight for modelling-specification specifically: its mypy +
+    # pytest (615 items, 4 xdist workers) step alone measured 18m12s on a
+    # GH-hosted runner (run 50911071360), leaving no room for the behave
+    # suite after it even though the whole sequence completes in well under
+    # 20 minutes (~16-19m) on a beefier local devcontainer -- the job-level
+    # timeout was firing on ordinary runner-to-runner variance, not a hang
+    # (scripts/platform_checks.sh's own `timeout`-wrapped behave call is the
+    # guard against an actual hang, and fails fast well inside this budget).
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - controls-compliance-catalog
+          - digital-twin-knowledge-graph
+          - llm-provider-config
+          - modelling-specification
+          - pii-gateway
+          - portal
+        # schema-visualizer-api has no src/ yet (platform_checks.sh's own
+        # skip logic agrees) -- no job for it until there is something to check.
+        include:
+          # Only modelling-specification's rendering tests shell out to `plantuml`.
+          - package: modelling-specification
+            needs_plantuml: true
 
     steps:
       - name: Checkout repository
@@ -122,6 +154,7 @@ jobs:
             platform-venv-ubuntu-py3.12-
 
       - name: Cache PlantUML jar
+        if: matrix.needs_plantuml
         id: cache-plantuml-jar
         uses: actions/cache@v6
         with:
@@ -129,6 +162,7 @@ jobs:
           key: plantuml-jar-v1.2026.8
 
       - name: Install PlantUML
+        if: matrix.needs_plantuml
         # modelling-specification's rendering tests shell out to `plantuml`.
         # Same setup as .devcontainer/post-create.sh (apt for the wrapper + Java,
         # then a newer jar), with the jar pinned to the devcontainer's version.
@@ -148,15 +182,19 @@ jobs:
           sudo cp build/plantuml.jar /usr/share/plantuml/plantuml.jar
           plantuml -version
 
-      - name: Run platform/ package checks
+      - name: Run platform/ package checks for ${{ matrix.package }}
         # One shared lock + venv for platform/ (ADR-0002); pyright, mypy and
-        # pytest (90% gate) per package. Writes build/platform-coverage-*.xml.
-        run: scripts/platform_checks.sh
+        # pytest (90% gate) for just this package. --package scopes the
+        # script's own worker-count math to this one package, so it gets the
+        # runner's full worker budget instead of splitting it with every
+        # other package the way the old single shared job did. Writes
+        # build/platform-coverage-*.xml.
+        run: scripts/platform_checks.sh --package ${{ matrix.package }}
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v7
         with:
-          name: coverage-xml-platform
+          name: coverage-xml-platform-${{ matrix.package }}
           path: build/platform-coverage-*.xml
           if-no-files-found: error
 
@@ -186,7 +224,7 @@ jobs:
           merge-multiple: true
 
       - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 

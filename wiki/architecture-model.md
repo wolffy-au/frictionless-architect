@@ -1,7 +1,7 @@
 ---
 title: Architecture Model
-generated: '2026-11-23'
-generator: claude-sonnet-5-5
+generated: '2026-12-21'
+generator: claude-sonnet-5
 sources:
 - architecture/model/README.md
 - architecture/model/build.py
@@ -41,7 +41,10 @@ the `modelling-specification` package's CLI; model loading, merging,
 validation and rendering live there
 (`architecture/model/README.md` §"Architecture model";
 `architecture/model/build.py:1-55`;
-`platform/packages/modelling-specification/src/modelling_specification/cli.py:89-113`).
+`platform/packages/modelling-specification/src/modelling_specification/cli.py:83-101`; `cli.py` also now
+exposes `pipeline`/`viewpoint-list`/`viewpoint-show`/`viewpoint-check`/`check-derived`
+subcommands and a project-local config-file source for the env vars below —
+see [Conversational Model Authoring](modelling-specification.md#running-it)).
 The build checks the ArchiMate 3.2 relationship matrix and project-specific
 motivation conventions
 (`platform/packages/modelling-specification/src/modelling_specification/model_io.py:447-527`; see
@@ -216,7 +219,11 @@ Schema rules (`architecture/model/README.md` §"Schema";
 
 The model loader accumulates invalid model entries and reports collected
 build errors before writing or validating the exchange-format model
-(`platform/packages/modelling-specification/src/modelling_specification/model_io.py:242-295,1847-1862`).
+(`platform/packages/modelling-specification/src/modelling_specification/model_io.py:242-295,1192-1235`).
+View layout now calls pyArchimate's `auto_layout` directly rather than its `apply_layout`
+wrapper, which also ran an `auto_route` corridor search whose per-connection cost scaled
+with this repo's real merged model into a multi-hour `build`/`render` for routed
+waypoints nothing downstream reads back (`model_io.py`'s `_apply_view_layout`, GH #240).
 
 ## Model contents — per-layer pages
 
@@ -289,7 +296,9 @@ authoring UI's view picker (see
 (`platform/packages/modelling-specification/src/modelling_specification/rendering.py`
 `_context_split_jobs`, `_group_label`, `list_views`). On the loading side,
 `model_io.py`'s `_STANDALONE_THIRD_PARTY_MODELS` is now `{"sample-azure",
-"sample-gcp"}`, so neither is swept into the root model (see
+"sample-gcp", "sample-oscal"}` — `sample-oscal` joined once it gained its
+own common-core + NIST SC-28(1) risk-overlay ArchiMate model
+(ADR-0052) — so none of the three is swept into the root model (see
 [Build Pipeline & IT4IT Merge](architecture-model-build-it4it.md)).
 
 77 ArchiMate views cover the merged model: 41 declared in this repo's own
