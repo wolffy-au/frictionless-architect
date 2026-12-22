@@ -124,19 +124,24 @@ don't add it**, unless the user confirms they want it captured anyway (e.g.
 it carries its own label/props distinct from the chain, or the view needs
 the direct edge for readability — both legitimate reasons to keep it).
 
-`scripts/check_derived.py` catches the well-behaved subset of the rule —
-`Composition`/`Aggregation`/`Assignment`/`Realization`/`Serving`/
-`Triggering`/`Flow` chained through one intermediate element — and is
-advisory only (exit 0 always, findings to review by hand):
+`scripts/check_derived.py` is a thin wrapper shelling into the
+`modelling-specification` platform package's `check-derived` CLI subcommand
+(ADR-0045 amendment, GH #238); it is advisory only (exit 0 always, findings
+to review by hand):
 
 ```bash
 poetry run python .claude/skills/model-archimate/scripts/check_derived.py model.archimate
 ```
 
-It deliberately does **not** check `Access`, `Influence`, `Specialization` or
-`Association` — their derivation conditions (read/write direction,
-motivation semantics, generalisation) aren't a simple "weakest link," and a
-naive check would get them wrong. Judge those by hand.
+By default it checks the well-behaved subset of the rule —
+`Composition`/`Aggregation`/`Assignment`/`Realization`/`Serving`/
+`Triggering`/`Flow` chained through one intermediate element — *plus* an
+extended scope that also chains `Access`/`Influence`/`Association` through
+that intermediate element. Pass `--strict` to fall back to the narrower
+subset only, if the extended scope turns out too noisy for a given model.
+`Specialization` is out of scope in both modes — its derivation rule carries
+generalisation semantics that chain discovery does not model; judge it by
+hand.
 
 Expect false positives even in the checked subset: chained `Serving`
 relationships in particular are often modelled explicitly on purpose (e.g.
