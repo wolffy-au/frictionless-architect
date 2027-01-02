@@ -4649,14 +4649,14 @@ files = [
 
 [[package]]
 name = "types-defusedxml"
-version = "0.7.0.20260504"
+version = "0.7.0.20261226"
 description = "Typing stubs for defusedxml"
 optional = false
 python-versions = ">=3.10"
 groups = ["lint"]
 files = [
-    {file = "types_defusedxml-0.7.0.20260504-py3-none-any.whl", hash = "sha256:a959e3a0a43b93e464bd625d91ec9193a2703ddc10443bdd627792485fae0b10"},
-    {file = "types_defusedxml-0.7.0.20260504.tar.gz", hash = "sha256:2ab2828a3f97111ba1c16cee273ad4124a831fc9198c41bf8368ff6ea48ad300"},
+    {file = "types_defusedxml-0.7.0.20261226-py3-none-any.whl", hash = "sha256:c08b7a1da8ba7ad404b78dfbd70a13cf110d8a28341f03423573d61d238bff43"},
+    {file = "types_defusedxml-0.7.0.20261226.tar.gz", hash = "sha256:c383af62864f9d1e54855cf7ed6257df639d756e00e3732202ea492e505cec5a"},
 ]
 
 [[package]]
@@ -5057,4 +5057,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<3.14"
-content-hash = "c68f3b0e717f4b1d67f37f201357a0e7a1c6a184c446aa7d9c50585e4193b44b"
+content-hash = "b3c6a497b2ffcba87e2a6a90a2244cd4a46ad7736eac9aec6b356dddbfbe8086"
