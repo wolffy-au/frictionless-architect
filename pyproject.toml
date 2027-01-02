@@ -35,7 +35,7 @@ docs = [
 dev = [
     "commitizen>=4.11.0,<5.0.0",
     "snakeviz>=2.2.2,<3.0.0",
-    "locust (>=2.43.3,<3.0.0)",
+    "locust (>=2.49.0,<3.0.0)",
     "pymarkdownlnt>=0.9.43",
     # 2.3.0 through 2.6.2 hung in the view auto-router's crossing-reduction
     # (pyArchimate/view/layout/routing/crossings.py), which
