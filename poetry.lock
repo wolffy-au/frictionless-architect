@@ -837,14 +837,14 @@ wcwidth = "*"
 
 [[package]]
 name = "commitizen"
-version = "4.21.0"
+version = "4.21.3"
 description = "Python commitizen client tool"
 optional = false
-python-versions = "<4.0,>=3.10"
+python-versions = "<4.0,>=3.11"
 groups = ["dev"]
 files = [
-    {file = "commitizen-4.21.0-py3-none-any.whl", hash = "sha256:2e0e910529f0d838312df374e5f9346644c23acdfd0cab1e00e805a87cbba89e"},
-    {file = "commitizen-4.21.0.tar.gz", hash = "sha256:5147cb15aef72228ea41c8de4e98a5ccbbf6a8fea6110dd2c66d5aa84903b997"},
+    {file = "commitizen-4.21.3-py3-none-any.whl", hash = "sha256:b048d047ea57291aa3ff9f2346394b64843730d4e93a378135f3a76a0bf13b47"},
+    {file = "commitizen-4.21.3.tar.gz", hash = "sha256:11cbbc084c8277bbfcf30b4b003b7aef45945949cecd8c539ce02dde34b10f14"},
 ]
 
 [package.dependencies]
@@ -5057,4 +5057,4 @@ testing = ["coverage[toml]", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11,<3.14"
-content-hash = "c68f3b0e717f4b1d67f37f201357a0e7a1c6a184c446aa7d9c50585e4193b44b"
+content-hash = "939a0982780d181b19004059f3feeaf0ad8548a5634d467c0ea68393ecd887e0"
